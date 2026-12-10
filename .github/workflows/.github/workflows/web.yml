@@ -1,0 +1,44 @@
+name: Objavi web aplikaciju (iPhone i browser)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.objava.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pripremi fajlove i ikone iz ikona.png
+        run: |
+          command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js inzenjeri.html menadzment.html _site/
+          convert ikona.png -resize 192x192! _site/icon-192.png
+          convert ikona.png -resize 512x512! _site/icon-512.png
+          convert ikona.png -resize 410x410! -background '#0a3d91' -gravity center -extent 512x512 _site/icon-maskable-512.png
+          convert ikona.png -resize 180x180! -background white -alpha remove -alpha off _site/apple-touch-icon.png
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: objava
+        uses: actions/deploy-pages@v4
