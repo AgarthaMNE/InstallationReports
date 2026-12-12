@@ -74,6 +74,12 @@ textarea{min-height:84px;resize:vertical}
 .shGot{position:sticky;bottom:-20px;display:block;width:100%;margin:16px 0 -8px;border:0;border-radius:14px;padding:14px;font:inherit;font-size:16px;font-weight:700;background:var(--acc);color:#fff;box-shadow:0 -6px 14px var(--bg)}
 .zdan{margin:6px 0 2px;font-size:14px;padding:8px 10px;font-weight:600;color:var(--acc)}
 .pz.drugi{opacity:.55}.pz .pdan{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);margin-right:6px}
+.objruk{margin:8px 0 2px;background:var(--acc2);border-radius:12px;padding:9px 12px;font-size:14px}.objruk span{color:var(--mut);font-size:13px}
+.odb{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px;background:var(--card)}.odb .m{color:var(--mut);font-size:13px;margin:2px 0 8px}
+.odb .b3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.odb .b3 button{margin:0;padding:10px 4px;font-size:14px}
+.tbadge{display:inline-block;background:#d9480f;color:#fff;border-radius:999px;font-size:11px;font-weight:800;padding:1px 6px;margin-left:4px;vertical-align:top}
+.mnal{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:9px 2px}.mnal:first-child{border-top:0}.mnal i{font-style:normal;font-size:18px}.mnal div{flex:1;min-width:0}.mnal small{display:block;color:var(--mut)}
+.mnal .raz{color:#b3261e;font-weight:600;font-size:13.5px}
 .katlb{display:block;margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 .katsel{width:100%;font-size:16px;font-weight:700;padding:12px;border-radius:12px}
 .agr{border:1.5px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card);overflow:hidden}
@@ -378,6 +384,7 @@ input.ocrok{border-color:#14935b!important;box-shadow:0 0 0 3px #14935b22}
         <div class="chips" id="objChips"></div>
         <input id="objekat" list="objList" placeholder="Ili počni da kucaš naziv…">
         <datalist id="objList"></datalist>
+        <div class="objruk" id="objRuk" hidden></div>
         <div class="two">
           <div><label for="opstina">Opština objekta</label><select id="opstina"></select></div>
           <div><label for="polazak">Mjesto polaska</label><select id="polazak"></select></div>
@@ -456,6 +463,7 @@ input.ocrok{border-color:#14935b!important;box-shadow:0 0 0 3px #14935b22}
       <button class="primary" id="save" type="submit">Sačuvaj unos</button>
     </form>
 
+    <section class="card pane-iz" id="mnCard" hidden><h2>📋 Status mojih naloga</h2><div id="mnLista"></div></section>
     <section class="card pane-iz"><h2>Moji zadnji unosi</h2><div id="recent"></div></section>
     <div id="paneRc" hidden>
       <section class="card">
@@ -662,6 +670,11 @@ input.ocrok{border-color:#14935b!important;box-shadow:0 0 0 3px #14935b22}
       <button class="primary" id="ndSave" type="button">📊 Napravi nedjeljni izvještaj (PDF)</button>
     </div>
     <div id="panePl" hidden>
+      <section class="card" id="odbCard" hidden>
+        <h2><span class="n">✅</span>Nalozi za odobrenje</h2>
+        <div class="hint">Radni nalozi tehničara sa tvojih gradilišta. Tek odobren nalog ide upravi (folder objekta i tabela na Drive-u).</div>
+        <div id="odbLista"></div>
+      </section>
       <section class="card">
         <h2><span class="n">1</span>Plan rada – jedan ili više dana</h2>
         <div class="chips" id="plDatChips"></div>
@@ -904,7 +917,7 @@ function objektiUI() {
   try { renderObj(); } catch (e) {}
   if (KONFIG.menadzment && typeof renderObjMg === 'function') renderObjMg();
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && KORISNIK && Date.now() - OBJ_T > 300000) { osvjeziObjekte(true); arhRadi(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && KORISNIK && Date.now() - OBJ_T > 300000) { osvjeziObjekte(true); arhRadi(); osvjeziOdobrenja(); } });
 let ARH_DB = null, ARH_RADI = false;
 function arhDb() { return ARH_DB || (ARH_DB = new Promise((res, rej) => { const r = indexedDB.open('ibt_arhiva', 1);
   r.onupgradeneeded = () => r.result.createObjectStore('red', { keyPath: 'id' }); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); })); }
@@ -927,7 +940,7 @@ async function arhRadi() {
     const l = (await arhTx('readonly', s => s.getAll())) || [];
     for (const st of l.sort((a, b) => a.t - b.t)) {
       let r; try { r = await srvPost(Object.assign({}, st, { akcija: 'izvjestaj' })); } catch (e) { break; } // nema veze – pokušaj kasnije
-      if (r && r.ok) await arhTx('readwrite', s => s.delete(st.id));
+      if (r && r.ok) { await arhTx('readwrite', s => s.delete(st.id)); if (st.vrsta === 'nalog') setTimeout(osvjeziOdobrenja, 500); }
       else { st.pok = (st.pok || 0) + 1; await arhTx('readwrite', s => st.pok >= 5 ? s.delete(st.id) : s.put(st)); }
     }
   } catch (e) {} finally { ARH_RADI = false; arhStatus(); }
@@ -938,6 +951,51 @@ async function arhStatus() {
 }
 window.addEventListener('online', () => arhRadi());
 setInterval(() => { if (KORISNIK) arhRadi(); }, 120000);
+
+
+/* ---------- odobravanje radnih naloga (inženjer koji vodi gradilište) i status za tehničara ---------- */
+let ODB = [];
+async function osvjeziOdobrenja() {
+  if (!SRV_OK() || !KORISNIK) return;
+  if (KONFIG.inzenjeri) {
+    try { const r = await srvPost({ akcija: 'zaOdobrenje', ime: KORISNIK.ime, uloga: KORISNIK.uloga }); if (r.ok) { ODB = r.nalozi || []; renderOdb(); } } catch (e) {}
+  }
+  try { const r = await srvPost({ akcija: 'mojiNalozi', ime: KORISNIK.ime }); if (r.ok) renderMojiNalozi(r.nalozi || []); } catch (e) {}
+}
+function renderOdb() {
+  $('odbCard').hidden = !ODB.length;
+  const t = $('tabPl'); if (t) { const b = t.querySelector('.tbadge'); if (b) b.remove(); if (ODB.length) t.insertAdjacentHTML('beforeend', '<span class="tbadge">' + ODB.length + '</span>'); }
+  $('odbLista').innerHTML = ODB.map(n => '<div class="odb" data-id="' + esc(n.id) + '"><b data-notr>' + esc(n.objekat) + '</b> · ' + esc(lijepDatum(n.datum)) +
+    '<div class="m" data-notr>' + esc(n.autor) + (n.ekipa && n.ekipa !== n.autor ? ' (' + esc(n.ekipa) + ')' : '') + (n.rukovodilac && n.rukovodilac !== KORISNIK.ime ? ' · ' + T('vodi') + ' ' + esc(n.rukovodilac) : '') + '</div>' +
+    '<div class="b3"><button type="button" class="addmat" data-a="pdf">📄 PDF</button><button type="button" class="addmat" data-a="ne" style="color:#b3261e">↩ ' + T('Vrati') + '</button>' +
+    '<button type="button" class="addmat" data-a="ok" style="background:var(--acc);color:#fff;border-color:var(--acc)">✅ ' + T('Odobri') + '</button></div></div>').join('');
+}
+$('odbLista').onclick = async e => {
+  const b = e.target.closest('[data-a]'); if (!b) return; const id = b.closest('[data-id]').dataset.id, n = ODB.find(x => x.id === id); if (!n) return;
+  if (b.dataset.a === 'pdf') {
+    b.disabled = true; b.textContent = '⏳';
+    try { const r = await srvPost({ akcija: 'nalogPdf', id: id }); if (!r.ok) throw new Error(r.greska);
+      if (window.Android && Android.shareFile) Android.shareFile(r.ime, 'application/pdf', r.b64, '');
+      else { const bin = atob(r.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })); const w = window.open(url, '_blank');
+        if (!w) { const a = document.createElement('a'); a.href = url; a.download = r.ime; document.body.appendChild(a); a.click(); a.remove(); } }
+    } catch (x) { toast(T('PDF nije otvoren') + ': ' + x.message); } finally { b.disabled = false; b.textContent = '📄 PDF'; }
+    return;
+  }
+  let kom = '';
+  if (b.dataset.a === 'ne') { kom = (prompt(T('Zašto se nalog vraća tehničaru? (vidjeće razlog u aplikaciji)')) || '').trim(); if (!kom) return; }
+  else if (!confirm(T('Odobriti nalog') + ' – ' + n.objekat + ', ' + lijepDatum(n.datum) + ' (' + n.autor + ')?')) return;
+  try { const r = await srvPost({ akcija: 'nalogOdluka', id: id, odluka: b.dataset.a === 'ok' ? 'OK' : 'NE', komentar: kom, ime: KORISNIK.ime, uloga: KORISNIK.uloga });
+    if (!r.ok) throw new Error(r.greska); ODB = r.nalozi || []; renderOdb(); toast(b.dataset.a === 'ok' ? 'Nalog je odobren i poslat upravi' : 'Nalog je vraćen tehničaru'); }
+  catch (x) { toast(T('Nije uspjelo') + ': ' + (x.message === 'Failed to fetch' ? T('nema interneta') : x.message)); }
+};
+function renderMojiNalozi(l) {
+  $('mnCard').hidden = !l.length;
+  const ik = s => /Odobren/.test(s) ? '✅' : /Vraćen/.test(s) ? '↩' : '⏳';
+  $('mnLista').innerHTML = l.slice(0, 8).map(n => '<div class="mnal"><i>' + ik(n.status) + '</i><div><b data-notr>' + esc(n.objekat) + '</b> · ' + esc(lijepDatum(n.datum)) +
+    '<small>' + T(n.status) + (n.odlucio ? ' · ' + esc(n.odlucio) : n.rukovodilac ? ' · ' + T('čeka') + ' ' + esc(n.rukovodilac) : '') + '</small>' +
+    (/Vraćen/.test(n.status) && n.komentar ? '<div class="raz" data-notr>' + T('Razlog') + ': ' + esc(n.komentar) + '</div>' : '') + '</div></div>').join('');
+}
 
 /* ---------- inicijalizacija ---------- */
 function pokreniApp(k) {
@@ -955,7 +1013,7 @@ call('getInitData').then(d => {
   zakljucajAutora('sastavio'); if (KONFIG.inzenjeri) { try { renderOrm(); } catch (e) {} zakljucajAutora('ndAut'); zakljucajAutora('plSef'); if (ND) ND.autor = KORISNIK.ime; if (PL) PL.sef = KORISNIK.ime; }
   if (KONFIG.menadzment && !$('mgIzdao').value) { $('mgIzdao').value = KORISNIK.ime; MG.izdao = KORISNIK.ime; }
   $('loading').hidden = true; $('app').hidden = false;
-  osvjeziObjekte(true); arhRadi();
+  osvjeziObjekte(true); arhRadi(); setTimeout(osvjeziOdobrenja, 1500);
 }).catch(e => { $('loading').textContent = 'Greška: ' + (e.message || e); });
 }
 setTimeout(() => { const k = sesija(); if (k) pokreniApp(k); else prijavaEkran(); }, 0);
@@ -1397,8 +1455,10 @@ const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/
   .replace(/[×*]/g,'x').replace(/(\d)\s*x\s*(?=\d)/g,'$1x').replace(/(\d),(\d)/g,'$1.$2');
 const fmtQ = x => (Math.round(x*100)/100).toLocaleString('sr-ME');
 const ukupno = c => c.rasp.reduce((s,r)=>s+(+r.kol||0),0);
+function objRukUI(){ const o = (KONFIG.objekti||[]).find(x => x.naziv === $('objekat').value.trim()); const r = o && o.rukovodilac;
+  $('objRuk').hidden = !r; if (r) $('objRuk').innerHTML = '👷 ' + T('Gradilište vodi') + ': <b data-notr>' + esc(r) + '</b>' + (SRV_OK() ? ' <span>· ' + T('on odobrava nalog') + '</span>' : ''); }
 function objChanged(){
-  renderObj();
+  renderObj(); objRukUI();
   const o = (KONFIG.objekti||[]).find(x => x.naziv === $('objekat').value.trim());
   if (o && o.opstina) $('opstina').value = o.opstina;
   if (typeof renderRuta === 'function') renderRuta();
@@ -1580,6 +1640,7 @@ $('qtySave').onclick = () => {
 /* ---------- događaji ---------- */
 $('datum').onchange = renderDat;
 $('objekat').onchange = objChanged;
+$('objekat').addEventListener('input', () => objRukUI());
 $('od').oninput = $('do').oninput = () => { calcSati(); renderTime(); };
 $('kmP').oninput = $('kmK').oninput = calcKm;
 $('probOn').onchange = () => { $('prob').hidden = !$('probOn').checked; if($('probOn').checked) $('prob').focus(); };
@@ -1652,7 +1713,7 @@ function resetForm(){
 }
 
 function success(r){
-  if (r.pdf && r.pdf.blob) arhiviraj('nalog', r.pdf.blob, r.pdf.name, { objekti: [r.objekat], datum: r.datum, meta: { ekipa: Array.from(S.ekipa || []), povezano: (S.radovi || []).filter(x => x.det && x.det.ormar).map(x => ({ fp: x.fp, vrste: x.vrste, ormar: x.det.ormar })) } });
+  if (r.pdf && r.pdf.blob) arhiviraj('nalog', r.pdf.blob, r.pdf.name, { objekti: [r.objekat], datum: r.datum, meta: { ekipa: Array.from(S.ekipa || []), povezano: (S.radovi || []).filter(x => x.det && x.det.ormar).map(x => ({ fp: x.fp, vrste: x.vrste, ormar: x.det.ormar })), rukovodilac: ((KONFIG.objekti || []).find(o => o.naziv === r.objekat) || {}).rukovodilac || '' } });
   Object.assign(S.d, {streak:r.streak, sedmicaSati:r.sedmicaSati, sedmicaDana:r.sedmicaDana, lastKm:r.lastKm});
   if(r.procPoslije!=null) S.d.procenti[r.objekat]=r.procPoslije;
   if(!S.d.nedavni.includes(r.objekat)) S.d.nedavni.unshift(r.objekat), S.d.nedavni=S.d.nedavni.slice(0,4);
@@ -6047,7 +6108,10 @@ const EN = {
   'Trenutna lozinka': 'Current password', 'Nova lozinka (najmanje 6 znakova)': 'New password (at least 6 characters)', 'Ponovi novu lozinku': 'Repeat the new password', 'Sačuvaj': 'Save',
   'Trenutna lozinka nije tačna': 'The current password is not correct', 'Nova lozinka mora imati najmanje 6 znakova': 'The new password must have at least 6 characters', 'Nove lozinke se ne poklapaju': 'The new passwords do not match',
   'Lozinka je promijenjena': 'Password changed', 'Lozinka nije sačuvana': 'Password was not saved', 'Autor je prijavljeni korisnik': 'The author is the signed-in user',
-  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'Ormari i centrale po objektu': 'Cabinets and panels per site', '＋ Dodaj ormar / centralu': '＋ Add cabinet / panel', 'Broj provodnika': 'Number of conductors',
+  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'Gradilište vodi': 'Site manager', 'on odobrava nalog': 'approves the report', 'Nalozi za odobrenje': 'Reports to approve', 'Vrati': 'Return', 'Odobri': 'Approve',
+  'Status mojih naloga': 'My reports status', 'Čeka odobrenje': 'Awaiting approval', 'Odobren': 'Approved', 'Vraćen na doradu': 'Returned for correction', 'čeka': 'waiting for', 'Razlog': 'Reason', 'vodi': 'managed by',
+  'Nalog je odobren i poslat upravi': 'Report approved and sent to management', 'Nalog je vraćen tehničaru': 'Report returned to the technician', 'Nije uspjelo': 'Failed', 'PDF nije otvoren': 'PDF not opened',
+  'Odobriti nalog': 'Approve report', 'Zašto se nalog vraća tehničaru? (vidjeće razlog u aplikaciji)': 'Why is the report returned to the technician? (they will see the reason in the app)', 'Ormari i centrale po objektu': 'Cabinets and panels per site', '＋ Dodaj ormar / centralu': '＋ Add cabinet / panel', 'Broj provodnika': 'Number of conductors',
   'provodnika': 'conductors', 'bez broja': 'no number', 'Ukupno na objektu': 'Total on site', 'Za ovaj objekat još nema upisanih ormara.': 'No cabinets entered for this site yet.', 'Koji ormar / centrala?': 'Which cabinet / panel?',
   'Naziv ormara / centrale *': 'Cabinet / panel name *', 'Vrsta': 'Type', 'Napomena': 'Note', 'Sačuvano': 'Saved', 'Obrisano': 'Deleted', 'Nije sačuvano': 'Not saved', 'Nije obrisano': 'Not deleted', 'Obrisati ormar': 'Delete cabinet', 'Plan rada – jedan ili više dana': 'Work plan – one or more days', 'Od': 'From', 'Do': 'To', '(više dana)': '(multi-day)',
   '1 dan': '1 day', '2 dana': '2 days', '3 dana': '3 days', '5 dana': '5 days', 'do petka': 'until Friday', 'Svi dani plana': 'All plan days', 'Višednevni plan ostaje u aplikaciji do': 'The multi-day plan stays in the app until', '☁️ Sačuvaj u Drive (folder objekta)': '☁️ Save to Drive (site folder)', 'Dodato': 'Added', '✓ Gotovo – nazad na izvještaj': '✓ Done – back to the report', 'Dodaj materijal': 'Add material', 'Objekti': 'Sites', 'Obaveze': 'Tasks', 'Objekti (projekti)': 'Sites (projects)', '＋ Novi objekat': '＋ New site', 'Sačuvaj objekat': 'Save site',
