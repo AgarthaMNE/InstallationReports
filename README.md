@@ -24,8 +24,9 @@ Tajne (ključ za potpis APK-a, lozinke) **nisu** u repozitorijumu – one su sam
 2. **uploading an existing file** → prevuci SVE iz foldera repozitorijuma (i folder `.github`) → **Commit changes**.
 3. **Settings → Secrets and variables → Actions → New repository secret** – upiši 3 tajne iz fajla `GitHub-Secrets-UPUTSTVO.txt` (folder TAJNE).
 4. **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-5. **Actions** → otvori „Napravi Android APK“ → **Run workflow** (i „Objavi web aplikaciju“ → **Run workflow**).
-6. Za par minuta: APK je u **Releases** (desno na početnoj strani repozitorijuma), a web adresa je `https://<korisnik>.github.io/ibt-dnevnik/`.
+5. Server za objekte i arhivu izvještaja na Google Drive-u: uputstvo je u folderu **3 - SERVER** (`UPUTSTVO-server.txt`). Adresu servera upiši kao varijablu `SERVER_URL` (Settings → Secrets and variables → Actions → Variables).
+6. **Actions** → otvori „Napravi Android APK“ → **Run workflow** (i „Objavi web aplikaciju“ → **Run workflow**).
+7. Za par minuta: APK je u **Releases** (desno na početnoj strani repozitorijuma), a web adresa je `https://<korisnik>.github.io/ibt-dnevnik/`.
 
 ## Instalacija na telefonima
 
