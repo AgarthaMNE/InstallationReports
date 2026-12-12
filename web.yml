@@ -20,6 +20,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.objava.outputs.page_url }}
+    env:
+      SERVER_URL: ${{ vars.SERVER_URL }}
     steps:
       - uses: actions/checkout@v4
 
@@ -33,6 +35,12 @@ jobs:
           convert ikona.png -resize 410x410! -background '#0a3d91' -gravity center -extent 512x512 _site/icon-maskable-512.png
           convert ikona.png -resize 180x180! -background white -alpha remove -alpha off _site/apple-touch-icon.png
           touch _site/.nojekyll
+          if [ -n "$SERVER_URL" ]; then
+            sed -i "s#\"serverUrl\": \"\"#\"serverUrl\": \"${SERVER_URL}\"#" _site/index.html
+            grep -q "${SERVER_URL}" _site/index.html && echo "Server povezan: ${SERVER_URL}"
+          else
+            echo "::warning::Nije podešena varijabla SERVER_URL – objekti i arhiva na Drive-u neće raditi."
+          fi
 
       - uses: actions/configure-pages@v5
 
