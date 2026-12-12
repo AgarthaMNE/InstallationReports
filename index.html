@@ -503,7 +503,7 @@ input.ocrok{border-color:#14935b!important;box-shadow:0 0 0 3px #14935b22}
         <div id="rcPrev" class="rcprev"></div>
         <div class="pdfbtns">
           <button type="button" class="full wa" id="rcShare">📤 Podijeli (WhatsApp, Drive…)</button>
-          <button type="button" class="full" id="rcDrive">☁️ Pošalji u Google Drive – Arhiva računa</button>
+          <button type="button" class="full" id="rcDrive">☁️ Sačuvaj u Drive (folder objekta)</button>
           <button type="button" id="rcDl">⬇ Preuzmi</button>
           <button type="button" id="rcNew">＋ Novi račun</button>
         </div>
@@ -4474,7 +4474,7 @@ const RC_KLJUC = 'ibt_racuni_v1';
 const DOBAVLJACI_START = ['Okov', 'Ramel', 'Kips'];
 const rcGet = (k, d) => { try { const v = localStorage.getItem(RC_KLJUC + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
 const rcSet = (k, v) => { try { localStorage.setItem(RC_KLJUC + '_' + k, JSON.stringify(v)); } catch (e) {} };
-const rcDriveUrl = () => rcGet('drive', (KONFIG.racuni && KONFIG.racuni.driveUrl) || '');
+const rcDriveUrl = () => KONFIG.serverUrl || rcGet('drive', (KONFIG.racuni && KONFIG.racuni.driveUrl) || '');
 const rcToken = () => rcGet('token', (KONFIG.racuni && KONFIG.racuni.token) || 'ibt-racuni-2026');
 
 function prebaciTab(tab) {
@@ -4660,7 +4660,7 @@ async function procitajRacun() {
   try {
     const slike = [];
     for (const x of RC.slike) slike.push({ b64: await slikaZaCitanje(x.file) });
-    const r = await fetch(rcDriveUrl(), { method: 'POST', body: JSON.stringify({ token: rcToken(), akcija: 'procitaj', slike: slike }) });
+    const r = await fetch(rcDriveUrl(), { method: 'POST', body: JSON.stringify({ k: KONFIG.serverKljuc, token: rcToken(), akcija: 'procitaj', slike: slike }) });
     const o = await r.json();
     if (!o.ok) throw new Error(o.greska || 'Greška');
     if (RC.cit.ponovo) return;   // u međuvremenu dodata strana – čita se ponovo
@@ -4820,7 +4820,7 @@ $('rcDrive').onclick = async () => {
     for (const x of RC.gotove) slike.push({ ime: x.ime, b64: await blobB64(x.blob) });
     const pdf = RC.pdf ? { ime: RC.pdf.ime, b64: await blobB64(RC.pdf.blob) } : null;
     const p = RC.podaci;
-    const r = await fetch(url, { method: 'POST', body: JSON.stringify(Object.assign({ token: rcToken(), slike: slike, pdf: pdf }, p, {
+    const r = await fetch(url, { method: 'POST', body: JSON.stringify(Object.assign({ k: KONFIG.serverKljuc, token: rcToken(), akcija: 'sacuvaj', slike: slike, pdf: pdf, autor: KORISNIK ? KORISNIK.ime : '' }, p, {
       iznos: brojU(p.iznos) || '', stavke: p.stavke.map(x => ({ naziv: x.naziv, sifra: x.sifra, jm: x.jm, kolicina: brojU(x.kolicina), cijena: brojU(x.cijena), iznos: +x.iznos || 0, gradiliste: x.gradiliste })) })) });
     const o = await r.json();
     if (!o.ok) throw new Error(o.greska || 'Greška');
@@ -5367,7 +5367,7 @@ function zadaciIzLinija(linije) {
   return { naslov: naslov, datum: datum, izdao: izdao, zadaci: zad.filter(z => z.opis.length > 3) };
 }
 async function nalogPrekoAI(b64) {
-  const r = await fetch(rcDriveUrl(), { method: 'POST', body: JSON.stringify({ token: rcToken(), akcija: 'nalog', pdf: b64 }) });
+  const r = await fetch(rcDriveUrl(), { method: 'POST', body: JSON.stringify({ k: KONFIG.serverKljuc, token: rcToken(), akcija: 'nalog', pdf: b64 }) });
   const o = await r.json(); if (!o.ok) throw new Error(o.greska || 'Greška'); return o.nalog;
 }
 $('ndNalogBtn').onclick = () => $('ndNalogF').click();
@@ -5911,7 +5911,7 @@ const EN = {
   'Trenutna lozinka': 'Current password', 'Nova lozinka (najmanje 6 znakova)': 'New password (at least 6 characters)', 'Ponovi novu lozinku': 'Repeat the new password', 'Sačuvaj': 'Save',
   'Trenutna lozinka nije tačna': 'The current password is not correct', 'Nova lozinka mora imati najmanje 6 znakova': 'The new password must have at least 6 characters', 'Nove lozinke se ne poklapaju': 'The new passwords do not match',
   'Lozinka je promijenjena': 'Password changed', 'Lozinka nije sačuvana': 'Password was not saved', 'Autor je prijavljeni korisnik': 'The author is the signed-in user',
-  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'Dodato': 'Added', '✓ Gotovo – nazad na izvještaj': '✓ Done – back to the report', 'Dodaj materijal': 'Add material', 'Objekti': 'Sites', 'Obaveze': 'Tasks', 'Objekti (projekti)': 'Sites (projects)', '＋ Novi objekat': '＋ New site', 'Sačuvaj objekat': 'Save site',
+  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', '☁️ Sačuvaj u Drive (folder objekta)': '☁️ Save to Drive (site folder)', 'Dodato': 'Added', '✓ Gotovo – nazad na izvještaj': '✓ Done – back to the report', 'Dodaj materijal': 'Add material', 'Objekti': 'Sites', 'Obaveze': 'Tasks', 'Objekti (projekti)': 'Sites (projects)', '＋ Novi objekat': '＋ New site', 'Sačuvaj objekat': 'Save site',
   'Zajednički spisak': 'Shared list', 'aktivnih': 'active', 'završenih': 'completed', 'Završeni': 'Completed', 'završen': 'completed', 'aktivan': 'active', 'samo lokalno': 'local only',
   'Objekat je sačuvan – svi ga vide pri sljedećem otvaranju aplikacije': 'Site saved – everyone sees it the next time they open the app', 'Objekat nije sačuvan': 'Site was not saved', 'nema interneta': 'no internet',
   'Pogrešna šifra uprave': 'Wrong management code', 'Nema veze sa serverom': 'No connection to the server', 'Upiši kratak naziv objekta': 'Enter a short site name', 'Već postoji objekat sa tim nazivom': 'A site with that name already exists',
