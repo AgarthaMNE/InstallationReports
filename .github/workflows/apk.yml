@@ -15,6 +15,7 @@ jobs:
       KS_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       KS_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      SERVER_URL: ${{ vars.SERVER_URL }}
       # boja pozadine Android ikone (oko slike ikona.png kad telefon ikonu iseče u krug)
       IKONA_POZADINA: '#0a3d91'
     steps:
@@ -440,6 +441,11 @@ jobs:
           sed -i '/serviceWorker/d' android/app/src/main/assets/index.html
           sed -i "s#\"inzenjeriUrl\": \"\"#\"inzenjeriUrl\": \"${WEB_URL}\"#; s#\"radniciUrl\": \"\"#\"radniciUrl\": \"${WEB_URL}\"#" android/app/src/main/assets/index.html
           grep -q "\"radniciUrl\": \"${WEB_URL}\"" android/app/src/main/assets/index.html || { echo "::error::Nije upisana web adresa u index.html"; exit 1; }
+          if [ -n "$SERVER_URL" ]; then
+            sed -i "s#\"serverUrl\": \"\"#\"serverUrl\": \"${SERVER_URL}\"#" android/app/src/main/assets/index.html
+          else
+            echo "::warning::Nije podešena varijabla SERVER_URL – objekti i arhiva na Drive-u neće raditi."
+          fi
           # ikone iz ikona.png
           command -v convert >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
           convert ikona.png -resize 192x192! android/app/src/main/assets/icon-192.png
