@@ -53,7 +53,7 @@ textarea{min-height:84px;resize:vertical}
 .chip small{opacity:.75;margin-left:4px}
 .time{display:flex;align-items:center;gap:8px}.time input{flex:1}
 .pill{background:var(--acc2);color:var(--acc);font-weight:700;border-radius:10px;padding:10px 12px;white-space:nowrap}
-.fz{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.fz{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
 .fz button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 3px;font:inherit;font-size:12.5px;font-weight:600;line-height:1.2;hyphens:manual;overflow-wrap:normal;word-break:normal}
 .fz button i{display:block;font-style:normal;font-size:22px;margin-bottom:2px}
 .fz button.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -98,6 +98,7 @@ textarea{min-height:84px;resize:vertical}
 .drd2{display:grid;grid-template-columns:1fr 1fr 30px;gap:5px;margin-top:5px;align-items:center}.drd2 button{border:0;background:none;color:var(--mut);font-size:16px;margin:0;padding:0}
 .drd3{display:flex;gap:6px;margin-top:6px}.drd3 label{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:6px 2px;margin:0;color:var(--ink)}
 .drd3 label input{width:16px;height:16px;margin:0;padding:0}.drd3 label.dis{opacity:.4}
+.arhs{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13.5px}.arhs small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.arhb{display:flex;gap:6px;margin-top:6px}.arhb button{flex:1;margin:0;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px;font:inherit;font-size:13px;font-weight:600}
 .katlb{display:block;margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 .katsel{width:100%;font-size:16px;font-weight:700;padding:12px;border-radius:12px}
 .agr{border:1.5px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card);overflow:hidden}
@@ -342,29 +343,100 @@ input.ocrok{border-color:#14935b!important;box-shadow:0 0 0 3px #14935b22}
 .conf{position:fixed;top:-10px;width:8px;height:14px;z-index:11;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .load{text-align:center;color:var(--mut);padding:60px 0}
-.login{max-width:400px;margin:0 auto;padding:28px 6px 40px}.login .lg{height:56px;display:block;margin:0 0 18px}.login h1{margin:0;font-size:26px}.login .sub{margin:4px 0 6px}
+.login{max-width:none;margin:-12px -14px 0;padding:0 0 30px;min-height:100vh;display:flex;flex-direction:column}
+.lhero{position:relative;overflow:hidden;background:linear-gradient(140deg,#00a3ad 0%,#00838b 45%,#3d6f9e 100%);color:#fff;padding:calc(34px + env(safe-area-inset-top)) 24px 92px}
+.lhero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#00919a 0%,#00919a 55%,#648eb7 55%,#648eb7 100%);opacity:.9}
+.lcirc{position:absolute;inset:0;width:100%;height:100%}
+.lhtxt{position:relative;max-width:460px}
+.lbadge{display:inline-flex;align-items:center;gap:7px;background:#ffffff22;border:1px solid #ffffff40;border-radius:999px;padding:5px 12px 5px 6px;font-size:12.5px;font-weight:600;letter-spacing:.3px}
+.lbadge span{width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px}
+.lnas{font-size:34px;font-weight:800;letter-spacing:-.5px;margin:14px 0 6px;line-height:1.1}
+.lhtxt p{margin:0;font-size:15px;opacity:.92;max-width:340px}
+.lchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.lchips span{background:#0000001f;border:1px solid #ffffff30;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.lcard{position:relative;margin:-64px 16px 0;background:var(--card);border-radius:22px;padding:22px 20px 14px;box-shadow:0 18px 50px #0b2a3a26,0 2px 6px #0b2a3a14;border:1px solid var(--line);max-width:440px;align-self:center;width:calc(100% - 32px)}
+.login .lg{height:44px;display:block;margin:0 0 14px;border-radius:8px}.login h1{margin:0;font-size:24px}.login .sub{margin:2px 0 4px}
+.lpolje{position:relative}.lpolje .lik{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:16px;opacity:.75;pointer-events:none}
+.lpolje select,.lpolje input{padding-left:42px;height:52px;border-radius:14px}.lpolje select{appearance:auto}
+.loko{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;padding:8px;opacity:.6;margin:0}
+#loginBtn{position:static;transform:none;width:100%;margin-top:16px;border-radius:14px;background:linear-gradient(135deg,#00a3ad,#00838b 60%,#3d6f9e);display:flex;justify-content:center;gap:10px;align-items:center}
+#loginBtn .lstr{transition:transform .2s}#loginBtn:active .lstr{transform:translateX(4px)}
+.lcopy{text-align:center;color:var(--mut);font-size:12px;margin:18px 0 0}
+@media (min-width:900px){
+  .login{flex-direction:row;align-items:stretch;margin:0;min-height:0;padding:0;position:fixed;inset:0;z-index:5;overflow:auto;background:var(--bg)}
+  .lcirc{inset:auto -40px -30px auto;width:980px;height:735px}
+  .lhero{flex:1.15;padding:70px 64px;display:flex;align-items:center}.lhero::after{top:0;bottom:0;left:auto;right:0;width:5px;height:auto;background:linear-gradient(180deg,#00919a 0%,#00919a 55%,#648eb7 55%,#648eb7 100%)}
+  .lnas{font-size:52px}.lhtxt p{font-size:18px;max-width:420px}.lchips span{font-size:13.5px;padding:6px 13px}
+  .lcard{margin:auto 64px;align-self:center;width:420px;flex:none;padding:30px 30px 18px}
+  .lcopy{position:absolute;right:64px;bottom:18px;margin:0}
+}
 .login .lzap{display:flex;align-items:center;gap:8px;font-weight:500;font-size:14px;color:var(--ink)}.login .lzap input{width:20px;height:20px;margin:0}
 .lerr{margin-top:12px;background:#fdecea;color:#b3261e;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600}.lfoot{color:var(--mut);font-size:13px;margin-top:18px;text-align:center}.lzab{border:0;background:none;color:var(--acc);font:inherit;font-weight:600;text-decoration:underline;padding:6px}
 .ubar{display:flex;align-items:center;gap:6px;margin:-4px 0 10px;font-size:13.5px;color:var(--mut)}.ubar span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ubar b{color:var(--ink)}
 .ubar button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
 .lozm{position:fixed;inset:0;z-index:30;background:#0008;display:grid;place-items:center;padding:16px}.lozm>div{background:var(--card);border-radius:18px;padding:18px;width:min(420px,100%)}
 .lozm h3{margin:0 0 4px}.lozm .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.lozm .two button{margin:0}
+@media (min-width:1100px){
+  .wrap{max-width:1380px;padding:20px 28px 40px}
+  #app.dsk{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+  #app.dsk .side{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;max-height:calc(100vh - 40px);overflow:auto}
+  #app.dsk .side header{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:12px}
+  #app.dsk .side header > div:last-child{flex-direction:row!important;justify-content:space-between;align-items:center!important}
+  #app.dsk .side .ubar{flex-wrap:wrap;margin:0 0 14px}#app.dsk .side .ubar span{flex:1 1 100%;margin-bottom:4px}
+  #app.dsk .side .tabs{grid-auto-flow:row;grid-auto-columns:auto;border:0;padding:0;background:none;gap:4px;margin:0}
+  #app.dsk .side .tabs button{text-align:left;padding:12px 14px;font-size:15px}
+  #app.dsk .side .tabs button:not(.on):hover{background:var(--acc2);color:var(--acc)}
+  .mainc{columns:2 460px;column-gap:20px;min-width:0;padding-bottom:110px}
+  #mgSeg{grid-template-columns:repeat(4,1fr)}
+  .sheet #shGotovo{width:calc(100% - 28px);margin-left:auto;margin-right:auto}
+  .mainc > *{break-inside:avoid}
+  .mainc > [id^="pane"],.mainc > .obnot{column-span:all}
+  .mainc > form{break-inside:auto}.mainc > footer{column-span:all;margin-top:10px}
+  #paneRc,#paneMg,#paneNd,#panePl{columns:2 440px;column-gap:20px}
+  #paneRc > *,#paneMg > *,#paneNd > *,#panePl > *,.mainc .card{break-inside:avoid}
+  #mgSeg{column-span:all}
+  .fz{grid-template-columns:repeat(5,1fr)}
+  .primary{left:auto;right:max(28px,calc((100vw - 1380px)/2 + 28px));transform:none;width:420px;bottom:24px}
+  .sheet{inset:28px auto 28px 50%;transform:translateX(-50%);width:min(820px,calc(100vw - 80px));border-radius:20px;border:1px solid var(--line);box-shadow:0 0 0 100vmax #0b122099,0 30px 80px #0006;overflow:hidden}
+  .sheet .primary,.sheet #shGotovo{position:sticky;left:auto;right:auto;transform:none;width:auto}
+  .lozm>div{width:460px}
+  #toast{top:24px}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="login" class="login" hidden>
-    <img class="lg" alt="IBT" src="" id="loginLogo">
-    <h1>Dnevnik rada</h1>
-    <p class="sub">Prijavi se svojim imenom i ličnom lozinkom.</p>
-    <label for="loginIme">Ime i prezime</label>
-    <select id="loginIme"></select>
-    <label for="loginLoz">Lozinka</label>
-    <input id="loginLoz" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="••••••">
-    <label class="lzap"><input type="checkbox" id="loginPamti" checked> Ostani prijavljen na ovom telefonu</label>
-    <button type="button" class="primary" id="loginBtn" style="position:static;transform:none;width:100%;margin-top:14px">Prijava</button>
-    <div class="lerr" id="loginErr" hidden></div>
-    <p class="lfoot"><button type="button" id="loginZab" class="lzab">Zaboravio sam lozinku</button></p>
+    <div class="lhero">
+      <svg class="lcirc" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".16">
+          <path d="M-10 60H70l20 20h60l15-15h90"/><path d="M-10 120h40l20-20h70l20 20h110l25 25h70"/><path d="M60 300v-60l25-25h60l20-20v-50"/>
+          <path d="M410 40h-70l-20 20h-50"/><path d="M410 200h-50l-25 25h-80l-20-20h-40"/><path d="M230 300v-40l20-20h40l15-15"/><path d="M20 230h60l20 20h40"/>
+        </g>
+        <g fill="#fff" opacity=".28"><circle cx="255" cy="65" r="5"/><circle cx="290" cy="145" r="5"/><circle cx="165" cy="145" r="5"/><circle cx="270" cy="60" r="0"/>
+          <circle cx="215" cy="205" r="5"/><circle cx="305" cy="225" r="5"/><circle cx="140" cy="250" r="5"/><circle cx="270" cy="60" r="0"/></g>
+        <path d="M330 70l-38 70h30l-22 62 52-82h-32l24-50z" fill="#fff" opacity=".13"/>
+      </svg>
+      <div class="lhtxt">
+        <div class="lbadge"><span>⚡</span> Intelligent Building Technologies</div>
+        <div class="lnas">IBT Reporting</div>
+        <p>Radni nalozi, planovi i izvještaji sa gradilišta – na jednom mjestu.</p>
+        <div class="lchips"><span>⚡ Jaka struja</span><span>📡 Slaba struja</span><span>⚙️ Automatika</span><span>☀️ Fotonapon</span><span>🏭 Trafostanice</span></div>
+      </div>
+    </div>
+    <div class="lcard">
+      <img class="lg" alt="IBT" src="" id="loginLogo">
+      <h1>Prijava</h1>
+      <p class="sub">Izaberi svoje ime i upiši ličnu lozinku.</p>
+      <label for="loginIme">Ime i prezime</label>
+      <div class="lpolje"><span class="lik">👤</span><select id="loginIme"></select></div>
+      <label for="loginLoz">Lozinka</label>
+      <div class="lpolje"><span class="lik">🔒</span><input id="loginLoz" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="••••••"><button type="button" class="loko" id="loginOko" aria-label="Prikaži lozinku">👁</button></div>
+      <label class="lzap"><input type="checkbox" id="loginPamti" checked> Ostani prijavljen na ovom uređaju</label>
+      <button type="button" class="primary" id="loginBtn">Prijava <span class="lstr">→</span></button>
+      <div class="lerr" id="loginErr" hidden></div>
+      <p class="lfoot"><button type="button" id="loginZab" class="lzab">Zaboravio sam lozinku</button></p>
+    </div>
+    <p class="lcopy">© 2026 IBT d.o.o. · Herceg Novi · Podgorica</p>
   </div>
   <div id="loading" class="load" hidden>Učitavam…</div>
   <div id="app" hidden>
@@ -906,6 +978,7 @@ function primijeniUlogu(k) {
 }
 function prijavaEkran() {
   $('loading').hidden = true; $('login').hidden = false; $('loginLogo').src = LOGO_IBT;
+  $('loginOko').onclick = () => { const i = $('loginLoz'); i.type = i.type === 'password' ? 'text' : 'password'; $('loginOko').textContent = i.type === 'password' ? '👁' : '🙈'; };
   const l = (KONFIG.korisnici || []).map(k => k.ime).sort((a, b) => a.localeCompare(b, 'sr'));
   $('loginIme').innerHTML = '<option value="">— ' + T('izaberi svoje ime') + ' —</option>' + l.map(n => '<option value="' + esc(n) + '" data-notr>' + esc(n) + '</option>').join('');
   try { const z = localStorage.getItem(SES_KLJUC + '_zadnji'); if (z && korisnikPo(z)) $('loginIme').value = z; } catch (e) {}
@@ -992,17 +1065,46 @@ async function arhRadi() {
   ARH_RADI = true;
   try {
     const l = (await arhTx('readonly', s => s.getAll())) || [];
-    for (const st of l.sort((a, b) => a.t - b.t)) {
-      let r; try { r = await srvPost(Object.assign({}, st, { akcija: 'izvjestaj' })); } catch (e) { break; } // nema veze – pokušaj kasnije
+    for (const st of l.sort((a, b) => (a.pok || 0) - (b.pok || 0) || a.t - b.t)) {
+      if (!navigator.onLine) break;
+      if (st.podaci) { delete st.podaci; await arhTx('readwrite', s => s.put(st)); } // ostatak stare verzije – šalje se samo PDF
+      const sl = Object.assign({}, st, { akcija: 'izvjestaj' }); delete sl.greska; delete sl.pok;
+      let r; try { r = await srvPost(sl); } catch (e) { r = { ok: false, greska: e.message === 'Failed to fetch' ? T('veza prekinuta (možda prevelik fajl ili slab internet)') : e.message }; }
       if (r && r.ok) { await arhTx('readwrite', s => s.delete(st.id)); if (st.vrsta === 'nalog') setTimeout(osvjeziOdobrenja, 500); }
-      else { st.pok = (st.pok || 0) + 1; await arhTx('readwrite', s => st.pok >= 5 ? s.delete(st.id) : s.put(st)); }
+      else { st.pok = (st.pok || 0) + 1; st.greska = (r && (r.greska || r.poruka)) || T('nepoznata greška'); st.tz = Date.now(); await arhTx('readwrite', s => s.put(st)); } // ništa se ne briše samo od sebe
     }
   } catch (e) {} finally { ARH_RADI = false; arhStatus(); }
 }
 async function arhStatus() {
   let n = 0; try { n = SRV_OK() ? await arhTx('readonly', s => s.count()) : 0; } catch (e) {}
-  const el = $('uArh'); if (!el) return; el.hidden = !n; el.textContent = '☁️ ' + n; el.title = T('Izvještaji čekaju slanje na Drive');
+  let gr = 0; try { gr = n ? ((await arhTx('readonly', s => s.getAll())) || []).filter(x => (x.pok || 0) >= 2).length : 0; } catch (e) {}
+  const el = $('uArh'); if (!el) return; el.hidden = !n; el.textContent = (gr ? '⚠️ ' : '☁️ ') + n; el.style.borderColor = gr ? '#d9480f' : ''; el.style.color = gr ? '#d9480f' : '';
+  el.title = T('Izvještaji čekaju slanje na Drive');
 }
+
+/* pregled reda za slanje: šta čeka, zašto ne prolazi, ponovo pošalji / sačuvaj PDF / ukloni */
+async function arhPregled() {
+  const l = ((await arhTx('readonly', s => s.getAll())) || []).sort((a, b) => a.t - b.t);
+  const nz = { nalog: 'Radni nalog', plan: 'Plan rada', racun: 'Račun', nedjelja: 'Nedjeljni izvještaj', obaveze: 'Nedjeljne obaveze' };
+  const m = document.createElement('div'); m.className = 'lozm';
+  m.innerHTML = '<div><h3 style="margin:0 0 6px">☁️ ' + T('Čeka slanje na server') + '</h3><div class="hint" style="margin-bottom:8px">' + T('Ovi izvještaji su sačuvani na uređaju i šalju se sami čim ima veze. Ništa se ne briše samo od sebe.') + '</div>' +
+    (l.length ? l.map(x => '<div class="arhs" data-id="' + esc(x.id) + '"><b>' + T(nz[x.vrsta] || x.vrsta) + '</b> <span data-notr>' + esc(x.ime) + '</span><small>' + (Math.round((x.b64 || '').length * 0.75 / 1024)) + ' kB' +
+      (x.pok ? ' · ' + T('pokušaja') + ': ' + x.pok + (x.greska ? ' · <span style="color:#d9480f">' + esc(x.greska) + '</span>' : '') : ' · ' + T('na redu')) + '</small>' +
+      '<div class="arhb"><button type="button" data-a="pdf">⬇ PDF</button><button type="button" data-a="del" style="color:#b3261e">' + T('Ukloni') + '</button></div></div>').join('') : '<p>' + T('Sve je poslato.') + '</p>') +
+    '<div class="two" style="margin-top:12px"><button type="button" class="addmat" data-a="zatvori" style="margin:0">' + T('Zatvori') + '</button><button type="button" class="addmat" data-a="sad" style="margin:0;background:var(--acc);color:#fff;border-color:var(--acc)">' + T('Pošalji sad') + '</button></div></div>';
+  document.body.appendChild(m);
+  m.onclick = async e => {
+    const b = e.target.closest('[data-a]'); if (!b && e.target === m) return m.remove(); if (!b) return;
+    const a = b.dataset.a, row = b.closest('[data-id]'), x = row && l.find(y => y.id === row.dataset.id);
+    if (a === 'zatvori') return m.remove();
+    if (a === 'sad') { m.remove(); toast(T('Šaljem…')); await arhRadi(); const n = await arhTx('readonly', s => s.count()); toast(n ? T('Još čeka') + ': ' + n : T('Sve je poslato.')); return; }
+    if (a === 'pdf' && x) { const bin = atob(x.b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); const bl = new Blob([u8], { type: x.mime || 'application/pdf' });
+      const f = new File([bl], x.ime, { type: bl.type }); if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch (e) {} } else { const u = URL.createObjectURL(bl), aa = document.createElement('a'); aa.href = u; aa.download = x.ime; aa.click(); setTimeout(() => URL.revokeObjectURL(u), 4000); } }
+    if (a === 'del' && x && confirm(T('Ukloniti iz reda za slanje? Izvještaj NEĆE stići na server.') + '\n' + x.ime)) { await arhTx('readwrite', s => s.delete(x.id)); row.remove(); arhStatus(); }
+  };
+}
+$('uArh').onclick = arhPregled;
+
 window.addEventListener('online', () => arhRadi());
 setInterval(() => { if (KORISNIK) arhRadi(); }, 120000);
 
@@ -6210,6 +6312,18 @@ let MG_EXT_EDIT = null;
 function mgPrazno() { const n = nedjelja(0); return { id: '', od: n.od, do: n.do, kat: 'inz', inz: '', firma: '', uloga: '', extId: '', izdao: plGet('mg_izdao', '') || '', napomena: '', grupe: [{ tip: 'gr', gr: '', obaveze: [mgNovaObaveza()] }] }; }
 
 
+
+/* PC raspored: bočni meni (logo, korisnik, tabovi) + sadržaj u dvije kolone */
+(function () {
+  const app = $('app'); if (!app) return;
+  const side = document.createElement('div'), main = document.createElement('div'); side.className = 'side'; main.className = 'mainc';
+  const kids = Array.from(app.children), ti = kids.findIndex(x => x.id === 'tabs');
+  kids.forEach((x, i) => { if (i <= ti && x.id !== 'obNot') side.appendChild(x); else main.appendChild(x); });
+  app.appendChild(side); app.appendChild(main);
+  const mq = window.matchMedia('(min-width:1100px)'), pr = () => app.classList.toggle('dsk', mq.matches);
+  pr(); try { mq.addEventListener('change', pr); } catch (e) { mq.addListener(pr); }
+})();
+
 /* ---------- uprava: zaposleni – radno mjesto (RM) i ovlašćenja ---------- */
 const RM_NAZ = { 'RM-01': 'Izvršni direktor', 'RM-02': 'Operativni direktor', 'RM-03': 'Stručni saradnik za komercijalu i tendere', 'RM-04': 'Menadžer prodaje i marketinga',
   'RM-05': 'Ekonomista za finansije i administraciju', 'RM-06': 'Referent nabavke i logistike', 'RM-07': 'Magacioner', 'RM-08': 'Inženjer jake struje, BMS i automatike', 'RM-09': 'Inženjer slabe struje',
@@ -6656,7 +6770,7 @@ const LANG_KEY = 'ibt_dnevnik_lang';
 let LANG = (() => { try { return localStorage.getItem(LANG_KEY) || 'mne'; } catch (e) { return 'mne'; } })();
 
 const EN = {
-  'Dnevnik rada': 'Work log', 'Prijavi se svojim imenom i ličnom lozinkom.': 'Sign in with your name and personal password.', 'Ime i prezime': 'Full name', 'Lozinka': 'Password',
+  'Dnevnik rada': 'Work log', 'Prijavi se svojim imenom i ličnom lozinkom.': 'Sign in with your name and personal password.', 'Izaberi svoje ime i upiši ličnu lozinku.': 'Choose your name and enter your personal password.', 'Prijava': 'Sign in', 'Ostani prijavljen na ovom uređaju': 'Stay signed in on this device', 'Radni nalozi, planovi i izvještaji sa gradilišta – na jednom mjestu.': 'Work orders, plans and site reports – all in one place.', 'Fotonapon': 'Photovoltaics', 'Ime i prezime': 'Full name', 'Lozinka': 'Password',
   'Ostani prijavljen na ovom telefonu': 'Stay signed in on this phone', 'Prijava': 'Sign in', 'Zaboravljena lozinka? Javi se upravi – dobićeš novu.': 'Forgot your password? Ask the management for a new one.',
   'izaberi svoje ime': 'choose your name', 'Izaberi svoje ime.': 'Choose your name.', 'Upiši lozinku.': 'Enter your password.', 'Pogrešna lozinka. Pokušaj ponovo.': 'Wrong password. Try again.',
   '🔑 Lozinka': '🔑 Password', 'Zaboravio sam lozinku': 'I forgot my password', 'Prvo izaberi svoje ime': 'Choose your name first', 'Lozinka uprave nije tačna': 'Management password is not correct', 'Vraćena je početna lozinka – prijavi se njom': 'The initial password is restored – sign in with it',
@@ -6666,7 +6780,10 @@ const EN = {
   'Trenutna lozinka': 'Current password', 'Nova lozinka (najmanje 6 znakova)': 'New password (at least 6 characters)', 'Ponovi novu lozinku': 'Repeat the new password', 'Sačuvaj': 'Save',
   'Trenutna lozinka nije tačna': 'The current password is not correct', 'Nova lozinka mora imati najmanje 6 znakova': 'The new password must have at least 6 characters', 'Nove lozinke se ne poklapaju': 'The new passwords do not match',
   'Lozinka je promijenjena': 'Password changed', 'Lozinka nije sačuvana': 'Password was not saved', 'Autor je prijavljeni korisnik': 'The author is the signed-in user',
-  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'Trafostanice': 'Transformer substations', 'Dodatni radovi': 'Additional works', 'Dodatni rad': 'Additional work', 'dodatni radovi': 'additional works',
+  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'veza prekinuta (možda prevelik fajl ili slab internet)': 'connection dropped (file too large or weak internet)', 'nepoznata greška': 'unknown error',
+  'Čeka slanje na server': 'Waiting to be sent', 'Ovi izvještaji su sačuvani na uređaju i šalju se sami čim ima veze. Ništa se ne briše samo od sebe.': 'These reports are stored on the device and are sent automatically when online. Nothing is deleted automatically.',
+  'pokušaja': 'attempts', 'na redu': 'queued', 'Ukloni': 'Remove', 'Sve je poslato.': 'Everything has been sent.', 'Zatvori': 'Close', 'Pošalji sad': 'Send now', 'Šaljem…': 'Sending…', 'Još čeka': 'Still waiting',
+  'Ukloniti iz reda za slanje? Izvještaj NEĆE stići na server.': 'Remove from the queue? The report will NOT reach the server.', 'Trafostanice': 'Transformer substations', 'Dodatni radovi': 'Additional works', 'Dodatni rad': 'Additional work', 'dodatni radovi': 'additional works',
   'opis dodatnog rada, npr. dodatna rasvjeta garaže': 'description, e.g. extra garage lighting', 'iznos €': 'amount €', 'Fakturisano': 'Invoiced', 'šaljem u aplikaciju…': 'sending to the app…', 'Ponovo poslato u aplikaciju': 'Re-sent to the app', 'izvedeno': 'done', 'naplaćeno': 'collected', 'Izvedeno': 'Done', 'Preostalo / neizvedeno': 'Remaining / not done', 'Naplaćeno': 'Collected',
   'Fakturisano, nenaplaćeno': 'Invoiced, not collected', 'Izvedeno, nefakturisano': 'Done, not invoiced', 'Svi projekti – završenost i finansije': 'All projects – completion and finances', 'Zaposleni': 'Employees', 'Podizvođači': 'Subcontractors', 'uprava': 'management', 'inženjer': 'engineer', 'administracija': 'administration', 'tehničar': 'technician',
   'Šifre radnih mjesta su iz aneksa ugovora o radu od 01.12.2026.': 'Job codes are taken from the employment contract annexes of 01.12.2026.', 'Ovlašćenja su popunjena po Pravilniku – provjeri ih i sačuvaj.': 'Authorisations are pre-filled per the Rulebook – check and save them.', 'Server nije povezan.': 'Server not connected.', 'Nema promjena': 'No changes', 'Sačuvano': 'Saved', 'Nije sačuvano': 'Not saved',
