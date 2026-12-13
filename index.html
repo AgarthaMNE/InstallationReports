@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <!--
   IBT Dnevnik rada
-  © 2026 IBT d.o.o. – Sva prava zadržana. All rights reserved.
-  Ova aplikacija i njen izvorni kod su autorsko djelo zaštićeno Zakonom o autorskom i srodnim pravima Crne Gore.
+  © 2026 – Sva prava zadržava autor. All rights reserved by the author.
+  Ova aplikacija, njen izvorni kod, izgled, struktura, biblioteke radova i materijala i način rada su autorsko djelo
+  zaštićeno Zakonom o autorskom i srodnim pravima Crne Gore.
+  Korisnik licence: IBT d.o.o., Herceg Novi – isključivo za interne potrebe.
   Zabranjeno je kopiranje, umnožavanje, prerada, prodaja, ustupanje trećim licima i obrnuti inženjering
-  bez prethodne pisane saglasnosti nosioca prava. Neovlašćeno korišćenje povlači odgovornost u skladu sa zakonom.
+  bez prethodne pisane saglasnosti autora. Neovlašćeno korišćenje povlači odgovornost u skladu sa zakonom.
 -->
 <html lang="sr-ME">
 <head>
@@ -456,7 +458,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
       <div class="lerr" id="loginErr" hidden></div>
       <p class="lfoot"><button type="button" id="loginZab" class="lzab">Zaboravio sam lozinku</button></p>
     </div>
-    <p class="lcopy">© 2026 IBT d.o.o. · Herceg Novi · Podgorica</p>
+    <p class="lcopy">© 2026 · Sva prava zadržava autor · Korisnik licence: IBT d.o.o.</p>
   </div>
   <div id="loading" class="load" hidden>Učitavam…</div>
   <div id="app" hidden>
@@ -864,9 +866,9 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
       <button class="primary" id="plSave" type="button">📤 Napravi plan (PDF + link)</button>
     </div>
     <footer class="pravo">
-      <b>© 2026 IBT d.o.o. – Sva prava zadržana.</b>
-      <p>Aplikacija „IBT Dnevnik rada“, njen izvorni kod, izgled, struktura, biblioteke radova i materijala i način rada predstavljaju autorsko djelo zaštićeno Zakonom o autorskom i srodnim pravima Crne Gore.</p>
-      <p>Aplikaciju smiju koristiti isključivo ovlašćena lica, za interne potrebe nosioca prava. Bez prethodne pisane saglasnosti nosioca prava zabranjeno je kopiranje, umnožavanje, prerada, prodaja, ustupanje trećim licima i obrnuti inženjering aplikacije ili bilo kog njenog dijela.</p>
+      <b>© 2026 – Sva prava zadržava autor.</b>
+      <p>Aplikacija „IBT Dnevnik rada“, njen izvorni kod, izgled, struktura, biblioteke radova i materijala i način rada autorsko su djelo njenog autora, zaštićeno Zakonom o autorskom i srodnim pravima Crne Gore.</p>
+      <p>IBT d.o.o. koristi aplikaciju na osnovu dozvole (licence) autora, isključivo za svoje interne potrebe, i smiju je koristiti samo ovlašćena lica. Bez prethodne pisane saglasnosti autora zabranjeno je kopiranje, umnožavanje, prerada, prodaja, ustupanje trećim licima i obrnuti inženjering aplikacije ili bilo kog njenog dijela.</p>
       <p>Svaka zloupotreba i neovlašćeno korišćenje povlači odgovornost u skladu sa zakonom.</p>
     </footer>
   </div>
@@ -1051,7 +1053,7 @@ function zakljucajAutora(id) { const el = $(id); if (!el || !KORISNIK) return; i
 let OBJ_T = 0;
 async function osvjeziObjekte(tiho) {
   if (!SRV_OK()) return null;
-  try { const r = await srvPost({ akcija: 'objekti' }); if (!r.ok) throw new Error(r.greska || 'greška');
+  try { const r = startUzmi('obj') || await srvPost({ akcija: 'objekti' }); if (!r.ok) throw new Error(r.greska || 'greška');
     try { localStorage.setItem(OBJ_SRV, JSON.stringify(r.objekti)); } catch (e) {}
     primijeniObjekte(r.objekti); if (Array.isArray(r.zaposleni)) { ZAP = r.zaposleni; snimiZapLok(); } if (Array.isArray(r.podizvodjaci)) { PZ = r.podizvodjaci; snimiPzLok(); if (typeof renderPzInz === 'function') renderPzInz(); } if (Array.isArray(r.ormari)) { ORMARI = r.ormari; snimiOrmareLok(); if (typeof renderOrm === 'function' && KONFIG.inzenjeri) renderOrm(); } objektiUI(); OBJ_T = Date.now(); return r.objekti; }
   catch (e) { if (!tiho) toast('Nema veze sa serverom – spisak objekata nije osvježen'); return null; }
@@ -1185,9 +1187,9 @@ let ODB = [];
 async function osvjeziOdobrenja() {
   if (!SRV_OK() || !KORISNIK) return;
   if (KONFIG.inzenjeri) {
-    try { const r = await srvPost({ akcija: 'zaOdobrenje', ime: KORISNIK.ime, uloga: KORISNIK.uloga }); if (r.ok) { ODB = r.nalozi || []; renderOdb(); } } catch (e) {}
+    try { const s0 = startUzmi('odobrenja'), r = s0 ? { ok: true, nalozi: s0 } : await srvPost({ akcija: 'zaOdobrenje', ime: KORISNIK.ime, uloga: KORISNIK.uloga }); if (r.ok) { ODB = r.nalozi || []; renderOdb(); } } catch (e) {}
   }
-  try { const r = await srvPost({ akcija: 'mojiNalozi', ime: KORISNIK.ime }); if (r.ok) renderMojiNalozi(r.nalozi || []); } catch (e) {}
+  try { const s0 = startUzmi('moji'), r = s0 ? { ok: true, nalozi: s0 } : await srvPost({ akcija: 'mojiNalozi', ime: KORISNIK.ime }); if (r.ok) renderMojiNalozi(r.nalozi || []); } catch (e) {}
 }
 function renderOdb() {
   $('odbCard').hidden = !ODB.length;
@@ -1235,7 +1237,8 @@ function renderMojiNalozi(l) {
 /* podaci korisnika (nalozi, nedjeljni izvještaj, planovi, obaveze) isti na svim uređajima – čuvaju se i na serveru */
 const SYNC_PL = ['projekti', 'obaveze', 'nedjelja_nacrt', 'nedjelje', 'istorija', 'nacrt', 'sef', 'mg_istorija', 'mg_eksterni', 'mg_inzenjeri', 'mg_izdao', 'mg_nacrt', 'podizv'];
 const SYNC_T = 'ibt_sync_t_v1', SYNC_V = 'ibt_sync_vlasnik';
-let SYNC_PRL = {}, SYNC_TM = null, SYNC_SPREMNO = false, SYNC_CHK = 0;
+let SYNC_PRL = {}, SYNC_TM = null, SYNC_SPREMNO = false, SYNC_CHK = 0, START = null;
+function startUzmi(k) { if (!START || Date.now() - START.t > 30000 || START.uzeto[k] || START.r[k] === undefined) return undefined; START.uzeto[k] = 1; return START.r[k]; }
 const syncKey = k => k === 'hist' ? 'ibt_dnevnik_v1' : 'ibt_plan_v1_' + k;
 const syncT = () => { try { return JSON.parse(localStorage.getItem(SYNC_T) || '{}'); } catch (e) { return {}; } };
 const syncTSet = m => { try { localStorage.setItem(SYNC_T, JSON.stringify(m)); } catch (e) {} };
@@ -1264,7 +1267,11 @@ function syncSpojiHist(srv, lok) {
 }
 async function syncPull(rok) {
   if (!SRV_OK() || !KORISNIK) { SYNC_SPREMNO = true; return 0; }
-  let r; try { r = await Promise.race([srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime }), new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), rok || 5000))]); } catch (e) { SYNC_SPREMNO = true; return 0; }
+  const sa = r0 => Promise.race([r0, new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), rok || 5000))]);
+  let r; try { r = await sa(srvPost({ akcija: 'start', ime: KORISNIK.ime, uloga: KORISNIK.uloga }));
+    if (r && r.ok && r.podaci !== undefined) START = { t: Date.now(), r: r, uzeto: {} };
+    else r = await sa(srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime })); // stari server bez 'start'
+  } catch (e) { SYNC_SPREMNO = true; return 0; }
   if (!r || !r.ok) { SYNC_SPREMNO = true; return 0; }
   const m = syncT(), p = r.podaci || {}; let n = 0;
   ['hist'].concat(SYNC_PL).forEach(k => {
@@ -1309,7 +1316,7 @@ syncPull(5000).finally(() => call('getInitData').then(d => {
   zakljucajAutora('sastavio'); if (KONFIG.inzenjeri) { try { renderOrm(); } catch (e) {} zakljucajAutora('ndAut'); zakljucajAutora('plSef'); if (ND) ND.autor = KORISNIK.ime; if (PL) PL.sef = KORISNIK.ime; }
   if (KONFIG.menadzment && !$('mgIzdao').value) { $('mgIzdao').value = KORISNIK.ime; MG.izdao = KORISNIK.ime; }
   $('loading').hidden = true; $('app').hidden = false;
-  renderPzInz(); osvjeziObjekte(true); arhRadi(); setTimeout(osvjeziOdobrenja, 1500); setTimeout(() => provjeriObaveze(true), 2000);
+  renderPzInz(); osvjeziObjekte(true); arhRadi(); setTimeout(osvjeziOdobrenja, START ? 0 : 1500); setTimeout(() => provjeriObaveze(true), START ? 0 : 2000);
 }).catch(e => { $('loading').textContent = 'Greška: ' + (e.message || e); }));
 }
 setTimeout(() => { const k = sesija(); if (k) pokreniApp(k); else prijavaEkran(); }, 0);
@@ -6367,7 +6374,8 @@ $('ndSave').onclick = async () => {
   if (!ND.od || !ND.do || ND.do < ND.od) return toast('Provjeri period izvještaja');
   const prj = aktivniProjekti().filter(p => p.naziv.trim());
   if (obMigriraj(obSve()).some(o => obVidljiva(o) && o.status === 'ne' && !String(o.razlog || '').trim())) { $('ndOb').scrollIntoView({ behavior: 'smooth', block: 'start' }); return toast('Upiši razlog za svaki nezavršen zadatak'); }
-  if (prj.some(p => !brojU(p.ugovor))) return toast(T('Upiši ugovorenu vrijednost za projekat') + ' „' + prj.find(p => !brojU(p.ugovor)).naziv + '"');
+  const bezUg = prj.find(p => !(prjUgObj(p) || brojU(p.ugovor)));
+  if (bezUg) return toast(T('Upiši ugovorenu vrijednost za projekat') + ' „' + bezUg.naziv + '"');
   const b = $('ndSave'); b.disabled = true; b.textContent = T('Pravim izvještaj…');
   try {
     const ime = sigurnoIme(T('Nedjeljni izvještaj') + ' ' + brNedjelje(ND.od) + '. ' + (LANG === 'en' ? 'week' : 'nedjelja') + ' ' + ND.od.slice(0, 4) + ' – ' + ND.autor) + '.pdf';
@@ -6823,7 +6831,7 @@ $('mgRecent').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) r
 let OBN = [], OBN_T = 0;
 async function provjeriObaveze(sila) {
   if (!SRV_OK() || !KORISNIK || !KONFIG.inzenjeri || (!sila && Date.now() - OBN_T < 60000)) return; OBN_T = Date.now();
-  try { const r = await srvPost({ akcija: 'mojeObaveze', ime: KORISNIK.ime }); if (r.ok) { OBN = r.obaveze || []; renderObNot(); } } catch (e) {}
+  try { const s0 = startUzmi('obaveze'), r = s0 ? { ok: true, obaveze: s0 } : await srvPost({ akcija: 'mojeObaveze', ime: KORISNIK.ime }); if (r.ok) { OBN = r.obaveze || []; renderObNot(); } } catch (e) {}
 }
 function renderObNot() {
   const el = $('obNot'); el.hidden = !OBN.length;
@@ -7032,7 +7040,10 @@ const EN = {
   'PLAN RADA': 'WORK PLAN', 'Plan sastavio:': 'Plan prepared by:', 'Ekipa:': 'Crew:', '(vođa)': '(leader)', 'Prioritet': 'Priority', 'Ko radi': 'Who works', 'cijela grupa': 'whole group',
   'Plan rada naspram urađenog': 'Work plan vs. work done', 'Zadatak iz plana': 'Planned task', 'Izvršenje': 'Execution', 'Urađeno': 'Done', 'Djelimično': 'Partly', 'Nije urađeno': 'Not done',
   'Planirano': 'Planned', 'Ugrađeno': 'Installed', 'Napomena:': 'Note:',
-  '© 2026 IBT d.o.o. – Sva prava zadržana.': '© 2026 IBT d.o.o. – All rights reserved.',
+  '© 2026 – Sva prava zadržava autor.': '© 2026 – All rights reserved by the author.',
+  'Aplikacija „IBT Dnevnik rada“, njen izvorni kod, izgled, struktura, biblioteke radova i materijala i način rada autorsko su djelo njenog autora, zaštićeno Zakonom o autorskom i srodnim pravima Crne Gore.': 'The "IBT Work Log" application, its source code, design, structure, libraries of works and materials, and way of working are a copyrighted work of its author, protected under the Law on Copyright and Related Rights of Montenegro.',
+  'IBT d.o.o. koristi aplikaciju na osnovu dozvole (licence) autora, isključivo za svoje interne potrebe, i smiju je koristiti samo ovlašćena lica. Bez prethodne pisane saglasnosti autora zabranjeno je kopiranje, umnožavanje, prerada, prodaja, ustupanje trećim licima i obrnuti inženjering aplikacije ili bilo kog njenog dijela.': 'IBT d.o.o. uses the application under a licence from the author, solely for its internal purposes, and it may be used only by authorised persons. Copying, reproduction, modification, sale, transfer to third parties and reverse engineering of the application or any part of it are prohibited without the prior written consent of the author.',
+  '© 2026 · Sva prava zadržava autor · Korisnik licence: IBT d.o.o.': '© 2026 · All rights reserved by the author · Licensee: IBT d.o.o.',
   'Aplikacija „IBT Dnevnik rada“, njen izvorni kod, izgled, struktura, biblioteke radova i materijala i način rada predstavljaju autorsko djelo zaštićeno Zakonom o autorskom i srodnim pravima Crne Gore.': 'The "IBT Work Log" application, its source code, design, structure, libraries of works and materials, and way of working are a copyrighted work protected under the Law on Copyright and Related Rights of Montenegro.',
   'Aplikaciju smiju koristiti isključivo ovlašćena lica, za interne potrebe nosioca prava. Bez prethodne pisane saglasnosti nosioca prava zabranjeno je kopiranje, umnožavanje, prerada, prodaja, ustupanje trećim licima i obrnuti inženjering aplikacije ili bilo kog njenog dijela.': 'The application may be used only by authorised persons, for the internal purposes of the rights holder. Copying, reproduction, modification, sale, transfer to third parties and reverse engineering of the application or any part of it are prohibited without the prior written consent of the rights holder.',
   'Svaka zloupotreba i neovlašćeno korišćenje povlači odgovornost u skladu sa zakonom.': 'Any misuse or unauthorised use entails liability in accordance with the law.',
