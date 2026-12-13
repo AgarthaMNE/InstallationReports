@@ -375,9 +375,10 @@ input.ocrok{border-color:#14935b!important;box-shadow:0 0 0 3px #14935b22}
 .ubar button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;white-space:nowrap}
 .lozm{position:fixed;inset:0;z-index:30;background:#0008;display:grid;place-items:center;padding:16px}.lozm>div{background:var(--card);border-radius:18px;padding:18px;width:min(420px,100%)}
 .lozm h3{margin:0 0 4px}.lozm .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.lozm .two button{margin:0}
-@media (min-width:1100px){
-  .wrap{max-width:1380px;padding:20px 28px 40px}
+@media (min-width:900px){
+  .wrap{max-width:1880px;padding:20px 28px 40px}
   #app.dsk{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+  @media (max-width:1250px){#app.dsk{grid-template-columns:225px minmax(0,1fr);gap:18px}.wrap{padding:16px 18px 40px}}
   #app.dsk .side{position:sticky;top:20px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 16px;max-height:calc(100vh - 40px);overflow:auto}
   #app.dsk .side header{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:12px}
   #app.dsk .side header > div:last-child{flex-direction:row!important;justify-content:space-between;align-items:center!important}
@@ -385,22 +386,39 @@ input.ocrok{border-color:#14935b!important;box-shadow:0 0 0 3px #14935b22}
   #app.dsk .side .tabs{grid-auto-flow:row;grid-auto-columns:auto;border:0;padding:0;background:none;gap:4px;margin:0}
   #app.dsk .side .tabs button{text-align:left;padding:12px 14px;font-size:15px}
   #app.dsk .side .tabs button:not(.on):hover{background:var(--acc2);color:var(--acc)}
-  .mainc{columns:2 460px;column-gap:20px;min-width:0;padding-bottom:110px}
+  .mainc{columns:3 380px;column-gap:20px;min-width:0;padding-bottom:110px}
   #mgSeg{grid-template-columns:repeat(4,1fr)}
   .sheet #shGotovo{width:calc(100% - 28px);margin-left:auto;margin-right:auto}
   .mainc > *{break-inside:avoid}
   .mainc > [id^="pane"],.mainc > .obnot{column-span:all}
   .mainc > form{break-inside:auto}.mainc > footer{column-span:all;margin-top:10px}
-  #paneRc,#paneMg,#paneNd,#panePl{columns:2 440px;column-gap:20px}
+  #paneRc,#paneMg,#paneNd,#panePl{columns:3 380px;column-gap:20px}
   #paneRc > *,#paneMg > *,#paneNd > *,#panePl > *,.mainc .card{break-inside:avoid}
   #mgSeg{column-span:all}
-  .fz{grid-template-columns:repeat(5,1fr)}
-  .primary{left:auto;right:max(28px,calc((100vw - 1380px)/2 + 28px));transform:none;width:420px;bottom:24px}
+  .fz{grid-template-columns:repeat(5,minmax(0,1fr))}.fz button{font-size:12px;padding:9px 2px}
+  .primary{left:auto;right:max(28px,calc((100vw - 1880px)/2 + 28px));transform:none;width:420px;bottom:24px}
   .sheet{inset:28px auto 28px 50%;transform:translateX(-50%);width:min(820px,calc(100vw - 80px));border-radius:20px;border:1px solid var(--line);box-shadow:0 0 0 100vmax #0b122099,0 30px 80px #0006;overflow:hidden}
   .sheet .primary,.sheet #shGotovo{position:sticky;left:auto;right:auto;transform:none;width:auto}
   .lozm>div{width:460px}
   #toast{top:24px}
 }
+
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22260%22 height=%22260%22 viewBox=%220 0 260 260%22%3E%3Cg fill=%22none%22 stroke=%22#00838b%22 stroke-width=%221.4%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.07%22%3E%3Cpath d=%22M0 40h60l18 18h52l14-14h116%22/%3E%3Cpath d=%22M0 150h34l18-18h66l18 18h124%22/%3E%3Cpath d=%22M90 260v-52l22-22h48l16-16v-42%22/%3E%3Cpath d=%22M200 0v34l-20 20h-30%22/%3E%3Cpath d=%22M260 210h-44l-20 20h-46%22/%3E%3C/g%3E%3Cg fill=%22#00838b%22 opacity=%22.09%22%3E%3Ccircle cx=%22144%22 cy=%2244%22 r=%224%22/%3E%3Ccircle cx=%22118%22 cy=%22132%22 r=%224%22/%3E%3Ccircle cx=%22176%22 cy=%22128%22 r=%224%22/%3E%3Ccircle cx=%22150%22 cy=%2254%22 r=%224%22/%3E%3Ccircle cx=%22150%22 cy=%22230%22 r=%224%22/%3E%3C/g%3E%3C/svg%3E");background-attachment:fixed}
+#app header{background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22420%22 height=%22200%22 viewBox=%220 0 420 200%22%3E%3Cg fill=%22none%22 stroke=%22#fff%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.18%22%3E%3Cpath d=%22M190 30h60l16 16h60l14-14h90%22/%3E%3Cpath d=%22M230 110h40l18-18h50l18 18h70%22/%3E%3Cpath d=%22M300 200v-36l20-20h40l14-14%22/%3E%3Cpath d=%22M160 200v-20l16-16h44%22/%3E%3C/g%3E%3Cg fill=%22#fff%22 opacity=%22.3%22%3E%3Ccircle cx=%22326%22 cy=%2246%22 r=%224%22/%3E%3Ccircle cx=%22338%22 cy=%2292%22 r=%224%22/%3E%3Ccircle cx=%22374%22 cy=%22130%22 r=%224%22/%3E%3Ccircle cx=%22220%22 cy=%22164%22 r=%224%22/%3E%3C/g%3E%3Cpath d=%22M372 18l-30 56h24l-18 50 42-66h-26l20-40z%22 fill=%22#fff%22 opacity=%22.16%22/%3E%3C/svg%3E") right bottom/auto 100% no-repeat,linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);color:#fff;border-radius:20px;padding:14px 16px 18px;overflow:hidden;box-shadow:0 10px 30px #00838b33}
+#app header::after{left:16px;right:16px;bottom:8px;height:3px;opacity:.85;background:linear-gradient(90deg,#fff 0%,#fff 55%,#9fc3e6 55%,#9fc3e6 100%)}
+#app header .lg{background:#fff;border-radius:10px;padding:4px 8px;height:40px;box-shadow:0 2px 8px #0002}
+#app header .lg-d{display:none!important}#app header .lg-l{display:block!important}
+#app header .hi{color:#fff;text-shadow:0 1px 2px #0002}#app header .sub{color:#e3f5f6}
+#app header .lang{background:#ffffff1f;border-color:#ffffff55}#app header .lang button{color:#fff}#app header .lang button.on{background:#fff;color:#00838b}
+#app header .fire{box-shadow:0 4px 14px #0003}
+.tabs button.on{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box-shadow:0 4px 12px #00838b40}
+.primary{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%)}
+h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box-shadow:0 2px 6px #00838b40}
+.card{background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%2270%22 viewBox=%220 0 120 70%22%3E%3Cg fill=%22none%22 stroke=%22#00838b%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%22.14%22%3E%3Cpath d=%22M120 14H86l-12 12H52%22/%3E%3Cpath d=%22M120 38h-20l-10 10H70%22/%3E%3C/g%3E%3Cg fill=%22#00838b%22 opacity=%22.2%22%3E%3Ccircle cx=%2250%22 cy=%2226%22 r=%223%22/%3E%3Ccircle cx=%2268%22 cy=%2248%22 r=%223%22/%3E%3C/g%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0 top 0}
+.chip.on,.fz button.on{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);border-color:#00838b}
+.ubar button{transition:border-color .15s}.ubar button:hover{border-color:var(--acc)}
+@media (prefers-color-scheme:dark){body{background-image:none}.card{background-image:none}}
+@media (min-width:900px){#app.dsk .side header{margin:-6px -4px 14px}}
 </style>
 </head>
 <body>
@@ -6320,7 +6338,7 @@ function mgPrazno() { const n = nedjelja(0); return { id: '', od: n.od, do: n.do
   const kids = Array.from(app.children), ti = kids.findIndex(x => x.id === 'tabs');
   kids.forEach((x, i) => { if (i <= ti && x.id !== 'obNot') side.appendChild(x); else main.appendChild(x); });
   app.appendChild(side); app.appendChild(main);
-  const mq = window.matchMedia('(min-width:1100px)'), pr = () => app.classList.toggle('dsk', mq.matches);
+  const mq = window.matchMedia('(min-width:900px)'), pr = () => app.classList.toggle('dsk', mq.matches);
   pr(); try { mq.addEventListener('change', pr); } catch (e) { mq.addListener(pr); }
 })();
 
