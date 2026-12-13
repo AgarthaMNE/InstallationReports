@@ -100,6 +100,7 @@ textarea{min-height:84px;resize:vertical}
 .drd3 label input{width:16px;height:16px;margin:0;padding:0}.drd3 label.dis{opacity:.4}
 .arhs{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13.5px}.arhs small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.arhb{display:flex;gap:6px;margin-top:6px}.arhb button{flex:1;margin:0;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px;font:inherit;font-size:13px;font-weight:600}
 .nalsrv{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--acc2);color:var(--acc);font-weight:600;font-size:14px;text-align:left}.nalsrv.ok{background:#e6f4ea;color:#1b7f3b}.nalsrv.err{background:#fff1e6;color:#b3261e}
+.syncbar{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:25;background:#16202e;color:#fff;border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 10px 30px #0005;display:flex;gap:10px;align-items:center;max-width:calc(100% - 24px)}.syncbar button{margin:0;border:0;border-radius:9px;background:#00a3ad;color:#fff;font:inherit;font-weight:700;padding:7px 12px}
 .katlb{display:block;margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 .katsel{width:100%;font-size:16px;font-weight:700;padding:12px;border-radius:12px}
 .agr{border:1.5px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card);overflow:hidden}
@@ -1230,9 +1231,72 @@ function renderMojiNalozi(l) {
 }
 
 /* ---------- inicijalizacija ---------- */
+
+/* podaci korisnika (nalozi, nedjeljni izvještaj, planovi, obaveze) isti na svim uređajima – čuvaju se i na serveru */
+const SYNC_PL = ['projekti', 'obaveze', 'nedjelja_nacrt', 'nedjelje', 'istorija', 'nacrt', 'sef', 'mg_istorija', 'mg_eksterni', 'mg_inzenjeri', 'mg_izdao', 'mg_nacrt', 'podizv'];
+const SYNC_T = 'ibt_sync_t_v1', SYNC_V = 'ibt_sync_vlasnik';
+let SYNC_PRL = {}, SYNC_TM = null, SYNC_SPREMNO = false, SYNC_CHK = 0;
+const syncKey = k => k === 'hist' ? 'ibt_dnevnik_v1' : 'ibt_plan_v1_' + k;
+const syncT = () => { try { return JSON.parse(localStorage.getItem(SYNC_T) || '{}'); } catch (e) { return {}; } };
+const syncTSet = m => { try { localStorage.setItem(SYNC_T, JSON.stringify(m)); } catch (e) {} };
+function syncVlasnik(ime) {
+  try {
+    const v = localStorage.getItem(SYNC_V);
+    if (v && v !== ime) { ['hist'].concat(SYNC_PL).forEach(k => localStorage.removeItem(syncKey(k))); localStorage.removeItem(SYNC_T); } // drugi korisnik na istom uređaju – ne miješaj podatke
+    if (v !== ime) { localStorage.setItem(SYNC_V, ime); const m = syncT(); ['hist'].concat(SYNC_PL).forEach(k => { if (localStorage.getItem(syncKey(k)) != null && !m[k]) m[k] = 1; }); syncTSet(m); }
+  } catch (e) {}
+}
+function syncMark(k) {
+  if (!SYNC_SPREMNO || (k !== 'hist' && SYNC_PL.indexOf(k) < 0)) return;
+  const m = syncT(); m[k] = Date.now(); syncTSet(m); SYNC_PRL[k] = 1;
+  clearTimeout(SYNC_TM); SYNC_TM = setTimeout(syncPush, 2500);
+}
+async function syncPush() {
+  if (!SRV_OK() || !KORISNIK || !navigator.onLine) return;
+  const m = syncT();
+  for (const k of Object.keys(SYNC_PRL)) {
+    try { const r = await srvPost({ akcija: 'kpSnimi', ime: KORISNIK.ime, kljuc: k, t: m[k] || Date.now(), v: localStorage.getItem(syncKey(k)) || '' }); if (r && r.ok) delete SYNC_PRL[k]; } catch (e) { break; }
+  }
+}
+function syncSpojiHist(srv, lok) {
+  const po = {}; (srv || []).concat(lok || []).forEach(x => { if (x && x.id != null) po[x.id] = Object.assign(po[x.id] || {}, x); });
+  return Object.values(po).sort((a, b) => String(a.datum + (a.id || '')).localeCompare(String(b.datum + (b.id || '')))).slice(-300);
+}
+async function syncPull(rok) {
+  if (!SRV_OK() || !KORISNIK) { SYNC_SPREMNO = true; return 0; }
+  let r; try { r = await Promise.race([srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime }), new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), rok || 5000))]); } catch (e) { SYNC_SPREMNO = true; return 0; }
+  if (!r || !r.ok) { SYNC_SPREMNO = true; return 0; }
+  const m = syncT(), p = r.podaci || {}; let n = 0;
+  ['hist'].concat(SYNC_PL).forEach(k => {
+    const sv = p[k], lt = m[k] || 0, lokal = localStorage.getItem(syncKey(k));
+    if (k === 'hist') {
+      let sl = []; try { sl = sv ? JSON.parse(sv.v || '[]') : []; } catch (e) {}
+      let ll = []; try { ll = JSON.parse(lokal || '[]'); } catch (e) {}
+      const sp = syncSpojiHist(sl, ll);
+      if (sp.length !== ll.length) { try { localStorage.setItem(syncKey(k), JSON.stringify(sp)); } catch (e) {} n++; }
+      if (sp.length !== sl.length) SYNC_PRL[k] = 1;
+      m[k] = Math.max(lt, (sv && sv.t) || 0) || Date.now();
+    } else if (sv && (sv.t || 0) > lt) { try { if (sv.v === '') localStorage.removeItem(syncKey(k)); else localStorage.setItem(syncKey(k), sv.v); } catch (e) {} m[k] = sv.t; n++; }
+    else if (lokal != null && (!sv || lt > (sv.t || 0))) SYNC_PRL[k] = 1;
+  });
+  syncTSet(m); SYNC_SPREMNO = true; if (Object.keys(SYNC_PRL).length) setTimeout(syncPush, 1500);
+  return n;
+}
+/* dok je aplikacija otvorena: provjeri ima li novijih podataka sa drugog uređaja */
+async function syncProvjeri() {
+  if (!SYNC_SPREMNO || !SRV_OK() || !KORISNIK || Date.now() - SYNC_CHK < 90000) return; SYNC_CHK = Date.now();
+  let r; try { r = await srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime }); } catch (e) { return; }
+  if (!r || !r.ok) return; const m = syncT(), p = r.podaci || {};
+  const novije = Object.keys(p).some(k => k !== 'hist' ? (p[k].t || 0) > (m[k] || 0) : (p[k].t || 0) > (m[k] || 0) + 1000);
+  if (novije && !$('syncBar')) { const b = document.createElement('div'); b.id = 'syncBar'; b.className = 'syncbar';
+    b.innerHTML = '🔄 ' + T('Ima novijih podataka sa drugog uređaja.') + ' <button type="button">' + T('Osvježi') + '</button>'; b.querySelector('button').onclick = () => location.reload(); document.body.appendChild(b); }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncProvjeri(); if (Object.keys(SYNC_PRL).length) syncPush(); } });
+setInterval(() => { if (Object.keys(SYNC_PRL).length) syncPush(); }, 60000);
+
 function pokreniApp(k) {
-  primijeniUlogu(k); $('loading').hidden = false;
-call('getInitData').then(d => {
+  primijeniUlogu(k); $('loading').hidden = false; syncVlasnik(k.ime);
+syncPull(5000).finally(() => call('getInitData').then(d => {
   S.d = d; S.ekipa = new Set(d.me.ime ? [d.me.ime] : []);
   $('sastavio').innerHTML = '<option value="">— izaberi ko sastavlja izvještaj —</option>' +
     d.zaposleni.map(n => '<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
@@ -1246,7 +1310,7 @@ call('getInitData').then(d => {
   if (KONFIG.menadzment && !$('mgIzdao').value) { $('mgIzdao').value = KORISNIK.ime; MG.izdao = KORISNIK.ime; }
   $('loading').hidden = true; $('app').hidden = false;
   renderPzInz(); osvjeziObjekte(true); arhRadi(); setTimeout(osvjeziOdobrenja, 1500); setTimeout(() => provjeriObaveze(true), 2000);
-}).catch(e => { $('loading').textContent = 'Greška: ' + (e.message || e); });
+}).catch(e => { $('loading').textContent = 'Greška: ' + (e.message || e); }));
 }
 setTimeout(() => { const k = sesija(); if (k) pokreniApp(k); else prijavaEkran(); }, 0);
 
@@ -4960,7 +5024,7 @@ const pad2 = n => ('0' + n).slice(-2);
 const danasKey = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 const dKey = d => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
 function hist() { try { return JSON.parse(localStorage.getItem(KLJUC) || '[]'); } catch (e) { return []; } }
-function sacuvajHist(h) { try { localStorage.setItem(KLJUC, JSON.stringify(h.slice(-300))); } catch (e) {} }
+function sacuvajHist(h) { try { localStorage.setItem(KLJUC, JSON.stringify(h.slice(-300))); } catch (e) {} try { syncMark('hist'); } catch (e) {} }
 function zadnjiSastavio() { try { return localStorage.getItem(KLJUC + '_sastavio') || ''; } catch (e) { return ''; } }
 function minute(t) { const m = String(t || '').match(/^(\d{1,2}):(\d{2})/); return m ? (+m[1]) * 60 + (+m[2]) : null; }
 function niz(dani) {
@@ -5462,8 +5526,8 @@ $('rcNew').onclick = () => {
 const PRIO = { H: 'Hitno', V: 'Visok', N: 'Normalan' };
 const PL_KLJUC = 'ibt_plan_v1';
 const plGet = (k, d) => { try { const v = localStorage.getItem(PL_KLJUC + '_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
-const plSet = (k, v) => { try { localStorage.setItem(PL_KLJUC + '_' + k, JSON.stringify(v)); } catch (e) {} };
-const plDel = k => { try { localStorage.removeItem(PL_KLJUC + '_' + k); } catch (e) {} };
+const plSet = (k, v) => { try { localStorage.setItem(PL_KLJUC + '_' + k, JSON.stringify(v)); } catch (e) {} try { syncMark(k); } catch (e) {} };
+const plDel = k => { try { localStorage.removeItem(PL_KLJUC + '_' + k); } catch (e) {} try { syncMark(k); } catch (e) {} };
 let PL = null, PLOUT = null;
 const sutraKey = () => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
 const novaGrupa = n => ({ naziv: T('Grupa') + ' ' + n, objekat: '', clanovi: [], podizv: [], vodja: '', zadaci: [], cart: [], nap: '' });
@@ -6838,7 +6902,7 @@ const EN = {
   'Trenutna lozinka': 'Current password', 'Nova lozinka (najmanje 6 znakova)': 'New password (at least 6 characters)', 'Ponovi novu lozinku': 'Repeat the new password', 'Sačuvaj': 'Save',
   'Trenutna lozinka nije tačna': 'The current password is not correct', 'Nova lozinka mora imati najmanje 6 znakova': 'The new password must have at least 6 characters', 'Nove lozinke se ne poklapaju': 'The new passwords do not match',
   'Lozinka je promijenjena': 'Password changed', 'Lozinka nije sačuvana': 'Password was not saved', 'Autor je prijavljeni korisnik': 'The author is the signed-in user',
-  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'iz podataka o objektu': 'from the site data', 'Unosi uprava u podacima o objektu': 'Entered by management in the site data', 'Uprava još nije upisala vrijednost za ovaj objekat': 'Management has not entered a value for this site yet', 'Šaljem nalog na odobrenje…': 'Sending the report for approval…', 'Poslato na odobrenje': 'Sent for approval', 'Poslato na server': 'Sent to the server', 'već je bio odobren': 'already approved',
+  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'Ima novijih podataka sa drugog uređaja.': 'There is newer data from another device.', 'Osvježi': 'Refresh', 'iz podataka o objektu': 'from the site data', 'Unosi uprava u podacima o objektu': 'Entered by management in the site data', 'Uprava još nije upisala vrijednost za ovaj objekat': 'Management has not entered a value for this site yet', 'Šaljem nalog na odobrenje…': 'Sending the report for approval…', 'Poslato na odobrenje': 'Sent for approval', 'Poslato na server': 'Sent to the server', 'već je bio odobren': 'already approved',
   'Nalog NIJE stigao na server': 'The report did NOT reach the server', 'sačuvan je na telefonu i šalje se ponovo (☁️ gore)': 'it is stored on the phone and will be re-sent (☁️ above)', 'PDF nije spreman za slanje': 'PDF is not ready to send',
   'Ova verzija aplikacije nije povezana sa serverom – nalog NIJE poslat na odobrenje. Pošalji PDF ručno i javi upravi.': 'This app version is not connected to the server – the report was NOT sent for approval. Send the PDF manually and tell management.', 'veza prekinuta (možda prevelik fajl ili slab internet)': 'connection dropped (file too large or weak internet)', 'nepoznata greška': 'unknown error',
   'Čeka slanje na server': 'Waiting to be sent', 'Ovi izvještaji su sačuvani na uređaju i šalju se sami čim ima veze. Ništa se ne briše samo od sebe.': 'These reports are stored on the device and are sent automatically when online. Nothing is deleted automatically.',
