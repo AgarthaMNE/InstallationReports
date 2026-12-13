@@ -99,6 +99,7 @@ textarea{min-height:84px;resize:vertical}
 .drd3{display:flex;gap:6px;margin-top:6px}.drd3 label{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12px;border:1px solid var(--line);border-radius:8px;padding:6px 2px;margin:0;color:var(--ink)}
 .drd3 label input{width:16px;height:16px;margin:0;padding:0}.drd3 label.dis{opacity:.4}
 .arhs{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13.5px}.arhs small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.arhb{display:flex;gap:6px;margin-top:6px}.arhb button{flex:1;margin:0;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px;font:inherit;font-size:13px;font-weight:600}
+.nalsrv{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--acc2);color:var(--acc);font-weight:600;font-size:14px;text-align:left}.nalsrv.ok{background:#e6f4ea;color:#1b7f3b}.nalsrv.err{background:#fff1e6;color:#b3261e}
 .katlb{display:block;margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 .katsel{width:100%;font-size:16px;font-weight:700;padding:12px;border-radius:12px}
 .agr{border:1.5px solid var(--line);border-radius:14px;margin-top:8px;background:var(--card);overflow:hidden}
@@ -1123,6 +1124,30 @@ async function arhPregled() {
 }
 $('uArh').onclick = arhPregled;
 
+
+/* nalog: sačuvaj u red (za svaki slučaj) i odmah pokušaj slanje – rezultat se vidi na ekranu */
+async function posaljiNalog(r, o) {
+  const el = () => $('nalSrv'), pisi = (t, c) => { const x = el(); if (x) { x.textContent = t; x.className = 'nalsrv ' + (c || ''); } };
+  if (!SRV_OK()) return pisi('⚠️ ' + T('Ova verzija aplikacije nije povezana sa serverom – nalog NIJE poslat na odobrenje. Pošalji PDF ručno i javi upravi.'), 'err');
+  let st = null;
+  const uid = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  try { st = { id: 'nalog|' + uid, uid: uid, vrsta: 'nalog', ime: r.pdf.name, b64: await blobB64(r.pdf.blob), mime: r.pdf.blob.type || 'application/pdf', objekti: (o.objekti || []).filter(Boolean),
+    datum: o.datum || '', osoba: '', meta: o.meta || null, autor: KORISNIK ? KORISNIK.ime : '', t: Date.now(), pok: 0 }; } catch (e) { return pisi('⚠️ ' + T('PDF nije spreman za slanje') + ': ' + e.message, 'err'); }
+  let uRedu = true; try { await arhTx('readwrite', s => s.put(st)); } catch (e) { uRedu = false; }
+  pisi('⏳ ' + T('Šaljem nalog na odobrenje…') + ' (' + Math.round(st.b64.length * 0.75 / 1024) + ' kB)');
+  let x; try { const sl = Object.assign({}, st, { akcija: 'izvjestaj' }); delete sl.pok; x = await srvPost(sl); }
+  catch (e) { x = { ok: false, greska: e.message === 'Failed to fetch' ? T('veza prekinuta (možda prevelik fajl ili slab internet)') : e.message }; }
+  if (x && x.ok) {
+    if (uRedu) { try { await arhTx('readwrite', s => s.delete(st.id)); } catch (e) {} }
+    pisi('📨 ' + (x.status === 'Čeka odobrenje' || x.rukovodilac !== undefined ? T('Poslato na odobrenje') + (x.rukovodilac ? ': ' + x.rukovodilac : '') : T('Poslato na server')) + (x.vec ? ' (' + T('već je bio odobren') + ')' : ''), 'ok');
+    setTimeout(osvjeziOdobrenja, 500);
+  } else {
+    if (uRedu) { st.pok = 1; st.greska = (x && (x.greska || x.poruka)) || T('nepoznata greška'); try { await arhTx('readwrite', s => s.put(st)); } catch (e) {} }
+    pisi('⚠️ ' + T('Nalog NIJE stigao na server') + ': ' + ((x && (x.greska || x.poruka)) || T('nepoznata greška')) + (uRedu ? ' – ' + T('sačuvan je na telefonu i šalje se ponovo (☁️ gore)') : ''), 'err');
+  }
+  arhStatus();
+}
+
 window.addEventListener('online', () => arhRadi());
 setInterval(() => { if (KORISNIK) arhRadi(); }, 120000);
 
@@ -1921,7 +1946,7 @@ function resetForm(){
 }
 
 function success(r){
-  if (r.pdf && r.pdf.blob) arhiviraj('nalog', r.pdf.blob, r.pdf.name, { objekti: [r.objekat], datum: r.datum, meta: { ekipa: Array.from(S.ekipa || []), povezano: (S.radovi || []).filter(x => x.det && x.det.ormar).map(x => ({ fp: x.fp, vrste: x.vrste, ormar: x.det.ormar })), rukovodilac: ((KONFIG.objekti || []).find(o => o.naziv === r.objekat) || {}).rukovodilac || '' } });
+  if (r.pdf && r.pdf.blob) setTimeout(() => posaljiNalog(r, { objekti: [r.objekat], datum: r.datum, meta: { ekipa: Array.from(S.ekipa || []), povezano: (S.radovi || []).filter(x => x.det && x.det.ormar).map(x => ({ fp: x.fp, vrste: x.vrste, ormar: x.det.ormar })), rukovodilac: ((KONFIG.sviObjekti || KONFIG.objekti || []).find(o => o.naziv === r.objekat) || {}).rukovodilac || '' } }), 50);
   Object.assign(S.d, {streak:r.streak, sedmicaSati:r.sedmicaSati, sedmicaDana:r.sedmicaDana, lastKm:r.lastKm});
   if(r.procPoslije!=null) S.d.procenti[r.objekat]=r.procPoslije;
   if(!S.d.nedavni.includes(r.objekat)) S.d.nedavni.unshift(r.objekat), S.d.nedavni=S.d.nedavni.slice(0,4);
@@ -1934,7 +1959,7 @@ function success(r){
       '<a id="dlPdf" class="full" download="'+esc(P.name)+'">⬇ Preuzmi PDF ponovo</a>'+
       '<a id="waLink" class="full" target="_blank" rel="noopener" hidden>💬 Otvori WhatsApp (priloži preuzeti PDF)</a></div>'+
       '<div id="dlInfo" class="msg" style="margin-top:0">⬇ PDF se preuzima na ovaj uređaj…</div>' : '';
-  $('done').innerHTML = '<div class="done"><div class="big">✅</div><h3>Radni nalog je spreman!</h3><p>PDF je napravljen na ovom uređaju.</p>'+msg+
+  $('done').innerHTML = '<div class="done"><div class="big">✅</div><h3>Radni nalog je spreman!</h3><p>PDF je napravljen na ovom uređaju.</p>'+msg+'<div id="nalSrv" class="nalsrv">⏳ '+T('Šaljem nalog na odobrenje…')+'</div>'+
     '<div class="stat"><div><b>🔥 '+r.streak+'</b><small>dana zaredom</small></div><div><b>'+r.sedmicaSati+'h</b><small>ove sedmice</small></div></div>'+pdfHtml+
     '<button class="primary" style="position:static;transform:none;width:100%" onclick="$(\'done\').hidden=true">Gotovo</button></div>';
   if (P.blob) pripremiPdf(P, r);
@@ -1980,6 +2005,17 @@ function renderRecent(m){
    SAMOSTALNI REŽIM – bez servera i bez Google Drive-a.
    Katalozi su ugrađeni ispod (KONFIG); istorija se čuva samo na ovom uređaju.
    ===================================================================== */
+/* jednokratno čišćenje podataka iz testiranja (prijava, lozinke i jezik ostaju) */
+(function () {
+  try {
+    const R = 'ibt_reset_v1', OZNAKA = '2026-12-13-cisto';
+    if (localStorage.getItem(R) === OZNAKA) return;
+    const cuvaj = ['ibt_sesija_v1', 'ibt_lozinke_v1', 'ibt_dnevnik_lang', 'ibt_sifra_uprave', 'ibt_objekti_srv_v1', 'ibt_ormari_v1', 'ibt_zap_v1', 'ibt_pz_v1'];
+    Object.keys(localStorage).forEach(k => { if (/^ibt_/.test(k) && cuvaj.indexOf(k) < 0) localStorage.removeItem(k); });
+    try { indexedDB.deleteDatabase('ibt_arhiva'); } catch (e) {}
+    localStorage.setItem(R, OZNAKA);
+  } catch (e) {}
+})();
 const KONFIG = {
  "inzenjeriSpisak": [
   "Srđan Todorović",
@@ -4865,7 +4901,7 @@ function pdfHtml_(z, o, logo) {
     red('Mjesto polaska', e(z.polazak) + (z.okvirnoKm ? ' <span class="mut">(≈ ' + e(z.okvirnoKm) + ' km)</span>' : '')) +
     red('Radno vrijeme', e(z.od) + ' – ' + e(z.do) + ' <span class="mut">(' + fmtQ(z.sati) + ' h)</span>') +
     red('Ekipa', ekipaTxt) + (z.odg ? red('Odgovorno lice', u(z.odg.ime) + (z.odg.ovl ? ' <span class="mut">(ovlašćenje ' + e(z.odg.ovl.split('').join(', ')) + ')</span>' : '') +
-      (z.odg.treba && String(z.odg.ovl || '').indexOf(z.odg.treba) < 0 ? '<div style="color:#c62828;font-weight:bold;font-size:8pt">bez ovlašćenja ' + e(z.odg.treba) + ' za ove radove</div>' : '')) : '') + red('Broj ljudi', e(z.ljudi) + ' <span class="mut">· ' + fmtQ(z.sati * z.ljudi) + ' čovjek-sati</span>') +
+      (z.odg.treba && !ovlIma(z.odg.ovl, z.odg.treba) ? '<div style="color:#c62828;font-weight:bold;font-size:8pt">bez ovlašćenja ' + e(z.odg.treba) + ' za ove radove</div>' : '')) : '') + red('Broj ljudi', e(z.ljudi) + ' <span class="mut">· ' + fmtQ(z.sati * z.ljudi) + ' čovjek-sati</span>') +
     red('Dolazak / odlazak', PR.vrD || PR.vrO ? (hm(PR.vrD) || '—') + ' – ' + (hm(PR.vrO) || '—') + (naGr ? ' <span class="mut">(' + naGr + ' na gradilištu)</span>' : '') : '') +
     red('Vozilo', vozTxt) +
     '</table></div></td></tr></table>' +
@@ -4986,7 +5022,7 @@ async function napraviPdf(html, ime) {
     return await html2pdf().set({
       margin: [10, 12, 9, 12], filename: ime,
       image: { type: 'jpeg', quality: 0.95 },
-      html2canvas: { scale: 2, backgroundColor: '#ffffff', windowWidth: 703, scrollX: 0, scrollY: 0, useCORS: true },
+      html2canvas: { scale: 2, backgroundColor: '#ffffff', windowWidth: 703, scrollX: 0, scrollY: 0, x: 0, y: 0, useCORS: true },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
       pagebreak: { mode: ['css'], avoid: ['.mt tr', '.rk tr', '.prob', '.pite tr'] }
     }).from(el).outputPdf('blob');
@@ -5862,8 +5898,10 @@ const obSve = () => plGet('obaveze', []);
 const obSnimi = l => plSet('obaveze', l);
 const noviId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 /* proračun za projekat u periodu */
+const prjObj = p => (KONFIG.sviObjekti || KONFIG.objekti || []).find(o => String(o.naziv || '').trim().toLowerCase() === String(p.naziv || '').trim().toLowerCase());
+const prjUgObj = p => { const o = prjObj(p); return o && brojU(o.vrijednost) > 0 ? brojU(o.vrijednost) : 0; };
 function prjStanje(p, od, doo) {
-  const ug = brojU(p.ugovor), sum = (l, f) => l.filter(f).reduce((a, x) => a + brojU(x.iznos), 0);
+  const ug = prjUgObj(p) || brojU(p.ugovor), sum = (l, f) => l.filter(f).reduce((a, x) => a + brojU(x.iznos), 0);
   const doK = x => !x.datum || x.datum <= doo, uP = x => x.datum && x.datum >= od && x.datum <= doo;
   const dod = (p.dodatni || []).filter(doK), dS = (l, f) => l.filter(f).reduce((a, x) => a + brojU(x.iznos), 0), dodN = (p.dodatni || []).filter(uP);
   const dodUk = dS(dod, () => true), dodIzv = dS(dod, x => x.izveden), dodFakt = dS(dod, x => x.fakturisan), dodNapl = dS(dod, x => x.naplacen), ug0 = ug, ugD = ug + dodUk;
@@ -5914,7 +5952,8 @@ function renderPrj() {
     if (otv) {
       h += '<div class="pb"><label>' + T('Projekat / objekat') + '</label><input data-k="naziv" list="objList" value="' + esc(p.naziv) + '" data-notr>' +
         '<div class="two"><div><label>' + T('Investitor') + '</label><input data-k="investitor" value="' + esc(p.investitor || '') + '" data-notr></div>' +
-        '<div><label>' + T('Ugovorena vrijednost (€)') + '</label><input data-k="ugovor" inputmode="decimal" value="' + esc(p.ugovor) + '"></div></div>' +
+        (prjUgObj(p) ? '<div><label>' + T('Ugovorena vrijednost (€)') + '</label><input value="' + esc(evr(prjUgObj(p))) + '" readonly style="opacity:.8" title="' + esc(T('Unosi uprava u podacima o objektu')) + '"><div class="hint" style="margin-top:3px">🏗 ' + T('iz podataka o objektu') + '</div></div></div>' :
+          '<div><label>' + T('Ugovorena vrijednost (€)') + '</label><input data-k="ugovor" inputmode="decimal" value="' + esc(p.ugovor) + '"><div class="hint" style="margin-top:3px">' + T('Uprava još nije upisala vrijednost za ovaj objekat') + '</div></div></div>') +
         '<div class="plsub">' + T('Situacije (izvedeni radovi)') + '<button type="button" data-act="sadd">＋ ' + T('Situacija') + '</button></div>' +
         (p.situacije.length ? '<div class="sr hd"><span>' + T('Br.') + '</span><span>' + T('Datum') + '</span><span>' + T('Iznos (€)') + '</span><span></span></div>' : '') +
         p.situacije.map((x, j) => '<div class="sr" data-l="situacije" data-j="' + j + '"><input data-f="br" value="' + esc(x.br) + '"><input type="date" data-f="datum" value="' + esc(x.datum) + '"><input data-f="iznos" inputmode="decimal" value="' + esc(x.iznos) + '"><button type="button" data-act="xdel">✕</button></div>').join('') +
@@ -5992,7 +6031,7 @@ $('ndPrj').addEventListener('input', e => {
   if (bars[1]) { bars[1].querySelector('i').style.width = Math.min(100, st.pFakt) + '%'; bars[1].lastElementChild.textContent = pct(st.pFakt); }
   renderNdKpi();
 });
-$('ndPrj').addEventListener('change', e => { if (e.target.type === 'date' || e.target.type === 'checkbox') { const y = window.scrollY; renderPrj(); window.scrollTo(0, y); } });
+$('ndPrj').addEventListener('change', e => { if (e.target.type === 'date' || e.target.type === 'checkbox' || e.target.dataset.k === 'naziv') { const y = window.scrollY; renderPrj(); window.scrollTo(0, y); } });
 $('ndPrj').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return; const pe = b.closest('[data-p]'), i = +pe.dataset.p, l = prjSvi(), p = l[i], a = b.dataset.act;
   if (a === 'tog') ND_OTV = ND_OTV === i ? -1 : i;
@@ -6435,6 +6474,7 @@ function renderPzInz() {
 }
 
 /* ---------- radni nalog: odgovorno lice sa ovlašćenjem (čl. 25) – samo upozorava, ne blokira ---------- */
+function ovlIma(o, tr) { o = String(o || ''); return !tr || o.indexOf(tr) >= 0 || (tr === 'D' && !!o) || (tr === 'B' && o.indexOf('A') >= 0); }
 const OVL_NAZ = { A: 'A – rad sa naponom', B: 'B – montaža', C: 'C – šemirnica', D: 'D – pomoćni radovi' };
 function ovlPotrebno(radovi) { const v = []; (radovi || []).forEach(r => (r.vrste || []).forEach(x => v.push(x)));
   if (v.some(x => /Ispitivanje|mjerenj|Puštanje|Servis|intervencij|Manipulacij/i.test(x))) return 'A';
@@ -6445,7 +6485,7 @@ let ODG_RUCNO = '';
 function odgUI() {
   const box = $('odgBox'); if (!box || !S.ekipa) return;
   const ek = Array.from(S.ekipa); box.hidden = !ek.some(n => zapOvl(n)) || !ek.length; if (box.hidden) return;
-  const tr = ovlPotrebno(S.radovi), ima = n => !tr || zapOvl(n).indexOf(tr) >= 0;
+  const tr = ovlPotrebno(S.radovi), ima = n => ovlIma(zapOvl(n), tr);
   const izb = ODG_RUCNO && ek.indexOf(ODG_RUCNO) >= 0 ? ODG_RUCNO : (ek.find(n => n === $('sastavio').value && ima(n)) || ek.find(ima) || (ek.indexOf($('sastavio').value) >= 0 ? $('sastavio').value : ek[0]));
   const html = ek.map(n => '<option value="' + esc(n) + '"' + (n === izb ? ' selected' : '') + ' data-notr>' + esc(n) + (zapOvl(n) ? ' (' + zapOvl(n).split('').join(', ') + ')' : '') + '</option>').join('');
   if ($('odgLice').innerHTML !== html) $('odgLice').innerHTML = html;
@@ -6798,7 +6838,9 @@ const EN = {
   'Trenutna lozinka': 'Current password', 'Nova lozinka (najmanje 6 znakova)': 'New password (at least 6 characters)', 'Ponovi novu lozinku': 'Repeat the new password', 'Sačuvaj': 'Save',
   'Trenutna lozinka nije tačna': 'The current password is not correct', 'Nova lozinka mora imati najmanje 6 znakova': 'The new password must have at least 6 characters', 'Nove lozinke se ne poklapaju': 'The new passwords do not match',
   'Lozinka je promijenjena': 'Password changed', 'Lozinka nije sačuvana': 'Password was not saved', 'Autor je prijavljeni korisnik': 'The author is the signed-in user',
-  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'veza prekinuta (možda prevelik fajl ili slab internet)': 'connection dropped (file too large or weak internet)', 'nepoznata greška': 'unknown error',
+  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'iz podataka o objektu': 'from the site data', 'Unosi uprava u podacima o objektu': 'Entered by management in the site data', 'Uprava još nije upisala vrijednost za ovaj objekat': 'Management has not entered a value for this site yet', 'Šaljem nalog na odobrenje…': 'Sending the report for approval…', 'Poslato na odobrenje': 'Sent for approval', 'Poslato na server': 'Sent to the server', 'već je bio odobren': 'already approved',
+  'Nalog NIJE stigao na server': 'The report did NOT reach the server', 'sačuvan je na telefonu i šalje se ponovo (☁️ gore)': 'it is stored on the phone and will be re-sent (☁️ above)', 'PDF nije spreman za slanje': 'PDF is not ready to send',
+  'Ova verzija aplikacije nije povezana sa serverom – nalog NIJE poslat na odobrenje. Pošalji PDF ručno i javi upravi.': 'This app version is not connected to the server – the report was NOT sent for approval. Send the PDF manually and tell management.', 'veza prekinuta (možda prevelik fajl ili slab internet)': 'connection dropped (file too large or weak internet)', 'nepoznata greška': 'unknown error',
   'Čeka slanje na server': 'Waiting to be sent', 'Ovi izvještaji su sačuvani na uređaju i šalju se sami čim ima veze. Ništa se ne briše samo od sebe.': 'These reports are stored on the device and are sent automatically when online. Nothing is deleted automatically.',
   'pokušaja': 'attempts', 'na redu': 'queued', 'Ukloni': 'Remove', 'Sve je poslato.': 'Everything has been sent.', 'Zatvori': 'Close', 'Pošalji sad': 'Send now', 'Šaljem…': 'Sending…', 'Još čeka': 'Still waiting',
   'Ukloniti iz reda za slanje? Izvještaj NEĆE stići na server.': 'Remove from the queue? The report will NOT reach the server.', 'Trafostanice': 'Transformer substations', 'Dodatni radovi': 'Additional works', 'Dodatni rad': 'Additional work', 'dodatni radovi': 'additional works',
