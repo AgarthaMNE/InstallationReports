@@ -6394,12 +6394,18 @@ async function obServerPotvrdi(ids) { if (!SRV_OK() || !ids.length) return; try 
 setInterval(() => { if (!document.hidden) provjeriObaveze(); }, 120000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) provjeriObaveze(); });
 /* uprava: status primanja u listi poslatih spiskova */
+mgStatusi.poslato = {};
 async function mgStatusi() {
   if (!SRV_OK()) return; const h = plGet('mg_istorija', []).slice(0, 10), ids = h.map(m => m.id).filter(Boolean); if (!ids.length) return;
   try { const r = await srvPost({ akcija: 'obavezeStatus', ids: ids }); if (!r.ok) return;
-    const rows = $('mgRecent').querySelectorAll('.plrec');
-    h.forEach((m, i) => { const st = r.status[m.id], row = rows[i]; if (!row || !st) return; const sp = row.querySelector('span'); if (!sp || sp.querySelector('.obst')) return;
+    const rows = $('mgRecent').querySelectorAll('.plrec'), d7 = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10), fale = [];
+    h.forEach((m, i) => { const st = r.status[m.id], row = rows[i];
+      if (!st && m.kat !== 'ext' && m.inz && String(m.do || m.od || '') >= d7 && !mgStatusi.poslato[m.id]) { mgStatusi.poslato[m.id] = 1; fale.push(m);
+        const sp0 = row && row.querySelector('span'); if (sp0 && !sp0.querySelector('.obst')) sp0.insertAdjacentHTML('beforeend', '<span class="obst ne">⟳ ' + T('šaljem u aplikaciju…') + '</span>'); }
+      if (!row || !st) return; const sp = row.querySelector('span'); if (!sp || sp.querySelector('.obst')) return;
       sp.insertAdjacentHTML('beforeend', st.primljeno ? '<span class="obst ok">✓ ' + T('primio') + ' ' + esc(st.primljeno) + '</span>' : '<span class="obst ne">⏳ ' + T('još nije otvorio') + '</span>'); });
+    if (fale.length) { let n = 0; for (const m of fale) { try { const x = await srvPost({ akcija: 'obavezeSnimi', c: m, primalac: m.inz }); if (x && x.ok) n++; } catch (e) {} }
+      if (n) { toast(T('Ponovo poslato u aplikaciju') + ': ' + n); renderMgRecent(); } }
   } catch (e) {}
 }
 
@@ -6411,15 +6417,15 @@ async function primiObavezeIzLinka() {
   primiObaveze(m); obServerPotvrdi([m.id]);
 }
 function primiObaveze(m) {
-    const l = obMigriraj(obSve()), stare = l.filter(o => o.nalogId === m.id), nove = [];
+    const l = obMigriraj(obSve()), stare = l.filter(o => o.nalogId === m.id || (o.nalogDatum === m.od && o.dodijelio === m.izdao)), nove = [], zamijenjene = new Set();
     const naziv = T('Nedjeljne obaveze') + ' – ' + brNedjelje(m.od) + '. ' + (LANG === 'en' ? 'week' : 'nedjelja');
     m.grupe.forEach(g => g.obaveze.forEach(o => {
       const tip = mgTip(g), naz = tip === 'ost' ? '' : g.gr;
-      const st = stare.find(x => x.opis === o.opis && (x.gradiliste || '') === naz && (!x.tip || x.tip === tip));
+      const st = stare.find(x => !zamijenjene.has(x.id) && x.opis === o.opis && (x.gradiliste || '') === naz && (!x.tip || x.tip === tip)); if (st) zamijenjene.add(st.id);
       nove.push(Object.assign({ id: noviId(), status: '', razlog: '', statusDatum: '', gotovo: false, gotovoDatum: '' }, st || {}, {
         opis: o.opis, rok: o.rok, prio: o.prio, gradiliste: naz, tip: tip, dodijelio: m.izdao, nalog: naziv, nalogId: m.id, nalogDatum: m.od, napomenaUprave: m.napomena || '' }));
     }));
-    obSnimi(l.filter(o => o.nalogId !== m.id).concat(nove));
+    obSnimi(l.filter(o => o.nalogId !== m.id && !zamijenjene.has(o.id)).concat(nove));
     if (ND && (m.od !== ND.od)) { ND.od = m.od; ND.do = m.do; ndSacuvaj(); }
     prebaciTab('nd'); renderNd(); setTimeout(() => $('ndOb').scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
     toast(T('Primljene obaveze od uprave') + ': ' + nove.length); $('toast').style.background = 'var(--acc)'; setTimeout(() => $('toast').style.background = '', 3600);
@@ -6445,7 +6451,7 @@ const EN = {
   'Trenutna lozinka': 'Current password', 'Nova lozinka (najmanje 6 znakova)': 'New password (at least 6 characters)', 'Ponovi novu lozinku': 'Repeat the new password', 'Sačuvaj': 'Save',
   'Trenutna lozinka nije tačna': 'The current password is not correct', 'Nova lozinka mora imati najmanje 6 znakova': 'The new password must have at least 6 characters', 'Nove lozinke se ne poklapaju': 'The new passwords do not match',
   'Lozinka je promijenjena': 'Password changed', 'Lozinka nije sačuvana': 'Password was not saved', 'Autor je prijavljeni korisnik': 'The author is the signed-in user',
-  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'izvedeno': 'done', 'naplaćeno': 'collected', 'Izvedeno': 'Done', 'Preostalo / neizvedeno': 'Remaining / not done', 'Naplaćeno': 'Collected',
+  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'šaljem u aplikaciju…': 'sending to the app…', 'Ponovo poslato u aplikaciju': 'Re-sent to the app', 'izvedeno': 'done', 'naplaćeno': 'collected', 'Izvedeno': 'Done', 'Preostalo / neizvedeno': 'Remaining / not done', 'Naplaćeno': 'Collected',
   'Fakturisano, nenaplaćeno': 'Invoiced, not collected', 'Izvedeno, nefakturisano': 'Done, not invoiced', 'Svi projekti – završenost i finansije': 'All projects – completion and finances', 'Zaposleni': 'Employees', 'Podizvođači': 'Subcontractors', 'uprava': 'management', 'inženjer': 'engineer', 'administracija': 'administration', 'tehničar': 'technician',
   'Šifre radnih mjesta su iz aneksa ugovora o radu od 01.12.2026.': 'Job codes are taken from the employment contract annexes of 01.12.2026.', 'Ovlašćenja su popunjena po Pravilniku – provjeri ih i sačuvaj.': 'Authorisations are pre-filled per the Rulebook – check and save them.', 'Server nije povezan.': 'Server not connected.', 'Nema promjena': 'No changes', 'Sačuvano': 'Saved', 'Nije sačuvano': 'Not saved',
   'neaktivnih': 'inactive', 'neaktivan': 'inactive', 'Upiši naziv firme': 'Enter company name', 'Već postoji podizvođač sa tim nazivom': 'A subcontractor with that name already exists', 'Podizvođač je sačuvan': 'Subcontractor saved',
