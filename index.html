@@ -927,7 +927,7 @@ async function arhiviraj(vrsta, blob, ime, o) {
   if (!SRV_OK() || !blob) return;
   try {
     const st = { id: vrsta + '|' + ime, vrsta: vrsta, ime: ime, b64: await blobB64(blob), mime: blob.type || 'application/pdf', objekti: (o.objekti || []).filter(Boolean),
-      datum: o.datum || '', osoba: o.osoba || '', meta: o.meta || null, podaci: o.podaci ? JSON.stringify(o.podaci) : '', autor: KORISNIK ? KORISNIK.ime : '', t: Date.now(), pok: 0 };
+      datum: o.datum || '', osoba: o.osoba || '', meta: o.meta || null, autor: KORISNIK ? KORISNIK.ime : '', t: Date.now(), pok: 0 };
     await arhTx('readwrite', s => s.put(st));
   } catch (e) { return; }
   arhRadi();
@@ -952,6 +952,33 @@ async function arhStatus() {
 window.addEventListener('online', () => arhRadi());
 setInterval(() => { if (KORISNIK) arhRadi(); }, 120000);
 
+
+
+/* pečat odobrenja: inženjer utisne oznaku na originalni PDF (pdf-lib se učitava samo pri odobravanju) */
+function ucitajPdfLib() {
+  if (window.PDFLib) return Promise.resolve();
+  const izvori = ['https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js', 'https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js'];
+  return izvori.reduce((p, u) => p.catch(() => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = u; sc.onload = () => window.PDFLib ? res() : rej(new Error('pdf-lib')); sc.onerror = () => { sc.remove(); rej(new Error('PDF modul nije učitan')); }; document.head.appendChild(sc); })), Promise.reject());
+}
+function pecatPng(ime, kad) {
+  const k = 12, W = 128 * k, H = 7 * k, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  g.fillStyle = '#e6f4ea'; g.strokeStyle = '#1b7f3b'; g.lineWidth = 3; const r = 10;
+  g.beginPath(); g.moveTo(r, 2); g.lineTo(W - r, 2); g.quadraticCurveTo(W - 2, 2, W - 2, r); g.lineTo(W - 2, H - r); g.quadraticCurveTo(W - 2, H - 2, W - r, H - 2); g.lineTo(r, H - 2); g.quadraticCurveTo(2, H - 2, 2, H - r); g.lineTo(2, r); g.quadraticCurveTo(2, 2, r, 2); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#1b7f3b'; g.textBaseline = 'middle'; g.font = 'bold ' + (3.4 * k) + 'px Arial, Helvetica, sans-serif';
+  const t1 = '✓ ODOBRENO', t2 = '  ·  Rukovodilac radova: ' + ime + '  ·  ' + kad + '  (elektronski, IBT Dnevnik rada)';
+  g.fillText(t1, 2.2 * k, H / 2 + 1); const w1 = g.measureText(t1).width;
+  g.font = (3 * k) + 'px Arial, Helvetica, sans-serif'; g.fillText(t2, 2.2 * k + w1, H / 2 + 1, W - 4.4 * k - w1);
+  return new Promise(res => c.toBlob(b => b.arrayBuffer().then(res), 'image/png'));
+}
+async function pecatOdobrenja(b64, ime) {
+  await ucitajPdfLib();
+  const d = new Date(), p2 = x => String(x).padStart(2, '0'), kad = p2(d.getDate()) + '.' + p2(d.getMonth() + 1) + '.' + d.getFullYear() + '. u ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  const bin = atob(b64), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  const doc = await PDFLib.PDFDocument.load(u8), slika = await doc.embedPng(await pecatPng(ime, kad)), mm = 72 / 25.4;
+  doc.getPages().forEach(pg => { const { width, height } = pg.getSize(), w = 128 * mm, h = 7 * mm;
+    pg.drawImage(slika, { x: width - 12 * mm - w, y: height - 1.6 * mm - h, width: w, height: h }); });
+  return await blobB64(new Blob([await doc.save()], { type: 'application/pdf' }));
+}
 
 /* ---------- odobravanje radnih naloga (inženjer koji vodi gradilište) i status za tehničara ---------- */
 let ODB = [];
@@ -988,15 +1015,12 @@ $('odbLista').onclick = async e => {
   let pdfB64 = '';
   if (b.dataset.a === 'ok') {
     b.disabled = true; b.textContent = '⏳';
-    try { const r0 = await srvPost({ akcija: 'nalogPdf', id: id, podaci: true });
-      if (r0.ok && r0.podaci) { const P0 = JSON.parse(r0.podaci); P0.z.odobrenje = { ime: KORISNIK.ime, vrijeme: new Date().toISOString() };
-        const html = pdfHtml_(P0.z, P0.o, { ibt: LOGO_IBT, siemens: LOGO_SIEMENS, iso: LOGO_ISO });
-        pdfB64 = await blobB64(await napraviPdf(html, r0.ime)); }
-    } catch (x) { if (!confirm(T('PDF sa oznakom odobrenja nije napravljen') + ' (' + x.message + '). ' + T('Odobriti bez oznake?'))) { b.disabled = false; b.textContent = '✅ ' + T('Odobri'); return; } }
+    try { const r0 = await srvPost({ akcija: 'nalogPdf', id: id }); if (!r0.ok) throw new Error(r0.greska); pdfB64 = await pecatOdobrenja(r0.b64, KORISNIK.ime); }
+    catch (x) { if (!confirm(T('Pečat odobrenja nije dodat u PDF') + ' (' + x.message + '). ' + T('Odobriti bez pečata?'))) { b.disabled = false; b.textContent = '✅ ' + T('Odobri'); return; } }
   }
   try { const r = await srvPost({ akcija: 'nalogOdluka', id: id, odluka: b.dataset.a === 'ok' ? 'OK' : 'NE', komentar: kom, ime: KORISNIK.ime, uloga: KORISNIK.uloga, pdf: pdfB64 });
     if (!r.ok) throw new Error(r.greska); ODB = r.nalozi || []; renderOdb(); toast(b.dataset.a === 'ok' ? 'Nalog je odobren i poslat upravi' : 'Nalog je vraćen tehničaru'); }
-  catch (x) { toast(T('Nije uspjelo') + ': ' + (x.message === 'Failed to fetch' ? T('nema interneta') : x.message)); }
+  catch (x) { toast(T('Nije uspjelo') + ': ' + (x.message === 'Failed to fetch' ? T('nema interneta') : x.message)); renderOdb(); }
 };
 function renderMojiNalozi(l) {
   $('mnCard').hidden = !l.length;
@@ -1722,7 +1746,7 @@ function resetForm(){
 }
 
 function success(r){
-  if (r.pdf && r.pdf.blob) arhiviraj('nalog', r.pdf.blob, r.pdf.name, { objekti: [r.objekat], datum: r.datum, meta: { ekipa: Array.from(S.ekipa || []), povezano: (S.radovi || []).filter(x => x.det && x.det.ormar).map(x => ({ fp: x.fp, vrste: x.vrste, ormar: x.det.ormar })), rukovodilac: ((KONFIG.objekti || []).find(o => o.naziv === r.objekat) || {}).rukovodilac || '' }, podaci: r.podaci || null });
+  if (r.pdf && r.pdf.blob) arhiviraj('nalog', r.pdf.blob, r.pdf.name, { objekti: [r.objekat], datum: r.datum, meta: { ekipa: Array.from(S.ekipa || []), povezano: (S.radovi || []).filter(x => x.det && x.det.ormar).map(x => ({ fp: x.fp, vrste: x.vrste, ormar: x.det.ormar })), rukovodilac: ((KONFIG.objekti || []).find(o => o.naziv === r.objekat) || {}).rukovodilac || '' } });
   Object.assign(S.d, {streak:r.streak, sedmicaSati:r.sedmicaSati, sedmicaDana:r.sedmicaDana, lastKm:r.lastKm});
   if(r.procPoslije!=null) S.d.procenti[r.objekat]=r.procPoslije;
   if(!S.d.nedavni.includes(r.objekat)) S.d.nedavni.unshift(r.objekat), S.d.nedavni=S.d.nedavni.slice(0,4);
@@ -4271,7 +4295,6 @@ function pdfHtml_(z, o, logo) {
   const pad = n => ('0' + n).slice(-2);
   const up = z.upisano ? new Date(z.upisano) : null;
   const upisanoTxt = up ? pad(up.getDate()) + '.' + pad(up.getMonth() + 1) + '.' + up.getFullYear() + '. u ' + pad(up.getHours()) + ':' + pad(up.getMinutes()) : '';
-  const od_ = z.odobrenje ? new Date(z.odobrenje.vrijeme) : null, odobrenoTxt = od_ ? pad(od_.getDate()) + '.' + pad(od_.getMonth() + 1) + '.' + od_.getFullYear() + '. u ' + pad(od_.getHours()) + ':' + pad(od_.getMinutes()) : '';
   const fmtQ = x => { const n = Number(x); return (Math.round(n * 100) / 100).toString().replace('.', ','); };
   const TEAL = '#00919a', BLUE = '#648eb7', INK = '#1d2b36', MUT = '#6b7a88', LINE = '#d7e0e8', SOFT = '#eef6f7';
 
@@ -4394,9 +4417,6 @@ function pdfHtml_(z, o, logo) {
     '.kmt td.uk{background:' + TEAL + ';text-align:center}.kmt td.uk .kn{color:#d9f0f2}' +
     '.tip{display:inline-block;background:' + TEAL + ';color:#fff;border-radius:4px;padding:1px 7px;font-size:8pt;font-weight:bold;letter-spacing:.4px;text-transform:uppercase}.tip.kv{background:#d9480f}' +
     '.potpis2{margin-top:10px}.potpis2 td{width:50%;padding:0 12px 0 0;vertical-align:top;font-size:8.5pt;color:' + MUT + '}.potpis2 td+td{padding:0 0 0 12px}' +
-    '.potpis2.p3 td{width:33%}.odbp{color:#1b7f3b;font-weight:bold;font-size:11pt;letter-spacing:1px;line-height:30px;height:34px;overflow:hidden}' +
-    '.odbz{display:inline-block;background:#e6f4ea;color:#1b7f3b;border:1px solid #1b7f3b;border-radius:4px;padding:1px 6px;font-weight:bold;font-size:8pt}' +
-    '.odbc{display:inline-block;background:#fff4e5;color:#b35c00;border:1px solid #e0a050;border-radius:4px;padding:1px 6px;font-size:8pt}' +
     '.potpis2 .pt{font-size:8.5pt;font-weight:bold;color:' + TEAL + ';letter-spacing:.3px}.potpis2 .pp{height:34px}.potpis2 .lin{border-top:1px solid ' + INK + ';padding-top:4px}' +
     '.potpis td{padding-top:6px;width:50%;font-size:8.5pt;color:' + MUT + '}.potpis .lin{border-top:1px solid ' + INK + ';width:85%;padding-top:4px}' +
     '.foot{margin-top:5px;border-top:1px solid ' + LINE + ';padding-top:8px;font-size:7.5pt;color:' + MUT + '}' +
@@ -4410,8 +4430,7 @@ function pdfHtml_(z, o, logo) {
 
     // NASLOV
     '<table class="naslov"><tr><td><h1>RADNI NALOG <span style="font-weight:normal">br.</span> <span data-notr>' + e(z.id) + '</span></h1>' +
-    '<div class="sub">Datum: <b>' + datumTxt + '</b>' + (z.tip ? ' &nbsp;<span class="tip' + (z.tip === 'Defektaža' ? ' kv' : '') + '">' + e(z.tip) + '</span>' : '') +
-      (z.odobrenje ? ' &nbsp;<span class="odbz">✓ ODOBRENO · ' + u(z.odobrenje.ime) + ' · ' + e(odobrenoTxt) + '</span>' : z.trebaOdob ? ' &nbsp;<span class="odbc">Čeka odobrenje rukovodioca' + (z.ruk ? ': ' + u(z.ruk) : '') + '</span>' : '') + '</div></td>' +
+    '<div class="sub">Datum: <b>' + datumTxt + '</b>' + (z.tip ? ' &nbsp;<span class="tip' + (z.tip === 'Defektaža' ? ' kv' : '') + '">' + e(z.tip) + '</span>' : '') + '</div></td>' +
     '<td class="datum"><div class="d">' + datumTxt + '</div><div class="w">' + dani[dt.getDay()] + '</div></td></tr></table>' +
 
     // OBJEKAT + RAD
@@ -4463,11 +4482,9 @@ function pdfHtml_(z, o, logo) {
       : '<div class="ok">✓ Nije bilo problema ni zastoja u radu.</div>') + '</div>' +
 
     // POTPISI
-    '<table class="potpis2' + (z.odobrenje || z.trebaOdob ? ' p3' : '') + '"><tr>' +
+    '<table class="potpis2"><tr>' +
     '<td><div class="pt">Za IBT d.o.o.</div><div class="pp"></div><div class="lin"><b style="color:' + INK + '">' + u(z.upisao) + '</b><br>Ime, prezime i potpis</div></td>' +
     '<td><div class="pt">Za korisnika</div><div class="pp"></div><div class="lin">' + (o.investitor ? '<b style="color:' + INK + '">' + u(o.investitor) + '</b><br>' : '') + 'Ime, prezime i potpis</div></td>' +
-    (z.odobrenje ? '<td><div class="pt">Odobrio – rukovodilac radova</div><div class="pp odbp">✓ ODOBRENO</div><div class="lin"><b style="color:' + INK + '">' + u(z.odobrenje.ime) + '</b><br>Elektronski odobreno ' + e(odobrenoTxt) + '</div></td>'
-      : z.trebaOdob ? '<td><div class="pt">Odobrava – rukovodilac radova</div><div class="pp"></div><div class="lin">' + (z.ruk ? '<b style="color:' + INK + '">' + u(z.ruk) + '</b><br>' : '') + 'Čeka odobrenje</div></td>' : '') +
     '</tr></table>' +
     '<div class="mut" style="font-size:7.5pt;margin-top:3px">Radni nalog sastavio ' + u(z.upisao) + ' · ' + e(upisanoTxt) + '</div>' +
 
@@ -4584,9 +4601,7 @@ const DEMO = {
       od: d.od, do: d.do, sati: sati, opis: String(d.opis || '').trim(), vrste: d.vrste, radovi: d.radovi || [], faze: faze, ugradjeno: d.ugradjeno,
       materijal: String(d.materijal || '').trim(), vozilo: d.vozilo, kmP: kmP, kmK: kmK, km: km, kmBez: String(d.kmBez || '').trim(), put: d.put || null, prisustvo: d.prisustvo || null, plan: d.plan || null, problem: String(d.problem || '').trim() };
     const o = KONFIG.objekti.find(x => x.naziv === d.objekat) || { naziv: d.objekat };
-    z.trebaOdob = SRV_OK(); z.ruk = o.rukovodilac || '';
-    const oP = { naziv: o.naziv, puni: o.puni, lokacija: o.lokacija, investitor: o.investitor, ugovor: o.ugovor, nadzor: o.nadzor, rukovodilac: o.rukovodilac };
-    const html = pdfHtml_(z, oP,
+    const html = pdfHtml_(z, { naziv: o.naziv, puni: o.puni, lokacija: o.lokacija, investitor: o.investitor, ugovor: o.ugovor, nadzor: o.nadzor, rukovodilac: o.rukovodilac },
       { ibt: LOGO_IBT, siemens: LOGO_SIEMENS, iso: LOGO_ISO });
     const p = d.datum.split('-');
     const ime = (LANG === 'en' ? 'Work order ' : 'Radni nalog ') + p[2] + '.' + p[1] + '.' + p[0] + ' – ' + d.objekat + ' – ' + d.sastavio + '.pdf';
@@ -4599,7 +4614,7 @@ const DEMO = {
     try { localStorage.setItem(KLJUC + '_polazak', d.polazak); } catch (e) {}
     try { localStorage.setItem(KLJUC + '_sastavio', d.sastavio); } catch (e) {}
     const s = stanje();
-    return { pdf: { blob: blob, name: ime }, datum: d.datum, objekat: d.objekat, sastavio: d.sastavio, podaci: { z: z, o: oP },
+    return { pdf: { blob: blob, name: ime }, datum: d.datum, objekat: d.objekat, sastavio: d.sastavio,
       streak: s.streak, sedmicaSati: s.sedmicaSati, sedmicaDana: s.sedmicaDana, lastKm: s.lastKm, moji: s.moji };
   }
 };
@@ -6126,8 +6141,7 @@ const EN = {
   'Trenutna lozinka': 'Current password', 'Nova lozinka (najmanje 6 znakova)': 'New password (at least 6 characters)', 'Ponovi novu lozinku': 'Repeat the new password', 'Sačuvaj': 'Save',
   'Trenutna lozinka nije tačna': 'The current password is not correct', 'Nova lozinka mora imati najmanje 6 znakova': 'The new password must have at least 6 characters', 'Nove lozinke se ne poklapaju': 'The new passwords do not match',
   'Lozinka je promijenjena': 'Password changed', 'Lozinka nije sačuvana': 'Password was not saved', 'Autor je prijavljeni korisnik': 'The author is the signed-in user',
-  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'PDF sa oznakom odobrenja nije napravljen': 'The PDF with the approval mark was not created', 'Odobriti bez oznake?': 'Approve without the mark?',
-  'Čeka odobrenje rukovodioca': 'Awaiting site manager approval', 'Odobrio – rukovodilac radova': 'Approved by – site manager', 'Odobrava – rukovodilac radova': 'To be approved by – site manager', 'Čeka odobrenje': 'Awaiting approval', 'Elektronski odobreno': 'Electronically approved', 'Gradilište vodi': 'Site manager', 'on odobrava nalog': 'approves the report', 'Nalozi za odobrenje': 'Reports to approve', 'Vrati': 'Return', 'Odobri': 'Approve',
+  '📌 Obaveze': '📌 Tasks', 'Oblast materijala': 'Material area', 'Pečat odobrenja nije dodat u PDF': 'The approval stamp was not added to the PDF', 'Odobriti bez pečata?': 'Approve without the stamp?', 'Gradilište vodi': 'Site manager', 'on odobrava nalog': 'approves the report', 'Nalozi za odobrenje': 'Reports to approve', 'Vrati': 'Return', 'Odobri': 'Approve',
   'Status mojih naloga': 'My reports status', 'Čeka odobrenje': 'Awaiting approval', 'Odobren': 'Approved', 'Vraćen na doradu': 'Returned for correction', 'čeka': 'waiting for', 'Razlog': 'Reason', 'vodi': 'managed by',
   'Nalog je odobren i poslat upravi': 'Report approved and sent to management', 'Nalog je vraćen tehničaru': 'Report returned to the technician', 'Nije uspjelo': 'Failed', 'PDF nije otvoren': 'PDF not opened',
   'Odobriti nalog': 'Approve report', 'Zašto se nalog vraća tehničaru? (vidjeće razlog u aplikaciji)': 'Why is the report returned to the technician? (they will see the reason in the app)', 'Ormari i centrale po objektu': 'Cabinets and panels per site', '＋ Dodaj ormar / centralu': '＋ Add cabinet / panel', 'Broj provodnika': 'Number of conductors',
