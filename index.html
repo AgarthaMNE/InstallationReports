@@ -789,7 +789,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
     <div id="paneVz" hidden>
       <section class="card" id="vzSek">
         <h2><span class="n">🚗</span>Vozni park</h2>
-        <div class="hint">Registracija i atest PP aparata: <span class="vd n1"></span> žuto – ističe za manje od 30 dana · <span class="vd n2"></span> narandžasto – manje od 10 dana · <span class="vd n3"></span> crveno – isteklo, <b>vozilo se ne može izabrati u nalogu</b>. Servis: žuto 1.000 km prije, narandžasto kad je prekoračen. Kilometraža se sama ažurira iz naloga (slika kilometar-sata).</div>
+        <div class="hint">Registracija i atest PP aparata (PP aparat samo za teretna vozila – podešava se u vozilu): <span class="vd n1"></span> žuto – ističe za manje od 30 dana · <span class="vd n2"></span> narandžasto – manje od 10 dana · <span class="vd n3"></span> crveno – isteklo, <b>vozilo se ne može izabrati u nalogu</b>. Servis: žuto 1.000 km prije, narandžasto kad je prekoračen. Kilometraža se sama ažurira iz naloga (slika kilometar-sata).</div>
         <div class="srvinfo" id="vzInfo"></div>
         <button type="button" class="addmat" id="vzNovi">＋ Novo vozilo</button>
         <div class="objf" id="vzForma" hidden>
@@ -798,6 +798,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
           <div class="two"><div><label for="vfKm">Kilometraža (zadnja)</label><input id="vfKm" inputmode="numeric" autocomplete="off"></div><div><label for="vfServ">Sljedeći mali servis (km)</label><input id="vfServ" inputmode="numeric" autocomplete="off"></div></div>
           <div class="two"><div><label for="vfZup">Veliki servis – zupčasti (km)</label><input id="vfZup" inputmode="numeric" autocomplete="off"></div><div></div></div>
           <label for="vfNap">Napomena</label><textarea id="vfNap" rows="2"></textarea>
+          <label class="lzap"><input type="checkbox" id="vfPpOb" checked> PP aparat obavezan (teretno vozilo)</label>
           <label class="lzap"><input type="checkbox" id="vfAkt" checked> Aktivno (u upotrebi)</label>
           <div class="two" style="margin-top:12px"><button type="button" class="addmat" id="vfOtk" style="margin:0">Otkaži</button><button type="button" class="addmat" id="vfOk" style="margin:0;background:var(--acc);color:#fff;border-color:var(--acc)">Sačuvaj</button></div>
         </div>
@@ -1322,11 +1323,16 @@ function syncSpojiHist(srv, lok) {
 async function syncPull(rok) {
   if (!SRV_OK() || !KORISNIK) { SYNC_SPREMNO = true; return 0; }
   const sa = r0 => Promise.race([r0, new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), rok || 5000))]);
-  let r; try { r = await sa(srvPost(Object.assign({ akcija: 'start', ime: KORISNIK.ime, uloga: KORISNIK.uloga }, KORISNIK.uloga === 'adm' ? { svi: nrSvi(), nrDatum: nrZadnjiRadni() } : {})));
+  let r; const zahtjev = srvPost(Object.assign({ akcija: 'start', ime: KORISNIK.ime, uloga: KORISNIK.uloga }, KORISNIK.uloga === 'adm' ? { svi: nrSvi(), nrDatum: nrZadnjiRadni() } : {})); try { r = await sa(zahtjev);
     if (r && r.ok && r.podaci !== undefined) START = { t: Date.now(), r: r, uzeto: {} };
     else r = await sa(srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime })); // stari server bez 'start'
-  } catch (e) { SYNC_SPREMNO = true; return 0; }
+  } catch (e) { // server je spor (npr. prvi poziv poslije pauze) – aplikacija se otvara odmah, a podaci se primijene čim stignu
+    zahtjev.then(r2 => { if (r2 && r2.ok && r2.podaci !== undefined) { START = { t: Date.now(), r: r2, uzeto: {} }; if (syncPrimijeni(r2) > 0) syncTraka(T('Stigli su podaci sa drugog uređaja.')); } }).catch(() => {});
+    SYNC_SPREMNO = true; return 0; }
   if (!r || !r.ok) { SYNC_SPREMNO = true; return 0; }
+  return syncPrimijeni(r);
+}
+function syncPrimijeni(r) {
   const m = syncT(), p = r.podaci || {}; let n = 0;
   ['hist'].concat(SYNC_PL).forEach(k => {
     const sv = p[k], lt = m[k] || 0, lokal = localStorage.getItem(syncKey(k));
@@ -1370,15 +1376,26 @@ async function syncProvjeri() {
     else if ((sv.v || '') === (lok || '')) { m[k] = sv.t; mt = true; return; }
     novije = true; });
   if (mt) syncTSet(m);
-  if (novije && !$('syncBar')) { const b = document.createElement('div'); b.id = 'syncBar'; b.className = 'syncbar';
-    b.innerHTML = '🔄 ' + T('Ima novijih podataka sa drugog uređaja.') + ' <button type="button">' + T('Osvježi') + '</button>'; b.querySelector('button').onclick = () => location.reload(); document.body.appendChild(b); }
+  if (novije) syncTraka(T('Ima novijih podataka sa drugog uređaja.'));
 }
+/* traka "osvježi": prije ponovnog učitavanja podaci se preuzmu i upišu, pa se traka ne vraća */
+function syncTraka(tekst) {
+  if ($('syncBar')) return; const b = document.createElement('div'); b.id = 'syncBar'; b.className = 'syncbar';
+  b.innerHTML = '🔄 ' + tekst + ' <button type="button">' + T('Osvježi') + '</button>';
+  b.querySelector('button').onclick = async e => { e.target.disabled = true; e.target.textContent = '⏳';
+    try { const r = await Promise.race([srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime }), new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), 15000))]); if (r && r.ok) syncPrimijeni(r); } catch (x) {}
+    location.reload(); };
+  document.body.appendChild(b);
+}
+try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { if (!(e.data && e.data.ibtNovaVerzija) || $('verBar')) return;
+  const b = document.createElement('div'); b.id = 'verBar'; b.className = 'syncbar'; b.innerHTML = '✨ ' + T('Stigla je nova verzija aplikacije.') + ' <button type="button">' + T('Osvježi') + '</button>';
+  b.querySelector('button').onclick = () => location.reload(); document.body.appendChild(b); }); } catch (e) {}
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncProvjeri(); if (Object.keys(SYNC_PRL).length) syncPush(); } });
 setInterval(() => { if (Object.keys(SYNC_PRL).length) syncPush(); }, 60000);
 
 function pokreniApp(k) {
   primijeniUlogu(k); $('loading').hidden = false; syncVlasnik(k.ime);
-syncPull(5000).finally(() => call('getInitData').then(d => {
+syncPull(2500).finally(() => call('getInitData').then(d => {
   S.d = d; S.ekipa = new Set(d.me.ime ? [d.me.ime] : []);
   $('sastavio').innerHTML = '<option value="">— izaberi ko sastavlja izvještaj —</option>' +
     d.zaposleni.map(n => '<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');
@@ -1457,7 +1474,7 @@ function vzStatus(v, kmTren) {
     if (d < 0) st.push({ n: 3, t: naz + ' ' + T('istekla') + ' ' + vzDat(iso) });
     else if (d <= 10) st.push({ n: 2, t: naz + ' ' + T('ističe') + ' ' + vzDat(iso) + ' (' + (d === 0 ? T('danas') : T('za') + ' ' + d + ' ' + T('dana')) + ')' });
     else if (d <= 30) st.push({ n: 1, t: naz + ' ' + T('ističe') + ' ' + vzDat(iso) + ' (' + T('za') + ' ' + d + ' ' + T('dana') + ')' }); };
-  dat(v.regDo, T('Registracija')); dat(v.ppDo, T('PP aparat (atest)'));
+  dat(v.regDo, T('Registracija')); if (v.ppObavezan !== false) dat(v.ppDo, T('PP aparat (atest)'));
   const km = Math.max(+v.km || 0, +kmTren || 0);
   if (!km) fali.push(T('kilometraža'));
   const srv = (gr, naz) => { if (!gr || !km) return; const o = gr - km;
@@ -1527,22 +1544,23 @@ function renderVzMg() {
   $('vzInfo').textContent = SRV_OK() ? '' : T('Aplikacija nije povezana sa serverom – izmjene se ne mogu sačuvati.');
   const l = vzSve().map(v => ({ v: v, s: vzStatus(v) })).sort((a, b) => (a.v.aktivan === false) - (b.v.aktivan === false) || b.s.n - a.s.n || a.v.tablice.localeCompare(b.v.tablice));
   el.innerHTML = l.map(x => '<div class="vzk n' + x.s.n + (x.v.aktivan === false ? ' off' : '') + '" data-t="' + esc(x.v.tablice) + '"><div class="vh"><b data-notr><span class="vd n' + x.s.n + (!x.s.n && x.s.fali.length ? ' nx' : '') + '"></span>' + esc(x.v.tablice) + '</b><small data-notr>' + esc(x.v.vozilo || '') + '</small></div>' +
-    '<small>' + (x.s.km ? vzBr(x.s.km) + ' km' + (x.v.kmDatum ? ' (' + vzDat(x.v.kmDatum) + ')' : '') : T('km nepoznata')) + (x.v.regDo ? ' · ' + T('reg.') + ' ' + vzDat(x.v.regDo) : '') + (x.v.ppDo ? ' · PP ' + vzDat(x.v.ppDo) : '') + (x.v.servisKm ? ' · ' + T('servis na') + ' ' + vzBr(x.v.servisKm) : '') + '</small>' +
+    '<small>' + (x.s.km ? vzBr(x.s.km) + ' km' + (x.v.kmDatum ? ' (' + vzDat(x.v.kmDatum) + ')' : '') : T('km nepoznata')) + (x.v.regDo ? ' · ' + T('reg.') + ' ' + vzDat(x.v.regDo) : '') + (x.v.ppObavezan === false ? ' · ' + T('PP aparat nije obavezan') : x.v.ppDo ? ' · PP ' + vzDat(x.v.ppDo) : '') + (x.v.servisKm ? ' · ' + T('servis na') + ' ' + vzBr(x.v.servisKm) : '') + '</small>' +
     vzHtml(x.s, false) + (x.v.napomena ? '<div class="hint" style="margin-top:4px" data-notr>' + esc(x.v.napomena) + '</div>' : '') + '</div>').join('');
 }
 function vzForma(v) {
   VZ_F = v || null; $('vzForma').hidden = false; $('vzNovi').hidden = true; v = v || {};
   $('vfTab').value = v.tablice || ''; $('vfVoz').value = v.vozilo || ''; $('vfReg').value = v.regDo || ''; $('vfPp').value = v.ppDo || '';
-  $('vfKm').value = v.km || ''; $('vfServ').value = v.servisKm || ''; $('vfZup').value = v.zupKm || ''; $('vfNap').value = v.napomena || ''; $('vfAkt').checked = v.aktivan !== false;
+  $('vfKm').value = v.km || ''; $('vfServ').value = v.servisKm || ''; $('vfZup').value = v.zupKm || ''; $('vfNap').value = v.napomena || ''; $('vfAkt').checked = v.aktivan !== false; $('vfPpOb').checked = v.ppObavezan !== false; $('vfPp').disabled = !$('vfPpOb').checked;
   $('vzForma').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 $('vzNovi').onclick = () => vzForma(null);
+$('vfPpOb').onchange = () => { $('vfPp').disabled = !$('vfPpOb').checked; };
 $('vfOtk').onclick = () => { $('vzForma').hidden = true; $('vzNovi').hidden = false; };
 $('vzLista').onclick = e => { const b = e.target.closest('[data-t]'); if (b) vzForma(vzNadji(b.dataset.t)); };
 $('vfOk').onclick = async () => {
   const tab = $('vfTab').value.trim().toUpperCase().replace(/\s+/g, ' '); if (!vzNorm(tab)) return toast(T('Upiši tablice'));
   const br = id => String($(id).value || '').replace(/[^\d]/g, ''), km = br('vfKm');
-  const v = { tablice: tab, vozilo: $('vfVoz').value.trim(), regDo: $('vfReg').value, ppDo: $('vfPp').value, km: km, servisKm: br('vfServ'), zupKm: br('vfZup'), napomena: $('vfNap').value.trim(), aktivan: $('vfAkt').checked,
+  const v = { tablice: tab, vozilo: $('vfVoz').value.trim(), regDo: $('vfReg').value, ppDo: $('vfPp').value, km: km, servisKm: br('vfServ'), zupKm: br('vfZup'), napomena: $('vfNap').value.trim(), aktivan: $('vfAkt').checked, ppObavezan: $('vfPpOb').checked,
     kmDatum: VZ_F && String(VZ_F.km || '') === km ? (VZ_F.kmDatum || '') : (km ? new Date().toISOString().slice(0, 10) : '') };
   const sifra = await sifraUprave(); if (!sifra) return;
   const b = $('vfOk'); b.disabled = true;
@@ -3203,7 +3221,8 @@ const KONFIG = {
    "kmDatum": "2026-08-29",
    "servisKm": 401986,
    "zupKm": "",
-   "napomena": "Veliki servis (zupčasti, kvačilo) 05.05.2026."
+   "napomena": "Veliki servis (zupčasti, kvačilo) 05.05.2026.",
+   "ppObavezan": true
   },
   {
    "tablice": "HN BU488",
@@ -3214,7 +3233,8 @@ const KONFIG = {
    "kmDatum": "2026-08-24",
    "servisKm": 289687,
    "zupKm": 295000,
-   "napomena": "Registraciju potvrditi saobraćajnom."
+   "napomena": "Registraciju potvrditi saobraćajnom.",
+   "ppObavezan": true
   },
   {
    "tablice": "HN CA050",
@@ -3225,7 +3245,8 @@ const KONFIG = {
    "kmDatum": "2026-09-04",
    "servisKm": 287000,
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": true
   },
   {
    "tablice": "HN BK550",
@@ -3236,7 +3257,8 @@ const KONFIG = {
    "kmDatum": "2026-05-13",
    "servisKm": 330039,
    "zupKm": "",
-   "napomena": "Registraciju potvrditi saobraćajnom."
+   "napomena": "Registraciju potvrditi saobraćajnom.",
+   "ppObavezan": true
   },
   {
    "tablice": "HN BZ235",
@@ -3247,7 +3269,8 @@ const KONFIG = {
    "kmDatum": "2026-09-18",
    "servisKm": 195654,
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": true
   },
   {
    "tablice": "HN CC333",
@@ -3258,7 +3281,8 @@ const KONFIG = {
    "kmDatum": "2026-08-24",
    "servisKm": 338000,
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": true
   },
   {
    "tablice": "HN BE887",
@@ -3269,7 +3293,8 @@ const KONFIG = {
    "kmDatum": "2026-05-14",
    "servisKm": 374256,
    "zupKm": "",
-   "napomena": "Registraciju potvrditi saobraćajnom."
+   "napomena": "Registraciju potvrditi saobraćajnom.",
+   "ppObavezan": true
   },
   {
    "tablice": "HN BK644",
@@ -3280,7 +3305,8 @@ const KONFIG = {
    "kmDatum": "2025-12-29",
    "servisKm": "",
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": false
   },
   {
    "tablice": "HN BG365",
@@ -3291,7 +3317,8 @@ const KONFIG = {
    "kmDatum": "2025-12-25",
    "servisKm": "",
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": true
   },
   {
    "tablice": "HN CB351",
@@ -3302,7 +3329,8 @@ const KONFIG = {
    "kmDatum": "2026-09-10",
    "servisKm": 163423,
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": false
   },
   {
    "tablice": "HN BN574",
@@ -3313,7 +3341,8 @@ const KONFIG = {
    "kmDatum": "",
    "servisKm": "",
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": false
   },
   {
    "tablice": "HN BF256",
@@ -3324,7 +3353,8 @@ const KONFIG = {
    "kmDatum": "",
    "servisKm": "",
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": true
   },
   {
    "tablice": "HN BR492",
@@ -3335,7 +3365,8 @@ const KONFIG = {
    "kmDatum": "",
    "servisKm": "",
    "zupKm": "",
-   "napomena": ""
+   "napomena": "",
+   "ppObavezan": true
   }
  ],
  "serverUrl": "",
@@ -6695,7 +6726,7 @@ function nedjelja(pomak) { const d = new Date(); d.setHours(12); const dan = (d.
 function brNedjelje(iso) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + 3 - (d.getDay() + 6) % 7); const j = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - j) / 864e5 - 3 + (j.getDay() + 6) % 7) / 7); }
 const ndPrazno = () => { const n = nedjelja(0); return { od: n.od, do: n.do, autor: plGet('sef', '') || '', oblast: '', komentari: {}, problemi: [], uspjesi: [], cilj: '', napomena: '' }; };
 /* baza projekata i obaveza (ostaje iz nedjelje u nedjelju) */
-const prjSvi = () => plGet('projekti', []);
+const prjSvi = () => { const l = plGet('projekti', []); return (Array.isArray(l) ? l : []).filter(p => p && typeof p === 'object').map(p => { ['situacije', 'racuni', 'dodatni'].forEach(k => { if (!Array.isArray(p[k])) p[k] = []; }); return p; }); };
 const prjSnimi = l => plSet('projekti', l);
 const obSve = () => plGet('obaveze', []);
 const obSnimi = l => plSet('obaveze', l);
