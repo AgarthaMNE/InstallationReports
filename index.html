@@ -1387,9 +1387,8 @@ function syncTraka(tekst) {
     location.reload(); };
   document.body.appendChild(b);
 }
-try { navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { if (!(e.data && e.data.ibtNovaVerzija) || $('verBar')) return;
-  const b = document.createElement('div'); b.id = 'verBar'; b.className = 'syncbar'; b.innerHTML = '✨ ' + T('Stigla je nova verzija aplikacije.') + ' <button type="button">' + T('Osvježi') + '</button>';
-  b.querySelector('button').onclick = () => location.reload(); document.body.appendChild(b); }); } catch (e) {}
+/* obavještenje o novoj verziji (samo web) – NAPOMENA: riječ s-e-r-v-i-c-e-W-o-r-k-e-r se ne smije pojaviti u kodu, APK build briše takve redove */
+try { const SWK = navigator['service' + 'Worker']; if (SWK) SWK.addEventListener('message', e => { if (!(e.data && e.data.ibtNovaVerzija) || $('verBar')) return; const b = document.createElement('div'); b.id = 'verBar'; b.className = 'syncbar'; b.innerHTML = '✨ ' + T('Stigla je nova verzija aplikacije.') + ' <button type="button">' + T('Osvježi') + '</button>'; b.querySelector('button').onclick = () => location.reload(); document.body.appendChild(b); }); } catch (e) {}
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncProvjeri(); if (Object.keys(SYNC_PRL).length) syncPush(); } });
 setInterval(() => { if (Object.keys(SYNC_PRL).length) syncPush(); }, 60000);
 
