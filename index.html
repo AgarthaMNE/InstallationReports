@@ -94,6 +94,13 @@ textarea{min-height:84px;resize:vertical}
 .obnot.vznot.n1{background:#fff8d6;border-color:#e6c229;color:#5c4a00}.obnot.vznot.n3{background:#ffe3e3;border-color:#e03131;color:#7d1010}
 .obnot .obr{display:flex;gap:8px}.obnot .obr button{flex:1}.obnot button.sek{background:transparent;color:inherit;border:1.5px solid currentColor}
 .obnot.ndnot{background:#e7f5ff;border-color:#4dabf7;color:#0b3d66}.obnot.ndnot button{background:#1c7ed6}.obnot.ndnot a{color:#0b3d66;font-weight:700}
+#adSeg{grid-template-columns:repeat(3,1fr)!important}#paneAd > .adsek{display:none}
+#paneAd[data-v="obj"] > #mgObjekti,#paneAd[data-v="pz"] > #mgPz,#paneAd[data-v="vz"] > #vzSek,#paneAd[data-v="rc"] > #adRacuni,#paneAd[data-v="ods"] > #odsSek{display:block}
+.adrc{border:1.5px solid var(--line);border-radius:12px;padding:8px 11px;margin:7px 0;font-size:14px}.adrc b{font-size:15px}.adrc small{color:var(--mut,#667)}
+.odsr{display:flex;gap:8px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;margin:7px 0;font-size:14px}.odsr>div{flex:1}.odsr small{color:var(--mut,#667)}.odsr button{border:0;background:none;font-size:18px;padding:2px 4px;cursor:pointer}
+.odsr.akt{border-color:#4dabf7;background:#f3f9ff}
+.obnot.nrnot{background:#f3f0ff;border-color:#9775fa;color:#2b1d63}.obnot.nrnot button{background:#7048e8}.obnot.nrnot .nrnav{display:flex;gap:6px;align-items:center;margin:2px 0 6px}.obnot.nrnot .nrnav button{width:auto;padding:4px 12px;font-size:16px}
+.obnot.nrnot .nrbez{color:#c92a2a;margin:4px 0 8px;line-height:1.4}
 .obst{font-size:12px;margin-left:6px}.obst.ok{color:#1b7f3b}.obst.ne{color:#b35c00}
 .zr{display:grid;grid-template-columns:1fr auto;gap:6px 8px;align-items:center;border-top:1px solid var(--line);padding:9px 2px}.zr:first-child{border-top:0}
 .zr .zn b{font-size:14.5px}.zr .zn small{display:block;color:var(--mut);font-size:12px}.zr select{margin:0;padding:7px 8px;font-size:13.5px;max-width:200px}
@@ -451,7 +458,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
         <div class="lbadge"><span>⚡</span> Intelligent Building Technologies</div>
         <div class="lnas">IBT Reporting</div>
         <p>Radni nalozi, planovi i izvještaji sa gradilišta – na jednom mjestu.</p>
-        <div class="lchips"><span>⚡ Jaka struja</span><span>📡 Slaba struja</span><span>⚙️ Automatika</span><span>☀️ Fotonapon</span><span>🏭 Trafostanice</span></div>
+        <div class="lchips"><span>⚡ Jaka struja</span><span>📡 Slaba struja</span><span>⚙️ Automatika</span><span>☀️ Fotonapon</span><span>🏭 Trafostanice</span><span>🧯 Gašenje požara</span></div>
       </div>
     </div>
     <div class="lcard">
@@ -479,7 +486,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
       </div>
     </header>
     <div class="ubar" id="ubar"><span id="uIme"></span><button type="button" id="uArh" hidden></button><button type="button" id="uLoz">🔑 Lozinka</button><button type="button" id="uOdj">Odjava</button></div>
-    <div class="obnot" id="obNot" hidden></div><div class="obnot vznot" id="vzNot" hidden></div><div class="obnot ndnot" id="ndNot" hidden></div>
+    <div class="obnot" id="obNot" hidden></div><div class="obnot vznot" id="vzNot" hidden></div><div class="obnot ndnot" id="ndNot" hidden></div><div class="obnot ndnot nrnot" id="nrNot" hidden></div><div class="obnot ndnot" id="rcNot" hidden></div>
     <nav class="tabs" id="tabs">
       <button type="button" data-tab="iz" class="on">📋 Dnevni izvještaj</button>
       <button type="button" data-tab="rc">🧾 Računi</button>
@@ -487,6 +494,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
       <button type="button" data-tab="nd" id="tabNd" hidden>📊 Nedjelja</button>
       <button type="button" data-tab="mg" id="tabMg" hidden>📌 Nedjeljne obaveze</button>
       <button type="button" data-tab="vz" id="tabVz" hidden>🚗 Vozila</button>
+      <button type="button" data-tab="ad" id="tabAd" hidden>🗂 Administracija</button>
     </nav>
 
     <section class="card week pane-iz">
@@ -589,6 +597,16 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
     </form>
 
     <section class="card pane-iz" id="mnCard" hidden><h2>📋 Status mojih naloga</h2><div id="mnLista"></div></section>
+    <section class="card pane-iz" id="odsSek">
+      <h2><span class="n">🏖</span>Odsustvo zaposlenih</h2>
+      <div class="hint">Upiši ko je na godišnjem odmoru, bolovanju ili drugom opravdanom odsustvu. Uprava i administracija svaki radni dan dobijaju spisak ko nije radio i zašto.</div>
+      <label for="odsIme">Zaposleni</label><select id="odsIme"></select>
+      <label>Vrsta odsustva</label><div class="chips" id="odsVrsta"></div>
+      <div class="two"><div><label for="odsOd">Od</label><input type="date" id="odsOd"></div><div><label for="odsDo">Do (uključujući)</label><input type="date" id="odsDo"></div></div>
+      <label for="odsNap">Napomena</label><input id="odsNap" autocomplete="off" placeholder="npr. porodični razlozi, slava, ljekarski pregled">
+      <button type="button" class="addmat" id="odsOk" style="background:var(--acc);color:#fff;border-color:var(--acc)">💾 Upiši odsustvo</button>
+      <div id="odsLista"></div>
+    </section>
     <section class="card pane-iz"><h2>Moji zadnji unosi</h2><div id="recent"></div></section>
     <div id="paneRc" hidden>
       <section class="card">
@@ -764,8 +782,12 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
       <section class="card"><h2>Poslati spiskovi</h2><div id="mgRecent"></div></section>
       <button class="primary" id="mgSave" type="button">📤 Napravi spisak obaveza (PDF + link)</button>
     </div>
+    <div id="paneAd" hidden data-v="obj">
+      <div class="seg mgseg" id="adSeg"><button type="button" data-v="obj" class="on"><i>🏗</i>Gradilišta</button><button type="button" data-v="pz"><i>👷</i>Podizvođači</button><button type="button" data-v="vz"><i>🚗</i>Vozila</button><button type="button" data-v="rc"><i>🧾</i>Računi</button><button type="button" data-v="ods"><i>🏖</i>Odsustva</button></div>
+      <section class="card adsek" id="adRacuni"><h2><span class="n">🧾</span>Računi – zadnjih 30 dana</h2><div class="hint">Svaki račun koji neko sačuva u aplikaciji. Novi računi stižu i kao obavještenje na vrhu ekrana. Račun skeniraš u tabu <b>🧾 Račun</b>.</div><div id="adRcLista"></div></section>
+    </div>
     <div id="paneVz" hidden>
-      <section class="card">
+      <section class="card" id="vzSek">
         <h2><span class="n">🚗</span>Vozni park</h2>
         <div class="hint">Registracija i atest PP aparata: <span class="vd n1"></span> žuto – ističe za manje od 30 dana · <span class="vd n2"></span> narandžasto – manje od 10 dana · <span class="vd n3"></span> crveno – isteklo, <b>vozilo se ne može izabrati u nalogu</b>. Servis: žuto 1.000 km prije, narandžasto kad je prekoračen. Kilometraža se sama ažurira iz naloga (slika kilometar-sata).</div>
         <div class="srvinfo" id="vzInfo"></div>
@@ -793,7 +815,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
         <div class="two">
           <div><label for="ndAut">Izvještaj sastavio</label><select id="ndAut"></select></div>
           <div><label for="ndObl">Oblast / sektor</label><input id="ndObl" list="ndOblList" placeholder="npr. Slaba struja" autocomplete="off">
-            <datalist id="ndOblList"><option>Jaka struja</option><option>Slaba struja</option><option>Automatika</option><option>Fotonaponski sistemi</option><option>Trafostanice</option><option>Servis i održavanje</option><option>Cijela firma</option></datalist></div>
+            <datalist id="ndOblList"><option>Jaka struja</option><option>Slaba struja</option><option>Automatika</option><option>Fotonaponski sistemi</option><option>Trafostanice</option><option>Gašenje požara</option><option>Servis i održavanje</option><option>Cijela firma</option></datalist></div>
         </div>
       </section>
       <section class="card">
@@ -1021,7 +1043,7 @@ const korisnikPo = ime => (KONFIG.korisnici || []).find(k => k.ime === ime);
 function lozOk(ime, loz) { const k = korisnikPo(ime); if (!k) return false; const h = lozHash(ime, loz), lok = lozLokalne()[ime]; return lok ? h === lok : h === k.h; }
 function primijeniUlogu(k) {
   KORISNIK = k;
-  KONFIG.inzenjeri = ['inz', 'adm', 'mg'].includes(k.uloga);
+  KONFIG.inzenjeri = ['inz', 'mg'].includes(k.uloga); KONFIG.admin = k.uloga === 'adm';
   KONFIG.menadzment = k.uloga === 'mg';
   $('uIme').innerHTML = '👤 <b data-notr>' + esc(k.ime) + '</b> · ' + T(ULOGE_APP[k.uloga]);
   $('sub').textContent = 'Dnevnik rada · IBT' + (k.uloga === 'teh' ? '' : ' · ' + T(ULOGE_APP[k.uloga]));
@@ -1218,7 +1240,7 @@ async function osvjeziOdobrenja() {
     try { const s0 = startUzmi('odobrenja'), r = s0 ? { ok: true, nalozi: s0 } : await srvPost({ akcija: 'zaOdobrenje', ime: KORISNIK.ime, uloga: KORISNIK.uloga }); if (r.ok) { ODB = r.nalozi || []; renderOdb(); } } catch (e) {}
   }
   try { const s0 = startUzmi('moji'), r = s0 ? { ok: true, nalozi: s0 } : await srvPost({ akcija: 'mojiNalozi', ime: KORISNIK.ime }); if (r.ok) renderMojiNalozi(r.nalozi || []); } catch (e) {}
-  provjeriNedjeljne();
+  provjeriNedjeljne(); provjeriRacune(); provjeriNr();
 }
 function renderOdb() {
   $('odbCard').hidden = !ODB.length;
@@ -1264,7 +1286,7 @@ function renderMojiNalozi(l) {
 /* ---------- inicijalizacija ---------- */
 
 /* podaci korisnika (nalozi, nedjeljni izvještaj, planovi, obaveze) isti na svim uređajima – čuvaju se i na serveru */
-const SYNC_PL = ['projekti', 'obaveze', 'nedjelja_nacrt', 'nedjelje', 'istorija', 'nacrt', 'sef', 'mg_istorija', 'mg_eksterni', 'mg_inzenjeri', 'mg_izdao', 'mg_nacrt', 'podizv', 'mg_nd_vidjeno'];
+const SYNC_PL = ['projekti', 'obaveze', 'nedjelja_nacrt', 'nedjelje', 'istorija', 'nacrt', 'sef', 'mg_istorija', 'mg_eksterni', 'mg_inzenjeri', 'mg_izdao', 'mg_nacrt', 'podizv', 'mg_nd_vidjeno', 'adm_rc_vidjeno', 'nr_vidjeno'];
 const SYNC_T = 'ibt_sync_t_v1', SYNC_V = 'ibt_sync_vlasnik';
 let SYNC_PRL = {}, SYNC_TM = null, SYNC_SPREMNO = false, SYNC_CHK = 0, START = null;
 function startUzmi(k) { if (!START || Date.now() - START.t > 30000 || START.uzeto[k] || START.r[k] === undefined) return undefined; START.uzeto[k] = 1; return START.r[k]; }
@@ -1297,7 +1319,7 @@ function syncSpojiHist(srv, lok) {
 async function syncPull(rok) {
   if (!SRV_OK() || !KORISNIK) { SYNC_SPREMNO = true; return 0; }
   const sa = r0 => Promise.race([r0, new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), rok || 5000))]);
-  let r; try { r = await sa(srvPost({ akcija: 'start', ime: KORISNIK.ime, uloga: KORISNIK.uloga }));
+  let r; try { r = await sa(srvPost(Object.assign({ akcija: 'start', ime: KORISNIK.ime, uloga: KORISNIK.uloga }, ['mg', 'adm'].includes(KORISNIK.uloga) ? { svi: nrSvi(), nrDatum: nrZadnjiRadni() } : {})));
     if (r && r.ok && r.podaci !== undefined) START = { t: Date.now(), r: r, uzeto: {} };
     else r = await sa(srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime })); // stari server bez 'start'
   } catch (e) { SYNC_SPREMNO = true; return 0; }
@@ -1341,7 +1363,7 @@ syncPull(5000).finally(() => call('getInitData').then(d => {
   $('datum').value = d.danas; $('datum').max = d.danas;
   $('objList').innerHTML = d.objekti.map(o => '<option value="'+esc(o)+'">').join('');
   S.tip = 'Izvođenje radova'; renderTip(); initMjesta();
-  initMat(); renderAll(); initRacuni(); initPlan(); initNedjelja(); initMenadzment(); vzOsvjezi(); primiObavezeIzLinka(); PR_PLAN = plGet('prijem', null); renderPlanCard(); primiPlanIzLinka(); renderWeek(d); renderRecent(d.moji); nacrtVrati();
+  initMat(); renderAll(); initRacuni(); initPlan(); initNedjelja(); initMenadzment(); initAdmin(); initOds(); vzOsvjezi(); primiObavezeIzLinka(); PR_PLAN = plGet('prijem', null); renderPlanCard(); primiPlanIzLinka(); renderWeek(d); renderRecent(d.moji); nacrtVrati();
   zakljucajAutora('sastavio'); if (KONFIG.inzenjeri) { try { renderOrm(); } catch (e) {} zakljucajAutora('ndAut'); zakljucajAutora('plSef'); if (ND) ND.autor = KORISNIK.ime; if (PL) PL.sef = KORISNIK.ime; }
   if (KONFIG.menadzment && !$('mgIzdao').value) { $('mgIzdao').value = KORISNIK.ime; MG.izdao = KORISNIK.ime; }
   $('loading').hidden = true; $('app').hidden = false;
@@ -1456,7 +1478,7 @@ const vzUprava = () => !!(KORISNIK && ['adm', 'mg'].includes(KORISNIK.uloga));
 function vzOsvjezi() { try { if (S.d) renderVoz(); } catch (e) {} renderVzNot(); renderVzMg(); }
 function renderVzNot() {
   const el = $('vzNot'); if (!el) return;
-  const tb = $('tabVz'); if (tb) tb.hidden = !vzUprava();
+  const tb = $('tabVz'); if (tb) tb.hidden = !vzUprava() || !!KONFIG.admin;
   if (!vzUprava()) { el.hidden = true; return; }
   const mg = KORISNIK.uloga === 'mg', min = mg ? 3 : 1;
   const l = vzSve().filter(v => v.aktivan !== false).map(v => ({ v: v, s: vzStatus(v) })).filter(x => x.s.n >= min).sort((a, b) => b.s.n - a.s.n);
@@ -1473,7 +1495,7 @@ function renderVzNot() {
     '<div class="obr"><button type="button" data-a="otv">🚗 ' + T('Otvori vozni park') + '</button><button type="button" class="sek" data-a="skr">' + T('Sakrij do sutra') + '</button></div>';
 }
 $('vzNot').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return;
-  if (b.dataset.a === 'otv') prebaciTab('vz');
+  if (b.dataset.a === 'otv') { if (KONFIG.admin) adPrebaci('vz'); else prebaciTab('vz'); }
   else { try { localStorage.setItem('ibt_vznot_skriveno', JSON.stringify({ d: new Date().toISOString().slice(0, 10), sig: $('vzNot').dataset.sig })); } catch (e) {} $('vzNot').hidden = true; } };
 let VZ_F = null;
 function renderVzMg() {
@@ -1506,6 +1528,107 @@ $('vfOk').onclick = async () => {
   } catch (e) { toast(T('Nije sačuvano') + ': ' + (e.message === 'Failed to fetch' ? T('nema interneta') : e.message)); }
   b.disabled = false;
 };
+/* ---------- administracija ---------- */
+function initAdmin() {
+  if (!KONFIG.admin) return;
+  $('tabAd').hidden = false; document.querySelector('#tabs [data-tab="iz"]').hidden = true; $('tabVz').hidden = true;
+  const pa = $('paneAd'); ['mgObjekti', 'mgPz', 'vzSek', 'odsSek'].forEach(id => { const el = $(id); if (el) { el.classList.add('adsek'); el.classList.remove('pane-iz', 'mgsek'); el.hidden = false; pa.appendChild(el); } });
+  adPostavi(rcGet('adv', 'obj'));
+}
+function adPostavi(v) { $('paneAd').dataset.v = v; $('adSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); rcSet('adv', v); }
+function adOtvori(v) {
+  if (v === 'obj') { renderObjMg(); osvjeziObjekte(false); }
+  if (v === 'pz') { renderPzMg(); osvjeziObjekte(true).then(() => renderPzMg()); }
+  if (v === 'vz') renderVzMg();
+  if (v === 'rc') { renderAdRc(); provjeriRacune(); }
+  if (v === 'ods') { renderOds(); odsUcitaj(); }
+}
+function adPrebaci(v) { adPostavi(v); prebaciTab('ad'); }
+$('adSeg').onclick = e => { const b = e.target.closest('[data-v]'); if (!b) return; adPostavi(b.dataset.v); adOtvori(b.dataset.v); };
+/* računi: obavještenje administraciji o svakom novom računu */
+let RCN = [], RCN_SVE = [];
+async function provjeriRacune() {
+  if (!KONFIG.admin || !SRV_OK()) return;
+  try { const s0 = startUzmi('racuniNovi'), r = s0 ? { ok: true, lista: s0 } : await srvPost({ akcija: 'racuniNovi' });
+    if (r.ok) { RCN_SVE = r.lista || []; const vid = plGet('adm_rc_vidjeno', []); RCN = RCN_SVE.filter(x => vid.indexOf(x.k) < 0); renderRcNot(); renderAdRc(); } } catch (e) {}
+}
+const rcRed = x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" data-notr>' + esc(x.dobavljac || T('Račun')) + '</a> · <b>' + evro(x.iznos) + '</b>' + (x.gradiliste ? ' · <span data-notr>' + esc(x.gradiliste) + '</span>' : '') + (x.kupio ? ' · <span data-notr>' + esc(x.kupio) + '</span>' : '');
+function renderRcNot() {
+  const el = $('rcNot'); if (!el) return; el.hidden = !RCN.length; if (!RCN.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="ob1">🧾 ' + T('Novi računi') + ' (' + RCN.length + ')</div><ul class="obl">' + RCN.slice(0, 8).map(x => '<li>' + rcRed(x) + '</li>').join('') +
+    (RCN.length > 8 ? '<li>… ' + T('i još') + ' ' + (RCN.length - 8) + '</li>' : '') + '</ul><button type="button" id="rcNotOk">✓ ' + T('Pregledano') + '</button>';
+}
+$('rcNot').onclick = e => { if (!e.target.closest('#rcNotOk')) return; plSet('adm_rc_vidjeno', plGet('adm_rc_vidjeno', []).concat(RCN.map(x => x.k)).slice(-600)); RCN = []; renderRcNot(); renderAdRc(); };
+function renderAdRc() {
+  const el = $('adRcLista'); if (!el) return;
+  if (!RCN_SVE.length) { el.innerHTML = '<div class="hint">' + T(SRV_OK() ? 'Nema računa u zadnjih 30 dana.' : 'Aplikacija nije povezana sa serverom.') + '</div>'; return; }
+  const nov = new Set(RCN.map(x => x.k)), uk = RCN_SVE.reduce((a, x) => a + (+x.iznos || 0), 0);
+  el.innerHTML = '<div class="hint">' + RCN_SVE.length + ' ' + T('računa') + ' · ' + T('ukupno') + ' <b>' + evro(uk) + '</b></div>' + RCN_SVE.map(x => '<div class="adrc"' + (nov.has(x.k) ? ' style="border-color:#4dabf7;background:#f3f9ff"' : '') + '>' + (nov.has(x.k) ? '🆕 ' : '') + rcRed(x) +
+    '<br><small>' + (x.datum ? lijepDatum(x.datum) : '') + (x.broj ? ' · br. <span data-notr>' + esc(x.broj) + '</span>' : '') + (x.placanje ? ' · ' + esc(T(x.placanje)) : '') + '</small></div>').join('');
+}
+/* ---------- odsustva zaposlenih ---------- */
+const ODS_VRSTE = ['Godišnji odmor', 'Bolovanje', 'Slobodan dan (plaćeno odsustvo)', 'Drugo opravdano odsustvo'];
+let ODS = [], ODS_V = ODS_VRSTE[0];
+const isoDan = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const odsSvi = () => (KONFIG.zaposleni || S.d.zaposleni || []).slice().sort((a, b) => a.localeCompare(b));
+const odsVidi = x => (KORISNIK && ['mg', 'adm'].includes(KORISNIK.uloga)) || (KORISNIK && x.unio === KORISNIK.ime);
+function initOds() {
+  $('odsIme').innerHTML = '<option value="">— ' + T('izaberi') + ' —</option>' + odsSvi().map(n => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('');
+  const d = isoDan(new Date()); $('odsOd').value = d; $('odsDo').value = d;
+  const s0 = startUzmi('ods'); if (s0) { ODS = s0; } renderOds();
+}
+function renderOds() {
+  chips($('odsVrsta'), ODS_VRSTE.map(v => ({ label: v, v: v })), it => it.v === ODS_V, it => { ODS_V = it.v; renderOds(); });
+  const dan = isoDan(new Date()), l = ODS.filter(odsVidi).filter(x => x.do >= isoDan(new Date(Date.now() - 7 * 864e5)));
+  const mozeBrisati = x => (KORISNIK && ['mg', 'adm'].includes(KORISNIK.uloga)) || (KORISNIK && x.unio === KORISNIK.ime);
+  $('odsLista').innerHTML = l.length ? '<div class="hint" style="margin-top:10px">' + T('Upisana odsustva (tekuća i naredna)') + ':</div>' + l.map(x => '<div class="odsr' + (x.od <= dan && x.do >= dan ? ' akt' : '') + '"><div><b data-notr>' + esc(x.ime) + '</b> · ' + esc(T(x.vrsta)) +
+    '<br><small>' + lijepDatum(x.od) + (x.do !== x.od ? ' – ' + lijepDatum(x.do) : '') + (x.napomena ? ' · <span data-notr>' + esc(x.napomena) + '</span>' : '') + (x.unio ? ' · ' + T('upisao') + ' <span data-notr>' + esc(x.unio) + '</span>' : '') + '</small></div>' +
+    (mozeBrisati(x) ? '<button type="button" data-ods="' + esc(x.id) + '" title="' + T('Obriši') + '">🗑</button>' : '') + '</div>').join('') : '';
+}
+async function odsUcitaj() { if (!SRV_OK()) return; try { const r = await srvPost({ akcija: 'odsustva' }); if (r.ok) { ODS = r.lista || []; renderOds(); } } catch (e) {} }
+$('odsOd').onchange = () => { if ($('odsDo').value < $('odsOd').value) $('odsDo').value = $('odsOd').value; };
+$('odsOk').onclick = async () => {
+  const o = { ime: $('odsIme').value, vrsta: ODS_V, od: $('odsOd').value, do: $('odsDo').value || $('odsOd').value, napomena: $('odsNap').value.trim() };
+  if (!o.ime) return toast(T('Izaberi zaposlenog'));
+  if (!o.od || o.do < o.od) return toast(T('Provjeri datume odsustva'));
+  if (o.vrsta === 'Drugo opravdano odsustvo' && !o.napomena) { $('odsNap').focus(); return toast(T('Upiši razlog u napomenu')); }
+  if (!SRV_OK()) return toast(T('Nema veze sa serverom – odsustvo nije upisano'));
+  const b = $('odsOk'); b.disabled = true;
+  try { const r = await srvPost({ akcija: 'odsustvoSnimi', o: o, autor: KORISNIK ? KORISNIK.ime : '', uloga: KORISNIK ? KORISNIK.uloga : '' });
+    if (!r.ok) throw new Error(r.greska); ODS = r.lista || ODS; $('odsIme').value = ''; $('odsNap').value = ''; renderOds(); toast('✓ ' + T('Odsustvo je upisano')); if (NR) provjeriNr(NR.datum);
+  } catch (e) { toast(T('Nije upisano') + ': ' + (e.message === 'Failed to fetch' ? T('nema interneta') : e.message)); }
+  b.disabled = false;
+};
+$('odsLista').onclick = async e => { const b = e.target.closest('[data-ods]'); if (!b) return; const x = ODS.find(y => y.id === b.dataset.ods); if (!x || !confirm(T('Obrisati odsustvo') + ': ' + x.ime + '?')) return;
+  try { const r = await srvPost({ akcija: 'odsustvoObrisi', id: x.id, autor: KORISNIK ? KORISNIK.ime : '', uloga: KORISNIK ? KORISNIK.uloga : '' }); if (!r.ok) throw new Error(r.greska); ODS = r.lista || []; renderOds(); if (NR) provjeriNr(NR.datum); }
+  catch (e) { toast(T('Nije obrisano') + ': ' + e.message); } };
+/* dnevni spisak ko nije radio – uprava i administracija */
+let NR = null, NR_D = null;
+function nrZadnjiRadni() { const d = new Date(); d.setHours(12, 0, 0, 0); do { d.setDate(d.getDate() - 1); } while (d.getDay() === 0 || d.getDay() === 6); return isoDan(d); }
+const nrSvi = () => (KONFIG.zaposleni || []).filter(n => !(KONFIG.inzenjeriSpisak || []).includes(n) && !(KONFIG.administracija || []).includes(n));
+async function provjeriNr(d) {
+  if (!(KONFIG.menadzment || KONFIG.admin) || !SRV_OK()) return;
+  d = d || NR_D || nrZadnjiRadni(); NR_D = d;
+  try { const s0 = d === nrZadnjiRadni() ? startUzmi('nr') : undefined, r = s0 ? Object.assign({ ok: true }, s0) : await srvPost({ akcija: 'nisuRadili', datum: d, svi: nrSvi() });
+    if (r.ok && r.datum === NR_D) { NR = r; renderNrNot(); } } catch (e) {}
+}
+function renderNrNot() {
+  const el = $('nrNot'); if (!el || !NR) return;
+  const vid = plGet('nr_vidjeno', []), zadnji = NR.datum === nrZadnjiRadni();
+  if (zadnji && vid.indexOf(NR.datum) >= 0 && !renderNrNot.rucno) { el.hidden = true; return; }
+  const l = NR.lista || [], bez = l.filter(x => !x.razlog);
+  el.hidden = false;
+  el.innerHTML = '<div class="ob1">👥 ' + T('Nisu radili') + ' – ' + lijepDatum(NR.datum) + ' (' + l.length + ')</div>' +
+    '<div class="nrnav"><button type="button" data-nr="-1">◀</button><button type="button" data-nr="1"' + (NR.datum >= isoDan(new Date()) ? ' disabled' : '') + '>▶</button><small>' + T('radilo u nalozima') + ': ' + (NR.radilo || 0) + (bez.length ? ' · <b>' + bez.length + ' ' + T('bez razloga') + '</b>' : '') + '</small></div>' +
+    (l.length ? (l.some(x => x.razlog) ? '<ul class="obl">' + l.filter(x => x.razlog).map(x => '<li><b data-notr>' + esc(x.ime) + '</b> – ' + esc(T(x.razlog)) + (x.napomena ? ' (<span data-notr>' + esc(x.napomena) + '</span>)' : '') + '</li>').join('') + '</ul>' : '') +
+        (bez.length ? '<div class="obm nrbez">⚠️ <b>' + T('Nisu u nalogu, razlog nije upisan') + ' (' + bez.length + '):</b> <span data-notr>' + bez.map(x => esc(x.ime)).join(', ') + '</span></div>' : '')
+      : '<div class="obm">✓ ' + T('Svi su radili ili su u nalozima.') + '</div>') +
+    '<button type="button" data-nr="ok">✓ ' + T('Pregledano') + '</button>';
+}
+$('nrNot').onclick = e => { const b = e.target.closest('[data-nr]'); if (!b || !NR) return;
+  if (b.dataset.nr === 'ok') { plSet('nr_vidjeno', plGet('nr_vidjeno', []).concat(NR.datum).slice(-120)); renderNrNot.rucno = false; NR_D = null; if (NR.datum !== nrZadnjiRadni()) { provjeriNr(nrZadnjiRadni()); } else $('nrNot').hidden = true; return; }
+  const d = new Date(NR.datum + 'T12:00:00'); do { d.setDate(d.getDate() + (+b.dataset.nr)); } while (d.getDay() === 0 || d.getDay() === 6);
+  if (isoDan(d) > isoDan(new Date())) return; renderNrNot.rucno = true; provjeriNr(isoDan(d)); };
 /* uprava: obavještenje o svakom novom nedjeljnom izvještaju */
 let NDN = [];
 async function provjeriNedjeljne() {
@@ -1845,7 +1968,7 @@ function calcSati(){
 }
 
 /* ---------- izvedeni radovi: faza → podsistem → vrste radova ---------- */
-const IKONE = {'Jaka struja':'⚡','Slaba struja':'📡','Automatika':'⚙️','Fotonaponski sistemi':'☀️','Trafostanice':'🏭'};
+const IKONE = {'Jaka struja':'⚡','Slaba struja':'📡','Automatika':'⚙️','Fotonaponski sistemi':'☀️','Trafostanice':'🏭','Gašenje požara':'🧯'};
 function renderVrste(){
   if(!S.rf) S.rf = S.d.faze.length ? S.d.faze[0].faza : '';
   $('radFaze').innerHTML = S.d.faze.map(F => { const n=S.radovi.filter(r=>r.fp.startsWith(F.faza+' › ')).length;
@@ -1964,13 +2087,13 @@ function pokaziIzbor(){
   $('shPick').hidden=false; $('shQty').hidden=true; $('shFoot').hidden=true; renderKat();
 }
 const KAT_FAZA = { 'Kablovi': 'Jaka struja', 'Nosači i pribor': 'Jaka struja', 'Instalacije i rasvjeta': 'Jaka struja', 'Razvodni ormari': 'Jaka struja', 'Uzemljenje i gromobran': 'Jaka struja',
-  'Izjednačenje potencijala': 'Jaka struja', 'Dizel agregati': 'Jaka struja', 'UPS': 'Jaka struja', 'Smart home': 'Automatika', 'Automatika': 'Automatika', 'Fotonapon': 'Fotonapon', 'Trafostanice': 'Trafostanice' };
+  'Izjednačenje potencijala': 'Jaka struja', 'Dizel agregati': 'Jaka struja', 'UPS': 'Jaka struja', 'Smart home': 'Automatika', 'Automatika': 'Automatika', 'Fotonapon': 'Fotonapon', 'Trafostanice': 'Trafostanice', 'Gašenje požara': 'Gašenje požara' };
 function renderKat(){
   const ima=(S.d.cestoMat||[]).length;
   if(!S.kat || (S.kat==='★' && !ima)) S.kat = ima ? '★' : (S.kategorije[0]||'');
   const faze = [];
   S.kategorije.forEach(k => { const f = KAT_FAZA[k] || 'Slaba struja'; let g = faze.find(x => x.f === f); if (!g) faze.push(g = { f: f, l: [] }); g.l.push(k); });
-  const red = ['Jaka struja', 'Slaba struja', 'Automatika', 'Fotonapon', 'Trafostanice']; faze.sort((a, b) => red.indexOf(a.f) - red.indexOf(b.f));
+  const red = ['Jaka struja', 'Slaba struja', 'Automatika', 'Fotonapon', 'Trafostanice', 'Gašenje požara']; faze.sort((a, b) => red.indexOf(a.f) - red.indexOf(b.f));
   $('katChips').innerHTML = '<label class="katlb" for="katSel">'+T('Oblast materijala')+'</label><select id="katSel" class="katsel">' + (ima ? '<option value="★"'+(S.kat==='★'?' selected':'')+'>★ '+T('Često korišteni')+'</option>' : '') +
     faze.map(g => '<optgroup label="'+esc(T(g.f))+'">' + g.l.map(k => '<option value="'+esc(k)+'"'+(S.kat===k?' selected':'')+' data-notr>'+esc(k)+'</option>').join('') + '</optgroup>').join('') + '</select>';
   $('katSel').onchange = () => { S.kat = $('katSel').value; S.otv = null; S.otv2 = null; renderMatList(); $('shPick').scrollTop = 0; };
@@ -2463,6 +2586,18 @@ const KONFIG = {
     "Pomoćno napajanje i daljinski nadzor",
     "Ispitivanje i puštanje u rad"
    ]
+  },
+  {
+   "faza": "Gašenje požara",
+   "podfaze": [
+    "Gasno gašenje – kontejneri i ventili",
+    "Cjevovod i mlaznice",
+    "Aerosolno gašenje",
+    "Vodena magla i hibridni sistemi",
+    "Upravljanje, detekcija i signalizacija",
+    "Prostorija i rasterećenje pritiska",
+    "Ispitivanje, puštanje u rad i servis"
+   ]
   }
  ],
  "vrste": [
@@ -2476,6 +2611,10 @@ const KONFIG = {
   "Programiranje",
   "Izrada kabelskih završnica / spojnica",
   "Manipulacije u SN postrojenju",
+  "Montaža cjevovoda gašenja",
+  "Ispitivanje cjevovoda pritiskom",
+  "Test zaptivenosti prostorije (Door Fan)",
+  "Vaganje / punjenje kontejnera",
   "Ispitivanje / mjerenja",
   "Puštanje u rad",
   "Demontaža",
@@ -2826,6 +2965,63 @@ const KONFIG = {
    "Servis / intervencija",
    "Obilazak gradilišta"
   ],
+  "Gašenje požara › Gasno gašenje – kontejneri i ventili": [
+   "Montaža opreme",
+   "Povezivanje",
+   "Vaganje / punjenje kontejnera",
+   "Puštanje u rad",
+   "Servis / intervencija",
+   "Demontaža",
+   "Dostava materijala"
+  ],
+  "Gašenje požara › Cjevovod i mlaznice": [
+   "Montaža cjevovoda gašenja",
+   "Ispitivanje cjevovoda pritiskom",
+   "Štemanje",
+   "Montaža opreme",
+   "Demontaža"
+  ],
+  "Gašenje požara › Aerosolno gašenje": [
+   "Montaža opreme",
+   "Povezivanje",
+   "Kabliranje",
+   "Puštanje u rad",
+   "Servis / intervencija",
+   "Demontaža"
+  ],
+  "Gašenje požara › Vodena magla i hibridni sistemi": [
+   "Montaža opreme",
+   "Montaža cjevovoda gašenja",
+   "Ispitivanje cjevovoda pritiskom",
+   "Povezivanje",
+   "Puštanje u rad",
+   "Servis / intervencija"
+  ],
+  "Gašenje požara › Upravljanje, detekcija i signalizacija": [
+   "Montaža opreme",
+   "Kabliranje",
+   "Postavljanje cijevi / bužira",
+   "Povezivanje",
+   "Programiranje",
+   "Ispitivanje / mjerenja",
+   "Puštanje u rad",
+   "Servis / intervencija"
+  ],
+  "Gašenje požara › Prostorija i rasterećenje pritiska": [
+   "Montaža opreme",
+   "Štemanje",
+   "Test zaptivenosti prostorije (Door Fan)",
+   "Povezivanje"
+  ],
+  "Gašenje požara › Ispitivanje, puštanje u rad i servis": [
+   "Ispitivanje / mjerenja",
+   "Test zaptivenosti prostorije (Door Fan)",
+   "Ispitivanje cjevovoda pritiskom",
+   "Vaganje / punjenje kontejnera",
+   "Puštanje u rad",
+   "Servis / intervencija",
+   "Obilazak gradilišta"
+  ],
   "Slaba struja › Hotelski sistemi i pozivi": [
    "Štemanje",
    "Postavljanje cijevi / bužira",
@@ -3070,9 +3266,9 @@ const KONFIG = {
  "serverKljuc": "nlMjGT2R60SKi8rE9JLm",
  "loginSo": "ibt-dnevnik-2026",
  "loginRunde": 2000,
- "matKat": ["Kablovi", "Nosači i pribor", "Instalacije i rasvjeta", "Razvodni ormari", "Uzemljenje i gromobran", "Izjednačenje potencijala", "Dizel agregati", "UPS", "Smart home", "SS – Kablovi", "Dojava požara", "Detekcija gasa", "Protivprovala", "Video nadzor", "Kontrola pristupa", "SKS – pasivna oprema", "SKS – aktivna oprema", "Videointerfon", "TV sistem", "Ozvučenje", "Multimedija", "Hotelski sistemi i pozivi", "Automatika", "Trafostanice", "Fotonapon"],
- "matGr": ["Instalacioni", "Energetski – bakar", "Energetski – aluminijum", "Halogen free – bakar", "Halogen free – aluminijum", "Vatrootporni", "Licnasti", "Specijalni", "PNK regali", "PNK regali – vatrootporni", "Ljestvičasti regali", "Pribor za regale", "OG cijevi i parapetni kanali", "Energetska crijeva i okiteni", "Bužiri", "Pribor za fiksiranje", "Pribor za spajanje (Raychem, stopice, čaure)", "Instalacioni materijal (dozne, nosači, okviri)", "Utičnice", "Prekidači i tasteri", "Ostala galanterija", "Rasvjeta – unutrašnja i šinska", "Rasvjeta – dekorativna, spoljna i nužna", "Ostala oprema", "Metalna kućišta i montažne ploče", "Plastični ormari i razvodne table", "Niskonaponska oprema", "Dodatni materijal", "TRAKE I ŽICE", "SPOJNI MATERIJAL", "NOSAČI", "HVATALJKE I GROMOBRAN", "UZEMLJENJE I OSTALO", "PROVODNIK P/F ŽUTO-ZELENI", "SABIRNICE I KUTIJE", "STOPICE I SITNI MATERIJAL", "ISPORUKA I MONTAŽA", "POVEZIVANJE", "ZAJEDNIČKO – UGRADNJA I SERVIS", "Kablovi i sitni materijal za automatiku", "SERVIS", "1F UPS DO 3 kVA", "3F UPS 7–15 kVA", "3F UPS 4–6 kVA", "3F UPS PREKO 15 kVA", "Oprema u ormaru automatike", "KNX – Sistemski uređaji", "KNX – Aktuatori u ormaru", "KNX – Komande i senzori", "BUS – Komande i senzori", "BUS – Izvršni elementi", "KNX – Kabl i sitni materijal", "Wi-Fi – Mreža i sitni materijal", "BUS – Kabl i sitni materijal", "BUS – Moduli u ormaru", "Oprema u polju – senzori", "Wi-Fi – Senzori (bežični)", "Wi-Fi – Ugradni moduli (u kutiju)", "Wi-Fi – Uređaji u prostoru", "Ruteri i bezbjednost", "Telekomunikacioni i signalni", "Vatrodojava", "Alarmni", "Zvučnički", "Mrežni (data)", "Optički", "Koaksijalni", "Interfon i ostalo", "Pribor za kablove slabe struje", "Centrale i napajanje", "Centrale", "Centrale i moduli", "Detektori – konvencionalni", "Detektori – adresabilni", "Specijalni detektori", "Ručni javljači", "Alarmni uređaji", "Sirene i ostalo", "Moduli", "Upravljanje i ostalo", "Detektori po vrsti gasa", "Ventili i signalizacija", "Servis", "Detektori – žični", "Detektori – bežični", "IP kamere", "Analogne kamere (HD-TVI / AHD)", "Snimači i diskovi", "Monitori", "Nosači i pribor", "Kontroleri i čitači", "Brave i oprema vrata", "Napajanje i pribor", "Parking i prolazi", "Rek ormari i pribor", "Bakarna mreža", "Optička mreža", "Označavanje", "Switch-evi", "Bežična mreža", "Serveri i telefonija", "Spoljne jedinice", "Unutrašnje jedinice", "Antene i nosači", "Pojačavači i multiswitch-evi", "Razvod", "Hotel TV i IPTV", "Televizori", "Pojačala i centrale", "Mikrofoni i pozivne stanice", "Zvučnici", "Regulatori i konektori", "Prikaz slike", "HDMI i prenos signala", "Konferencijska oprema", "Audio", "Upravljanje i priključci", "Hotelski RMS", "Poziv iz WC-a za osobe sa invaliditetom", "Bolnički sistem poziva (nurse call)", "Automatske stanice i kontroleri", "U/I moduli", "Napajanja i transformatori", "Oprema u polju – ventili i pogoni", "Termostati", "Kućište i građevinski dio TS", "SN postrojenje 10(20) kV", "Energetski transformatori", "SN kablovi i kabelski pribor", "NN blok TS 0,4 kV", "Kompenzacija reaktivne snage", "Uzemljenje TS", "Pomoćno napajanje i daljinski nadzor", "Oprema za rad, sigurnost i oznake", ""],
- "matPf": ["Jaka struja › Opšta potrošnja", "Jaka struja › Rasvjeta", "Jaka struja › Napajanje objekta", "Slaba struja › Automatska dojava požara", "Jaka struja › Razvodni ormari", "Automatika › Kabliranje", "Jaka struja › Regali", "Slaba struja › Regali", "Jaka struja › Razvodne table", "Jaka struja › Uzemljenje i gromobran", "Jaka struja › Izjednačenje potencijala", "Jaka struja › Dizel agregat", "Jaka struja › UPS", "Automatika › Ormari automatike", "Automatika › KNX / smart home", "Automatika › Polje – senzori i aktuatori", "Slaba struja › SKS – aktivna mrežna oprema", "Slaba struja › SKS – pasivna mrežna oprema", "Slaba struja › Protivprovalni sistem", "Slaba struja › Ozvučenje", "Slaba struja › Video nadzor", "Slaba struja › TV sistem", "Slaba struja › Interfon", "Slaba struja › Detekcija gasa", "Slaba struja › Kontrola pristupa", "Slaba struja › Multimedijalni sistem", "Slaba struja › Hotelski sistemi i pozivi", "Trafostanice › Građevinski dio i kućište TS", "Trafostanice › SN postrojenje (RMU / ćelije)", "Trafostanice › Energetski transformator", "Trafostanice › SN kablovi i završnice", "Trafostanice › NN blok", "Trafostanice › Kompenzacija", "Trafostanice › Uzemljenje TS", "Trafostanice › Pomoćno napajanje i daljinski nadzor", "Trafostanice › Ispitivanje i puštanje u rad", "Fotonaponski sistemi › PV moduli", "Fotonaponski sistemi › Konstrukcija i nosači", "Fotonaponski sistemi › DC kabliranje", "Fotonaponski sistemi › DC razvodni ormar i zaštita", "Fotonaponski sistemi › Invertori", "Fotonaponski sistemi › Baterijsko skladištenje", "Fotonaponski sistemi › Monitoring"],
+ "matKat": ["Kablovi", "Nosači i pribor", "Instalacije i rasvjeta", "Razvodni ormari", "Uzemljenje i gromobran", "Izjednačenje potencijala", "Dizel agregati", "UPS", "Smart home", "SS – Kablovi", "Dojava požara", "Detekcija gasa", "Protivprovala", "Video nadzor", "Kontrola pristupa", "SKS – pasivna oprema", "SKS – aktivna oprema", "Videointerfon", "TV sistem", "Ozvučenje", "Multimedija", "Hotelski sistemi i pozivi", "Automatika", "Trafostanice", "Gašenje požara", "Fotonapon"],
+ "matGr": ["Instalacioni", "Energetski – bakar", "Energetski – aluminijum", "Halogen free – bakar", "Halogen free – aluminijum", "Vatrootporni", "Licnasti", "Specijalni", "PNK regali", "PNK regali – vatrootporni", "Ljestvičasti regali", "Pribor za regale", "OG cijevi i parapetni kanali", "Energetska crijeva i okiteni", "Bužiri", "Pribor za fiksiranje", "Pribor za spajanje (Raychem, stopice, čaure)", "Instalacioni materijal (dozne, nosači, okviri)", "Utičnice", "Prekidači i tasteri", "Ostala galanterija", "Rasvjeta – unutrašnja i šinska", "Rasvjeta – dekorativna, spoljna i nužna", "Ostala oprema", "Metalna kućišta i montažne ploče", "Plastični ormari i razvodne table", "Niskonaponska oprema", "Dodatni materijal", "TRAKE I ŽICE", "SPOJNI MATERIJAL", "NOSAČI", "HVATALJKE I GROMOBRAN", "UZEMLJENJE I OSTALO", "PROVODNIK P/F ŽUTO-ZELENI", "SABIRNICE I KUTIJE", "STOPICE I SITNI MATERIJAL", "ISPORUKA I MONTAŽA", "POVEZIVANJE", "ZAJEDNIČKO – UGRADNJA I SERVIS", "Kablovi i sitni materijal za automatiku", "SERVIS", "1F UPS DO 3 kVA", "3F UPS 7–15 kVA", "3F UPS 4–6 kVA", "3F UPS PREKO 15 kVA", "Oprema u ormaru automatike", "KNX – Sistemski uređaji", "KNX – Aktuatori u ormaru", "KNX – Komande i senzori", "BUS – Komande i senzori", "BUS – Izvršni elementi", "KNX – Kabl i sitni materijal", "Wi-Fi – Mreža i sitni materijal", "BUS – Kabl i sitni materijal", "BUS – Moduli u ormaru", "Oprema u polju – senzori", "Wi-Fi – Senzori (bežični)", "Wi-Fi – Ugradni moduli (u kutiju)", "Wi-Fi – Uređaji u prostoru", "Ruteri i bezbjednost", "Telekomunikacioni i signalni", "Vatrodojava", "Alarmni", "Zvučnički", "Mrežni (data)", "Optički", "Koaksijalni", "Interfon i ostalo", "Pribor za kablove slabe struje", "Centrale i napajanje", "Centrale", "Centrale i moduli", "Detektori – konvencionalni", "Detektori – adresabilni", "Specijalni detektori", "Upravljanje, detekcija i signalizacija gašenja", "Ručni javljači", "Alarmni uređaji", "Sirene i ostalo", "Moduli", "Upravljanje i ostalo", "Detektori po vrsti gasa", "Ventili i signalizacija", "Servis", "Detektori – žični", "Detektori – bežični", "IP kamere", "Analogne kamere (HD-TVI / AHD)", "Snimači i diskovi", "Monitori", "Nosači i pribor", "Kontroleri i čitači", "Brave i oprema vrata", "Napajanje i pribor", "Parking i prolazi", "Rek ormari i pribor", "Bakarna mreža", "Optička mreža", "Označavanje", "Switch-evi", "Bežična mreža", "Serveri i telefonija", "Spoljne jedinice", "Unutrašnje jedinice", "Antene i nosači", "Pojačavači i multiswitch-evi", "Razvod", "Hotel TV i IPTV", "Televizori", "Pojačala i centrale", "Mikrofoni i pozivne stanice", "Zvučnici", "Regulatori i konektori", "Prikaz slike", "HDMI i prenos signala", "Konferencijska oprema", "Audio", "Upravljanje i priključci", "Hotelski RMS", "Poziv iz WC-a za osobe sa invaliditetom", "Bolnički sistem poziva (nurse call)", "Automatske stanice i kontroleri", "U/I moduli", "Napajanja i transformatori", "Oprema u polju – ventili i pogoni", "Termostati", "Kućište i građevinski dio TS", "SN postrojenje 10(20) kV", "Energetski transformatori", "SN kablovi i kabelski pribor", "NN blok TS 0,4 kV", "Kompenzacija reaktivne snage", "Uzemljenje TS", "Pomoćno napajanje i daljinski nadzor", "Oprema za rad, sigurnost i oznake", "Gasno gašenje – hemijski agensi (FK-5-1-12, HFC-227ea)", "Gasno gašenje – inertni gasovi i CO2 (IG-541, IG-55, IG-01, IG-100, CO2)", "Usmjerni ventili i mlaznice", "Cjevovod gašenja i fitinzi", "Aerosolno gašenje", "Vodena magla i hibridni sistemi (Sinorix H2O Jet / H2O Gas)", "Prostorija, rasterećenje pritiska i oznake", "Ispitivanje, servis i atesti", ""],
+ "matPf": ["Jaka struja › Opšta potrošnja", "Jaka struja › Rasvjeta", "Jaka struja › Napajanje objekta", "Slaba struja › Automatska dojava požara", "Jaka struja › Razvodni ormari", "Automatika › Kabliranje", "Jaka struja › Regali", "Slaba struja › Regali", "Jaka struja › Razvodne table", "Jaka struja › Uzemljenje i gromobran", "Jaka struja › Izjednačenje potencijala", "Jaka struja › Dizel agregat", "Jaka struja › UPS", "Automatika › Ormari automatike", "Automatika › KNX / smart home", "Automatika › Polje – senzori i aktuatori", "Slaba struja › SKS – aktivna mrežna oprema", "Slaba struja › SKS – pasivna mrežna oprema", "Slaba struja › Protivprovalni sistem", "Slaba struja › Ozvučenje", "Slaba struja › Video nadzor", "Slaba struja › TV sistem", "Slaba struja › Interfon", "Slaba struja › Detekcija gasa", "Gašenje požara › Upravljanje, detekcija i signalizacija", "Slaba struja › Kontrola pristupa", "Slaba struja › Multimedijalni sistem", "Slaba struja › Hotelski sistemi i pozivi", "Trafostanice › Građevinski dio i kućište TS", "Trafostanice › SN postrojenje (RMU / ćelije)", "Trafostanice › Energetski transformator", "Trafostanice › SN kablovi i završnice", "Trafostanice › NN blok", "Trafostanice › Kompenzacija", "Trafostanice › Uzemljenje TS", "Trafostanice › Pomoćno napajanje i daljinski nadzor", "Trafostanice › Ispitivanje i puštanje u rad", "Gašenje požara › Gasno gašenje – kontejneri i ventili", "Gašenje požara › Cjevovod i mlaznice", "Gašenje požara › Vodena magla i hibridni sistemi", "Gašenje požara › Aerosolno gašenje", "Gašenje požara › Prostorija i rasterećenje pritiska", "Gašenje požara › Ispitivanje, puštanje u rad i servis", "Fotonaponski sistemi › PV moduli", "Fotonaponski sistemi › Konstrukcija i nosači", "Fotonaponski sistemi › DC kabliranje", "Fotonaponski sistemi › DC razvodni ormar i zaštita", "Fotonaponski sistemi › Invertori", "Fotonaponski sistemi › Baterijsko skladištenje", "Fotonaponski sistemi › Monitoring"],
  "matPod": ["", "Automatski prekidači (MCB)", "FID sklopke", "Rastavljači snage", "Kompaktni prekidači (MCCB)", "Kontaktori", "Izborni prekidači", "Odvodnici prenapona", "Releji i tajmeri", "Brojila", "Osigurači", "Metalna kućišta", "Montažne ploče", "Plastični ormarići", "Nadgradne razvodne table", "Ugradne razvodne table", "Distributivni blokovi", "Redne stezaljke", "Hilzne", "Stopice", "Sabirnice i češljevi", "Dozne za gips", "Dozne za beton", "Nosači mehanizma", "Dekorativni okviri", "UK kutije", "POP UP podne kutije", "Podne kutije i dozne", "USB utičnice", "Utičnice sa poklopcem", "OG utičnice (IP54 / IP65)", "Industrijske utičnice (UKO-UTO)", "Trofazne utičnice", "Obične utičnice", "Tasteri za zvono", "Tasteri", "Prekidači sa indikacijom", "Naizmjenični prekidači", "Unakrsni prekidači", "Jednopolni prekidači", "Roletne", "Dimeri", "Slijepi moduli", "Termostati", "Spotlight – fiksni", "Spotlight – podesivi", "LED paneli", "Dihtovane svjetiljke", "Dekorativne i magnetne šine", "Industrijska šina", "Dekorativna rasvjeta (lusteri, visilice)", "Panik rasvjeta", "LED trake", "Stubovi i stubne svjetiljke", "Reflektori", "Podne, step i baštenske", "Fasadna rasvjeta", "Ostale svjetiljke", "Senzori i foto ćelije", "Wi-Fi termostati", "Ex oprema", "EV punjači", "Ventilatori i grijači", "Krivine", "T račve", "PNK regali", "OG cijevi", "Spojnice", "Obujmice", "Parapetni kanali", "Raychem", "Bakarne stopice", "Aluminijske stopice", "Bakarne čaure", "Aluminijske čaure", "Ostalo", "Konzole", "Poklopci", "Plafonski nosači", "Vijci, šipke i tiple", "Razvodne kutije", "Kleme i izolacija", "Nosači, tiple i uvodnice", "RMU blokovi", "SN ćelije", "Sklopni aparati", "VN osigurači (HH)", "Odvodnici i izolatori", "Indikacija i mjerni transformatori", "Zaštita i upravljanje", "Uljni transformatori", "Suvi transformatori", "Pribor i zaštita transformatora", "SN kablovi", "Kabelske završnice", "Utične glave", "Kabelske spojnice", "Ostali pribor", "NN blok", "Prekidači i rastavljači", "NH osigurači", "Mjerenje", "Sabirnice i veze", "Zaštitna oprema za rad", "Oznake i dokumentacija", "Oprema prostorije TS", "NHXHX", "LIHCH", "PP/L", "LIYCY", "Gumirani", "Gumirani podzemni", "Energetsko crijevo", "Okiten", "Sapa crijevo", "Relejni modul", "In/Out modul", "Dimer modul", "Modul", "Zidni panel", "Touch panel", "Temperaturna sonda", "J-Y(St)Y", "J-H(St)H", "LiYY", "Telefonski kabl", "Konvencionalna centrala", "Adresabilna centrala", "Napojna jedinica", "Akumulator", "IP bullet kamera", "IP dome kamera", "IP turret kamera", "IP kamera", "NVR", "DVR", "Hard disk", "Zidni rek ormar", "Samostojeći rek ormar", "Patch panel", "Keystone modul", "RJ45", "Nadgradna", "Patch kabl", "Optički razdjelnik", "Optički adapter", "Pigtail LC", "Optički patch kabl", "Neupravljivi switch", "Upravljivi switch", "PoE switch", "SFP modul", "Audio pozivna tabla", "Video pozivna tabla", "Okvir", "Satelitska antena", "Antenski stub", "Razdjelnik", "Odcjepnik", "TV utičnica", "F konektor", "HDMI kabl", "HDMI splitter", "HDMI matrični prekidač", "Automatska stanica (DDC kontroler)", "PLC kontroler", "Operatorski panel (HMI)", "Ventil", "Pogon ventila", "Pogon klapne"],
  "materijali": [
 ["PP-Y 3x1.5","m",[[0,0]],[0,1]],
@@ -4272,83 +4468,83 @@ const KONFIG = {
 ["Kanalski detektor dima (sa sondom)","kom",[[10,74]],[3]],
 ["Linijski (beam) detektor dima – reflektivni","kom",[[10,74]],[3]],
 ["Linijski detektor dima – predajnik/prijemnik","kom",[[10,74]],[3]],
-["Aspiracioni detektor dima (ASD)","kom",[[10,74]],[3]],
+["Aspiracioni detektor dima (ASD)","kom",[[10,74],[24,75]],[3,24]],
 ["Detektor plamena (UV/IR)","kom",[[10,74]],[3]],
 ["Kontroler linijskog termičkog kabla","kom",[[10,74]],[3]],
 ["Detektor u Ex izvedbi","kom",[[10,74]],[3]],
 ["Zaštitna korpa za detektor","kom",[[10,74]],[3]],
 ["Nosač detektora za spušteni plafon","kom",[[10,74]],[3]],
 ["Cijev za aspiracioni sistem","m",[[10,74]],[3]],
-["Konvencionalni ručni javljač","kom",[[10,75]],[3]],
-["Adresabilni ručni javljač","kom",[[10,75]],[3]],
-["Ručni javljač spoljni IP67","kom",[[10,75]],[3]],
-["Ručni javljač za aktiviranje gašenja (žuti)","kom",[[10,75]],[3]],
-["Ručni javljač za zaustavljanje gašenja (plavi)","kom",[[10,75]],[3]],
-["Zaštitni poklopac ručnog javljača","kom",[[10,75]],[3]],
-["Rezervno staklo / element za ručni javljač","kom",[[10,75]],[3]],
-["Konvencionalna sirena unutrašnja","kom",[[10,76]],[3]],
-["Konvencionalna sirena sa bljeskalicom","kom",[[10,76]],[3]],
-["Konvencionalna bljeskalica","kom",[[10,76]],[3]],
-["Adresabilna sirena","kom",[[10,76]],[3]],
-["Adresabilna sirena sa bljeskalicom","kom",[[10,76]],[3]],
-["Adresabilna bljeskalica","kom",[[10,76]],[3]],
-["Spoljna sirena sa bljeskalicom","kom",[[10,76],[12,77]],[3,18]],
-["Alarmno zvono","kom",[[10,76]],[3]],
-["Tabla „Gašenje u toku“","kom",[[10,76]],[3]],
-["Ulazni modul","kom",[[10,78]],[3]],
-["Izlazni (relejni) modul","kom",[[10,78]],[3]],
-["Ulazno-izlazni modul","kom",[[10,78]],[3]],
-["Modul za nadzirani izlaz (sirene)","kom",[[10,78]],[3]],
-["Zonski modul (konvencionalna zona)","kom",[[10,78]],[3]],
-["Izolator kratkog spoja","kom",[[10,78]],[3]],
-["Modul za upravljanje PP klapnom","kom",[[10,78]],[3]],
-["Relejni modul 230V","kom",[[10,78]],[3]],
-["Kutija za module","kom",[[10,78]],[3]],
-["Centrala za upravljanje gašenjem","kom",[[10,79]],[3]],
-["Elektromagnetni držač vrata","kom",[[10,79]],[3]],
-["Taster za oslobađanje držača vrata","kom",[[10,79]],[3]],
-["Vatrootporna razvodna kutija (FE180) sa klemama","kom",[[10,79]],[3]],
-["Keramička vatrootporna klema","kom",[[10,79]],[3]],
-["Pločica za označavanje detektora","kom",[[10,79]],[3]],
-["Kutija za dokumentaciju sistema","kom",[[10,79]],[3]],
-["Sprej za testiranje detektora dima","kom",[[10,79]],[3]],
-["Test kapa / alat za testiranje detektora","kom",[[10,79]],[3]],
+["Konvencionalni ručni javljač","kom",[[10,76]],[3]],
+["Adresabilni ručni javljač","kom",[[10,76]],[3]],
+["Ručni javljač spoljni IP67","kom",[[10,76]],[3]],
+["Ručni javljač za aktiviranje gašenja (žuti)","kom",[[10,76]],[3]],
+["Ručni javljač za zaustavljanje gašenja (plavi)","kom",[[10,76]],[3]],
+["Zaštitni poklopac ručnog javljača","kom",[[10,76]],[3]],
+["Rezervno staklo / element za ručni javljač","kom",[[10,76]],[3]],
+["Konvencionalna sirena unutrašnja","kom",[[10,77]],[3]],
+["Konvencionalna sirena sa bljeskalicom","kom",[[10,77]],[3]],
+["Konvencionalna bljeskalica","kom",[[10,77]],[3]],
+["Adresabilna sirena","kom",[[10,77]],[3]],
+["Adresabilna sirena sa bljeskalicom","kom",[[10,77]],[3]],
+["Adresabilna bljeskalica","kom",[[10,77]],[3]],
+["Spoljna sirena sa bljeskalicom","kom",[[10,77],[12,78]],[3,18]],
+["Alarmno zvono","kom",[[10,77]],[3]],
+["Tabla „Gašenje u toku“","kom",[[10,77]],[3]],
+["Ulazni modul","kom",[[10,79]],[3]],
+["Izlazni (relejni) modul","kom",[[10,79]],[3]],
+["Ulazno-izlazni modul","kom",[[10,79]],[3]],
+["Modul za nadzirani izlaz (sirene)","kom",[[10,79]],[3]],
+["Zonski modul (konvencionalna zona)","kom",[[10,79]],[3]],
+["Izolator kratkog spoja","kom",[[10,79]],[3]],
+["Modul za upravljanje PP klapnom","kom",[[10,79]],[3]],
+["Relejni modul 230V","kom",[[10,79]],[3]],
+["Kutija za module","kom",[[10,79]],[3]],
+["Centrala za upravljanje gašenjem","kom",[[10,80]],[3]],
+["Elektromagnetni držač vrata","kom",[[10,80]],[3]],
+["Taster za oslobađanje držača vrata","kom",[[10,80]],[3]],
+["Vatrootporna razvodna kutija (FE180) sa klemama","kom",[[10,80]],[3]],
+["Keramička vatrootporna klema","kom",[[10,80]],[3]],
+["Pločica za označavanje detektora","kom",[[10,80]],[3]],
+["Kutija za dokumentaciju sistema","kom",[[10,80]],[3]],
+["Sprej za testiranje detektora dima","kom",[[10,80]],[3]],
+["Test kapa / alat za testiranje detektora","kom",[[10,80]],[3]],
 ["Centrala za detekciju gasa 1 zona","kom",[[11,70]],[23]],
 ["Centrala za detekciju gasa 4 zone","kom",[[11,70]],[23]],
 ["Centrala za detekciju gasa 8 zona","kom",[[11,70]],[23]],
 ["Centrala za detekciju gasa 16 zona","kom",[[11,70]],[23]],
 ["Adresabilna centrala za detekciju gasa","kom",[[11,70]],[23]],
 ["Proširenje / relejni modul centrale","kom",[[11,70]],[23]],
-["Detektor prirodnog gasa (metan CH4)","kom",[[11,80]],[23]],
-["Detektor propan-butana (TNG / LPG)","kom",[[11,80]],[23]],
-["Detektor ugljen-monoksida (CO) – garaže","kom",[[11,80]],[23]],
-["Detektor ugljen-dioksida (CO2)","kom",[[11,80]],[23]],
-["Detektor azot-dioksida (NO2) – garaže","kom",[[11,80]],[23]],
-["Detektor amonijaka (NH3)","kom",[[11,80]],[23]],
-["Detektor vodonika (H2) – akumulatorske prostorije","kom",[[11,80]],[23]],
-["Detektor rashladnih gasova (freoni HFC)","kom",[[11,80]],[23]],
-["Detektor propana R-290 (rashladni gas)","kom",[[11,80]],[23]],
-["Detektor kiseonika (O2 – nedostatak)","kom",[[11,80]],[23]],
-["Detektor sumporvodonika (H2S)","kom",[[11,80]],[23]],
-["Detektor benzinskih para / VOC","kom",[[11,80]],[23]],
-["Detektor hlora (Cl2)","kom",[[11,80]],[23]],
-["Detektor zapaljivih gasova u Ex izvedbi","kom",[[11,80]],[23]],
-["Autonomni kućni detektor gasa 230V","kom",[[11,80]],[23]],
-["Autonomni kućni detektor CO","kom",[[11,80]],[23]],
-["Elektromagnetni ventil za gas NC 1/2\"","kom",[[11,81]],[23]],
-["Elektromagnetni ventil za gas NC 3/4\"","kom",[[11,81]],[23]],
-["Elektromagnetni ventil za gas NC 1\"","kom",[[11,81]],[23]],
-["Elektromagnetni ventil za gas NC 5/4\"","kom",[[11,81]],[23]],
-["Elektromagnetni ventil za gas NC 1 1/2\"","kom",[[11,81]],[23]],
-["Elektromagnetni ventil za gas NC 2\"","kom",[[11,81]],[23]],
-["Elektromagnetni ventil za gas NC DN65 i veći","kom",[[11,81]],[23]],
-["Elektromagnetni ventil za gas NO","kom",[[11,81]],[23]],
-["Sirena sa bljeskalicom za gas","kom",[[11,81]],[23]],
-["Tabla upozorenja „Opasnost od gasa“","kom",[[11,81]],[23]],
-["Relejni modul za ventilaciju garaže","kom",[[11,81]],[23]],
-["Senzorski element (zamjenska glava)","kom",[[11,82]],[23]],
-["Kalibracioni gas (boca)","kom",[[11,82]],[23]],
-["Adapter za kalibraciju","kom",[[11,82]],[23]],
+["Detektor prirodnog gasa (metan CH4)","kom",[[11,81]],[23]],
+["Detektor propan-butana (TNG / LPG)","kom",[[11,81]],[23]],
+["Detektor ugljen-monoksida (CO) – garaže","kom",[[11,81]],[23]],
+["Detektor ugljen-dioksida (CO2)","kom",[[11,81]],[23]],
+["Detektor azot-dioksida (NO2) – garaže","kom",[[11,81]],[23]],
+["Detektor amonijaka (NH3)","kom",[[11,81]],[23]],
+["Detektor vodonika (H2) – akumulatorske prostorije","kom",[[11,81]],[23]],
+["Detektor rashladnih gasova (freoni HFC)","kom",[[11,81]],[23]],
+["Detektor propana R-290 (rashladni gas)","kom",[[11,81]],[23]],
+["Detektor kiseonika (O2 – nedostatak)","kom",[[11,81]],[23]],
+["Detektor sumporvodonika (H2S)","kom",[[11,81]],[23]],
+["Detektor benzinskih para / VOC","kom",[[11,81]],[23]],
+["Detektor hlora (Cl2)","kom",[[11,81]],[23]],
+["Detektor zapaljivih gasova u Ex izvedbi","kom",[[11,81]],[23]],
+["Autonomni kućni detektor gasa 230V","kom",[[11,81]],[23]],
+["Autonomni kućni detektor CO","kom",[[11,81]],[23]],
+["Elektromagnetni ventil za gas NC 1/2\"","kom",[[11,82]],[23]],
+["Elektromagnetni ventil za gas NC 3/4\"","kom",[[11,82]],[23]],
+["Elektromagnetni ventil za gas NC 1\"","kom",[[11,82]],[23]],
+["Elektromagnetni ventil za gas NC 5/4\"","kom",[[11,82]],[23]],
+["Elektromagnetni ventil za gas NC 1 1/2\"","kom",[[11,82]],[23]],
+["Elektromagnetni ventil za gas NC 2\"","kom",[[11,82]],[23]],
+["Elektromagnetni ventil za gas NC DN65 i veći","kom",[[11,82]],[23]],
+["Elektromagnetni ventil za gas NO","kom",[[11,82]],[23]],
+["Sirena sa bljeskalicom za gas","kom",[[11,82]],[23]],
+["Tabla upozorenja „Opasnost od gasa“","kom",[[11,82]],[23]],
+["Relejni modul za ventilaciju garaže","kom",[[11,82]],[23]],
+["Senzorski element (zamjenska glava)","kom",[[11,83]],[23]],
+["Kalibracioni gas (boca)","kom",[[11,83]],[23]],
+["Adapter za kalibraciju","kom",[[11,83]],[23]],
 ["Alarmna centrala 8 zona","kom",[[12,71]],[18]],
 ["Alarmna centrala 16 zona","kom",[[12,71]],[18]],
 ["Alarmna centrala 32 zone","kom",[[12,71]],[18]],
@@ -4366,460 +4562,460 @@ const KONFIG = {
 ["IP (LAN) komunikator","kom",[[12,71]],[18]],
 ["Wi-Fi modul","kom",[[12,71]],[18]],
 ["Akumulator 12V 18Ah","kom",[[12,71]],[18]],
-["PIR detektor","kom",[[12,83]],[18]],
-["PIR detektor otporan na kućne ljubimce","kom",[[12,83]],[18]],
-["Dualni detektor (PIR + MW)","kom",[[12,83]],[18]],
-["Plafonski detektor 360°","kom",[[12,83]],[18]],
-["Zavjesni detektor","kom",[[12,83]],[18]],
-["Spoljni detektor pokreta","kom",[[12,83]],[18]],
-["Detektor loma stakla","kom",[[12,83]],[18]],
-["Seizmički (vibracioni) detektor","kom",[[12,83]],[18]],
-["Magnetni kontakt ugradni","kom",[[12,83]],[18]],
-["Magnetni kontakt nadgradni","kom",[[12,83]],[18]],
-["Magnetni kontakt za garažna / metalna vrata","kom",[[12,83]],[18]],
-["Infracrvena barijera spoljna 2 snopa","kom",[[12,83]],[18]],
-["Infracrvena barijera spoljna 4 snopa","kom",[[12,83]],[18]],
-["Panik taster","kom",[[12,83]],[18]],
-["Alarmni detektor poplave","kom",[[12,83]],[18]],
-["Nosač detektora (zidni / ugaoni)","kom",[[12,83]],[18]],
-["Bežični PIR detektor","kom",[[12,84]],[18]],
-["Bežični magnetni kontakt","kom",[[12,84]],[18]],
-["Bežični detektor dima","kom",[[12,84]],[18]],
-["Bežični panik taster","kom",[[12,84]],[18]],
-["Daljinski upravljač (privjesak)","kom",[[12,84]],[18]],
-["Bežični detektor poplave","kom",[[12,84]],[18]],
-["Unutrašnja sirena","kom",[[12,77]],[18]],
-["Bežična spoljna sirena","kom",[[12,77]],[18]],
-["RFID privjesak / kartica za tastaturu","kom",[[12,77]],[18]],
-["Tamper prekidač","kom",[[12,77]],[18]],
-["Razvodna kutija sa tamperom","kom",[[12,77]],[18]],
-["IP bullet kamera 2 MP","kom",[[13,85,130]],[20]],
-["IP bullet kamera 4 MP","kom",[[13,85,130]],[20]],
-["IP bullet kamera 5 MP","kom",[[13,85,130]],[20]],
-["IP bullet kamera 8 MP (4K)","kom",[[13,85,130]],[20]],
-["IP dome kamera 2 MP","kom",[[13,85,131]],[20]],
-["IP dome kamera 4 MP","kom",[[13,85,131]],[20]],
-["IP dome kamera 5 MP","kom",[[13,85,131]],[20]],
-["IP dome kamera 8 MP (4K)","kom",[[13,85,131]],[20]],
-["IP turret kamera 2 MP","kom",[[13,85,132]],[20]],
-["IP turret kamera 4 MP","kom",[[13,85,132]],[20]],
-["IP turret kamera 8 MP (4K)","kom",[[13,85,132]],[20]],
-["IP kamera varifokalna (motorizovani objektiv)","kom",[[13,85,133]],[20]],
-["IP PTZ kamera","kom",[[13,85,75]],[20]],
-["IP fisheye kamera 360°","kom",[[13,85,75]],[20]],
-["IP panoramska kamera (multisenzor)","kom",[[13,85,75]],[20]],
-["LPR kamera (registarske tablice)","kom",[[13,85,75]],[20]],
-["Termovizijska kamera","kom",[[13,85,75]],[20]],
-["IP mini / cube kamera (Wi-Fi)","kom",[[13,85,75]],[20]],
-["IP kamera 4G solarna","kom",[[13,85,133]],[20]],
-["Mikrofon za kameru","kom",[[13,85,75]],[20]],
-["Analogna bullet kamera 2 MP","kom",[[13,86]],[20]],
-["Analogna bullet kamera 5 MP","kom",[[13,86]],[20]],
-["Analogna bullet kamera 8 MP","kom",[[13,86]],[20]],
-["Analogna dome kamera 2 MP","kom",[[13,86]],[20]],
-["Analogna dome kamera 5 MP","kom",[[13,86]],[20]],
-["Analogna dome kamera 8 MP","kom",[[13,86]],[20]],
-["Analogna PTZ kamera","kom",[[13,86]],[20]],
-["NVR 4 kanala","kom",[[13,87,134]],[20]],
-["NVR 8 kanala","kom",[[13,87,134]],[20]],
-["NVR 16 kanala","kom",[[13,87,134]],[20]],
-["NVR 32 kanala","kom",[[13,87,134]],[20]],
-["NVR 64 kanala","kom",[[13,87,134]],[20]],
-["NVR sa PoE 4 kanala","kom",[[13,87,134]],[20]],
-["NVR sa PoE 8 kanala","kom",[[13,87,134]],[20]],
-["NVR sa PoE 16 kanala","kom",[[13,87,134]],[20]],
-["DVR / XVR (hibridni) 4 kanala","kom",[[13,87,135]],[20]],
-["DVR / XVR (hibridni) 8 kanala","kom",[[13,87,135]],[20]],
-["DVR / XVR (hibridni) 16 kanala","kom",[[13,87,135]],[20]],
-["DVR / XVR (hibridni) 32 kanala","kom",[[13,87,135]],[20]],
-["Hard disk za video nadzor 1 TB","kom",[[13,87,136]],[20]],
-["Hard disk za video nadzor 2 TB","kom",[[13,87,136]],[20]],
-["Hard disk za video nadzor 4 TB","kom",[[13,87,136]],[20]],
-["Hard disk za video nadzor 6 TB","kom",[[13,87,136]],[20]],
-["Hard disk za video nadzor 8 TB","kom",[[13,87,136]],[20]],
-["Hard disk za video nadzor 10 TB i više","kom",[[13,87,136]],[20]],
-["Video menadžment server (VMS)","kom",[[13,87,75]],[20]],
-["VMS licenca po kameri","kom",[[13,87,75]],[20]],
-["Video dekoder","kom",[[13,87,75]],[20]],
-["Tastatura / joystick za PTZ","kom",[[13,87,75]],[20]],
-["Monitor 22\"","kom",[[13,88]],[20]],
-["Monitor 24\"","kom",[[13,88]],[20]],
-["Monitor 27\"","kom",[[13,88]],[20]],
-["Monitor 32\"","kom",[[13,88]],[20]],
-["Monitor 43\"","kom",[[13,88]],[20]],
-["Monitor 55\"","kom",[[13,88]],[20]],
-["Video zid panel","kom",[[13,88]],[20]],
-["Nosač monitora zidni","kom",[[13,88]],[20]],
-["Plafonski nosač monitora","kom",[[13,88]],[20]],
-["Zidni nosač kamere","kom",[[13,89]],[20]],
-["Nosač kamere za stub (obujmica)","kom",[[13,89]],[20]],
-["Ugaoni nosač kamere","kom",[[13,89]],[20]],
-["Plafonski nosač kamere","kom",[[13,89]],[20]],
-["Razvodna kutija za kameru (junction box)","kom",[[13,89]],[20]],
-["Napajanje 12V DC 1 A","kom",[[13,89]],[20]],
-["Napajanje 12V DC 2 A","kom",[[13,89]],[20]],
-["Centralno napajanje 12V 4 izlaza","kom",[[13,89]],[20]],
-["Centralno napajanje 12V 8 izlaza","kom",[[13,89]],[20]],
-["Centralno napajanje 12V 16 izlaza","kom",[[13,89]],[20]],
-["PoE injektor","kom",[[13,89]],[20]],
-["PoE ekstender","kom",[[13,89]],[20]],
-["Video balun (par)","kom",[[13,89]],[20]],
-["BNC konektor","kom",[[13,89]],[20]],
-["DC konektor (muški / ženski)","kom",[[13,89]],[20]],
-["Vodootporna zaštita RJ45 konektora","kom",[[13,89]],[20]],
-["IR reflektor","kom",[[13,89]],[20]],
-["Prenaponska zaštita za kameru (PoE)","kom",[[13,89]],[20]],
-["Kontroler za 1 vrata","kom",[[14,90]],[24]],
-["Kontroler za 2 vrata","kom",[[14,90]],[24]],
-["Kontroler za 4 vrata","kom",[[14,90]],[24]],
-["Čitač RFID kartica (EM)","kom",[[14,90]],[24]],
-["Čitač RFID kartica (Mifare)","kom",[[14,90]],[24]],
-["Čitač sa tastaturom","kom",[[14,90]],[24]],
-["Biometrijski čitač otiska prsta","kom",[[14,90]],[24]],
-["Čitač lica","kom",[[14,90]],[24]],
-["Terminal za evidenciju radnog vremena","kom",[[14,90]],[24]],
-["RFID kartica","kom",[[14,90]],[24]],
-["RFID privjesak","kom",[[14,90]],[24]],
-["Softverska licenca","kom",[[14,90]],[24]],
-["Izlazni taster","kom",[[14,91]],[24]],
-["Beskontaktni izlazni taster","kom",[[14,91]],[24]],
-["Taster za nužni izlaz (zeleni)","kom",[[14,91]],[24]],
-["Električni prihvatnik 12V","kom",[[14,91],[17,92]],[24,22]],
-["Elektromagnetna brava 280 kg","kom",[[14,91]],[24]],
-["Elektromagnetna brava 500 kg","kom",[[14,91]],[24]],
-["Nosač elektromagnetne brave (L / Z)","kom",[[14,91]],[24]],
-["Motorna brava","kom",[[14,91]],[24]],
-["Hidraulični zatvarač vrata","kom",[[14,91]],[24]],
-["Fleksibilni kabelski prelaz za vrata","kom",[[14,91]],[24]],
-["Magnetni kontakt vrata","kom",[[14,91]],[24]],
-["Napajanje 12V sa akumulatorom za kontrolu pristupa","kom",[[14,91]],[24]],
-["Parking rampa","kom",[[14,93]],[24]],
-["Petljasti detektor vozila","kom",[[14,93]],[24]],
-["Semafor za parking","kom",[[14,93]],[24]],
-["Turniket (tripod)","kom",[[14,93]],[24]],
-["Brzi prolaz (speed gate)","kom",[[14,93]],[24]],
-["Daljinski upravljač za rampu / kapiju","kom",[[14,93]],[24]],
-["Zidni rek ormar 6U","kom",[[15,94,137]],[17]],
-["Zidni rek ormar 9U","kom",[[15,94,137]],[17]],
-["Zidni rek ormar 12U","kom",[[15,94,137]],[17]],
-["Zidni rek ormar 15U","kom",[[15,94,137]],[17]],
-["Zidni rek ormar 18U","kom",[[15,94,137]],[17]],
-["Zidni rek ormar 22U","kom",[[15,94,137]],[17]],
-["Samostojeći rek ormar 22U 600x600","kom",[[15,94,138]],[17]],
-["Samostojeći rek ormar 27U 600x600","kom",[[15,94,138]],[17]],
-["Samostojeći rek ormar 32U 600x800","kom",[[15,94,138]],[17]],
-["Samostojeći rek ormar 42U 600x800","kom",[[15,94,138]],[17]],
-["Samostojeći rek ormar 42U 800x1000","kom",[[15,94,138]],[17]],
-["Samostojeći rek ormar 47U 800x1000","kom",[[15,94,138]],[17]],
-["Fiksna polica za rek","kom",[[15,94,75]],[17]],
-["Izvlačna polica za rek","kom",[[15,94,75]],[17]],
-["Ventilatorska jedinica za rek","kom",[[15,94,75]],[17]],
-["Termostat za rek","kom",[[15,94,75]],[17]],
-["PDU razdjelnik 19\" 8 utičnica","kom",[[15,94,75]],[17]],
-["Horizontalni organizator kablova 1U","kom",[[15,94,75]],[17]],
-["Vertikalni organizator kablova","kom",[[15,94,75]],[17]],
-["Slijepa maska 1U","kom",[[15,94,75]],[17]],
-["Set vijaka sa kaveznim maticama M6","kom",[[15,94,75]],[17]],
-["Četkasti uvod za kablove 1U","kom",[[15,94,75]],[17]],
-["Patch panel 24 porta Cat6 UTP","kom",[[15,95,139]],[17]],
-["Patch panel 24 porta Cat6 FTP","kom",[[15,95,139]],[17]],
-["Patch panel 24 porta Cat6A","kom",[[15,95,139]],[17]],
-["Patch panel 48 porta Cat6","kom",[[15,95,139]],[17]],
-["Modularni patch panel 24 porta (prazan)","kom",[[15,95,75]],[17]],
-["Keystone modul Cat6 UTP","kom",[[15,95,140]],[17]],
-["Keystone modul Cat6 FTP","kom",[[15,95,140]],[17]],
-["Keystone modul Cat6A","kom",[[15,95,140]],[17]],
-["RJ45 utičnica 1 port (sa nosačem i maskom)","kom",[[15,95,141]],[17]],
-["RJ45 utičnica 2 porta (sa nosačem i maskom)","kom",[[15,95,141]],[17]],
-["Nadgradna RJ45 kutija 1 port","kom",[[15,95,142]],[17]],
-["Nadgradna RJ45 kutija 2 porta","kom",[[15,95,142]],[17]],
-["RJ45 konektor Cat5e","kom",[[15,95,141]],[17]],
-["RJ45 konektor Cat6","kom",[[15,95,141]],[17]],
-["RJ45 konektor Cat6 FTP","kom",[[15,95,141]],[17]],
-["RJ45 konektor Cat6A","kom",[[15,95,141]],[17]],
-["Zaštitna kapica RJ45","kom",[[15,95,75]],[17]],
-["Patch kabl Cat6 0,5 m","kom",[[15,95,143]],[17]],
-["Patch kabl Cat6 1 m","kom",[[15,95,143]],[17]],
-["Patch kabl Cat6 2 m","kom",[[15,95,143]],[17]],
-["Patch kabl Cat6 3 m","kom",[[15,95,143]],[17]],
-["Patch kabl Cat6 5 m","kom",[[15,95,143]],[17]],
-["Patch kabl Cat6A 1 m","kom",[[15,95,143]],[17]],
-["Patch kabl Cat6A 2 m","kom",[[15,95,143]],[17]],
-["Patch kabl Cat6A 3 m","kom",[[15,95,143]],[17]],
-["Optički razdjelnik (ODF) 19\" 12 porta","kom",[[15,96,144]],[17]],
-["Optički razdjelnik (ODF) 19\" 24 porta","kom",[[15,96,144]],[17]],
-["Zidni optički razdjelnik","kom",[[15,96,75]],[17]],
-["Optički adapter LC duplex","kom",[[15,96,145]],[17]],
-["Optički adapter SC","kom",[[15,96,145]],[17]],
-["Pigtail LC SM","kom",[[15,96,146]],[17]],
-["Pigtail SC SM","kom",[[15,96,75]],[17]],
-["Pigtail LC MM","kom",[[15,96,146]],[17]],
-["Optički patch kabl LC-LC SM","kom",[[15,96,147]],[17]],
-["Optički patch kabl LC-LC MM","kom",[[15,96,147]],[17]],
-["Optički patch kabl SC-LC SM","kom",[[15,96,147]],[17]],
-["Zaštita spoja (smover)","kom",[[15,96,75]],[17]],
-["Kaseta za spojeve","kom",[[15,96,75]],[17]],
-["Spoljna optička spojnica (mufa)","kom",[[15,96,75]],[17]],
-["FTTH razdjelna kutija","kom",[[15,96,75]],[17]],
-["Optički razdjelnik (splitter) 1x8","kom",[[15,96,144]],[17]],
-["Oznake za portove i kablove","kom",[[15,97]],[17]],
-["Etikete za patch panel","kom",[[15,97]],[17]],
-["Neupravljivi switch 5 porta","kom",[[16,98,148]],[16]],
-["Neupravljivi switch 8 porta","kom",[[16,98,148]],[16]],
-["Neupravljivi switch 16 porta","kom",[[16,98,148]],[16]],
-["Neupravljivi switch 24 porta","kom",[[16,98,148]],[16]],
-["Upravljivi switch 8 porta","kom",[[16,98,149]],[16]],
-["Upravljivi switch 16 porta","kom",[[16,98,149]],[16]],
-["Upravljivi switch 24 porta","kom",[[16,98,149]],[16]],
-["Upravljivi switch 48 porta","kom",[[16,98,149]],[16]],
-["PoE switch 4 porta","kom",[[16,98,150]],[16]],
-["PoE switch 8 porta","kom",[[16,98,150]],[16]],
-["PoE switch 16 porta","kom",[[16,98,150]],[16]],
-["PoE switch 24 porta","kom",[[16,98,150]],[16]],
-["PoE switch 48 porta","kom",[[16,98,150]],[16]],
-["Core / agregacioni switch (SFP+)","kom",[[16,98,75]],[16]],
-["SFP modul 1G SM","kom",[[16,98,151]],[16]],
-["SFP modul 1G MM","kom",[[16,98,151]],[16]],
-["SFP+ modul 10G","kom",[[16,98,75]],[16]],
-["Media konverter (optika – UTP)","kom",[[16,98,75]],[16]],
+["PIR detektor","kom",[[12,84]],[18]],
+["PIR detektor otporan na kućne ljubimce","kom",[[12,84]],[18]],
+["Dualni detektor (PIR + MW)","kom",[[12,84]],[18]],
+["Plafonski detektor 360°","kom",[[12,84]],[18]],
+["Zavjesni detektor","kom",[[12,84]],[18]],
+["Spoljni detektor pokreta","kom",[[12,84]],[18]],
+["Detektor loma stakla","kom",[[12,84]],[18]],
+["Seizmički (vibracioni) detektor","kom",[[12,84]],[18]],
+["Magnetni kontakt ugradni","kom",[[12,84]],[18]],
+["Magnetni kontakt nadgradni","kom",[[12,84]],[18]],
+["Magnetni kontakt za garažna / metalna vrata","kom",[[12,84]],[18]],
+["Infracrvena barijera spoljna 2 snopa","kom",[[12,84]],[18]],
+["Infracrvena barijera spoljna 4 snopa","kom",[[12,84]],[18]],
+["Panik taster","kom",[[12,84]],[18]],
+["Alarmni detektor poplave","kom",[[12,84]],[18]],
+["Nosač detektora (zidni / ugaoni)","kom",[[12,84]],[18]],
+["Bežični PIR detektor","kom",[[12,85]],[18]],
+["Bežični magnetni kontakt","kom",[[12,85]],[18]],
+["Bežični detektor dima","kom",[[12,85]],[18]],
+["Bežični panik taster","kom",[[12,85]],[18]],
+["Daljinski upravljač (privjesak)","kom",[[12,85]],[18]],
+["Bežični detektor poplave","kom",[[12,85]],[18]],
+["Unutrašnja sirena","kom",[[12,78]],[18]],
+["Bežična spoljna sirena","kom",[[12,78]],[18]],
+["RFID privjesak / kartica za tastaturu","kom",[[12,78]],[18]],
+["Tamper prekidač","kom",[[12,78]],[18]],
+["Razvodna kutija sa tamperom","kom",[[12,78]],[18]],
+["IP bullet kamera 2 MP","kom",[[13,86,130]],[20]],
+["IP bullet kamera 4 MP","kom",[[13,86,130]],[20]],
+["IP bullet kamera 5 MP","kom",[[13,86,130]],[20]],
+["IP bullet kamera 8 MP (4K)","kom",[[13,86,130]],[20]],
+["IP dome kamera 2 MP","kom",[[13,86,131]],[20]],
+["IP dome kamera 4 MP","kom",[[13,86,131]],[20]],
+["IP dome kamera 5 MP","kom",[[13,86,131]],[20]],
+["IP dome kamera 8 MP (4K)","kom",[[13,86,131]],[20]],
+["IP turret kamera 2 MP","kom",[[13,86,132]],[20]],
+["IP turret kamera 4 MP","kom",[[13,86,132]],[20]],
+["IP turret kamera 8 MP (4K)","kom",[[13,86,132]],[20]],
+["IP kamera varifokalna (motorizovani objektiv)","kom",[[13,86,133]],[20]],
+["IP PTZ kamera","kom",[[13,86,75]],[20]],
+["IP fisheye kamera 360°","kom",[[13,86,75]],[20]],
+["IP panoramska kamera (multisenzor)","kom",[[13,86,75]],[20]],
+["LPR kamera (registarske tablice)","kom",[[13,86,75]],[20]],
+["Termovizijska kamera","kom",[[13,86,75]],[20]],
+["IP mini / cube kamera (Wi-Fi)","kom",[[13,86,75]],[20]],
+["IP kamera 4G solarna","kom",[[13,86,133]],[20]],
+["Mikrofon za kameru","kom",[[13,86,75]],[20]],
+["Analogna bullet kamera 2 MP","kom",[[13,87]],[20]],
+["Analogna bullet kamera 5 MP","kom",[[13,87]],[20]],
+["Analogna bullet kamera 8 MP","kom",[[13,87]],[20]],
+["Analogna dome kamera 2 MP","kom",[[13,87]],[20]],
+["Analogna dome kamera 5 MP","kom",[[13,87]],[20]],
+["Analogna dome kamera 8 MP","kom",[[13,87]],[20]],
+["Analogna PTZ kamera","kom",[[13,87]],[20]],
+["NVR 4 kanala","kom",[[13,88,134]],[20]],
+["NVR 8 kanala","kom",[[13,88,134]],[20]],
+["NVR 16 kanala","kom",[[13,88,134]],[20]],
+["NVR 32 kanala","kom",[[13,88,134]],[20]],
+["NVR 64 kanala","kom",[[13,88,134]],[20]],
+["NVR sa PoE 4 kanala","kom",[[13,88,134]],[20]],
+["NVR sa PoE 8 kanala","kom",[[13,88,134]],[20]],
+["NVR sa PoE 16 kanala","kom",[[13,88,134]],[20]],
+["DVR / XVR (hibridni) 4 kanala","kom",[[13,88,135]],[20]],
+["DVR / XVR (hibridni) 8 kanala","kom",[[13,88,135]],[20]],
+["DVR / XVR (hibridni) 16 kanala","kom",[[13,88,135]],[20]],
+["DVR / XVR (hibridni) 32 kanala","kom",[[13,88,135]],[20]],
+["Hard disk za video nadzor 1 TB","kom",[[13,88,136]],[20]],
+["Hard disk za video nadzor 2 TB","kom",[[13,88,136]],[20]],
+["Hard disk za video nadzor 4 TB","kom",[[13,88,136]],[20]],
+["Hard disk za video nadzor 6 TB","kom",[[13,88,136]],[20]],
+["Hard disk za video nadzor 8 TB","kom",[[13,88,136]],[20]],
+["Hard disk za video nadzor 10 TB i više","kom",[[13,88,136]],[20]],
+["Video menadžment server (VMS)","kom",[[13,88,75]],[20]],
+["VMS licenca po kameri","kom",[[13,88,75]],[20]],
+["Video dekoder","kom",[[13,88,75]],[20]],
+["Tastatura / joystick za PTZ","kom",[[13,88,75]],[20]],
+["Monitor 22\"","kom",[[13,89]],[20]],
+["Monitor 24\"","kom",[[13,89]],[20]],
+["Monitor 27\"","kom",[[13,89]],[20]],
+["Monitor 32\"","kom",[[13,89]],[20]],
+["Monitor 43\"","kom",[[13,89]],[20]],
+["Monitor 55\"","kom",[[13,89]],[20]],
+["Video zid panel","kom",[[13,89]],[20]],
+["Nosač monitora zidni","kom",[[13,89]],[20]],
+["Plafonski nosač monitora","kom",[[13,89]],[20]],
+["Zidni nosač kamere","kom",[[13,90]],[20]],
+["Nosač kamere za stub (obujmica)","kom",[[13,90]],[20]],
+["Ugaoni nosač kamere","kom",[[13,90]],[20]],
+["Plafonski nosač kamere","kom",[[13,90]],[20]],
+["Razvodna kutija za kameru (junction box)","kom",[[13,90]],[20]],
+["Napajanje 12V DC 1 A","kom",[[13,90]],[20]],
+["Napajanje 12V DC 2 A","kom",[[13,90]],[20]],
+["Centralno napajanje 12V 4 izlaza","kom",[[13,90]],[20]],
+["Centralno napajanje 12V 8 izlaza","kom",[[13,90]],[20]],
+["Centralno napajanje 12V 16 izlaza","kom",[[13,90]],[20]],
+["PoE injektor","kom",[[13,90]],[20]],
+["PoE ekstender","kom",[[13,90]],[20]],
+["Video balun (par)","kom",[[13,90]],[20]],
+["BNC konektor","kom",[[13,90]],[20]],
+["DC konektor (muški / ženski)","kom",[[13,90]],[20]],
+["Vodootporna zaštita RJ45 konektora","kom",[[13,90]],[20]],
+["IR reflektor","kom",[[13,90]],[20]],
+["Prenaponska zaštita za kameru (PoE)","kom",[[13,90]],[20]],
+["Kontroler za 1 vrata","kom",[[14,91]],[25]],
+["Kontroler za 2 vrata","kom",[[14,91]],[25]],
+["Kontroler za 4 vrata","kom",[[14,91]],[25]],
+["Čitač RFID kartica (EM)","kom",[[14,91]],[25]],
+["Čitač RFID kartica (Mifare)","kom",[[14,91]],[25]],
+["Čitač sa tastaturom","kom",[[14,91]],[25]],
+["Biometrijski čitač otiska prsta","kom",[[14,91]],[25]],
+["Čitač lica","kom",[[14,91]],[25]],
+["Terminal za evidenciju radnog vremena","kom",[[14,91]],[25]],
+["RFID kartica","kom",[[14,91]],[25]],
+["RFID privjesak","kom",[[14,91]],[25]],
+["Softverska licenca","kom",[[14,91]],[25]],
+["Izlazni taster","kom",[[14,92]],[25]],
+["Beskontaktni izlazni taster","kom",[[14,92]],[25]],
+["Taster za nužni izlaz (zeleni)","kom",[[14,92]],[25]],
+["Električni prihvatnik 12V","kom",[[14,92],[17,93]],[25,22]],
+["Elektromagnetna brava 280 kg","kom",[[14,92]],[25]],
+["Elektromagnetna brava 500 kg","kom",[[14,92]],[25]],
+["Nosač elektromagnetne brave (L / Z)","kom",[[14,92]],[25]],
+["Motorna brava","kom",[[14,92]],[25]],
+["Hidraulični zatvarač vrata","kom",[[14,92]],[25]],
+["Fleksibilni kabelski prelaz za vrata","kom",[[14,92]],[25]],
+["Magnetni kontakt vrata","kom",[[14,92]],[25]],
+["Napajanje 12V sa akumulatorom za kontrolu pristupa","kom",[[14,92]],[25]],
+["Parking rampa","kom",[[14,94]],[25]],
+["Petljasti detektor vozila","kom",[[14,94]],[25]],
+["Semafor za parking","kom",[[14,94]],[25]],
+["Turniket (tripod)","kom",[[14,94]],[25]],
+["Brzi prolaz (speed gate)","kom",[[14,94]],[25]],
+["Daljinski upravljač za rampu / kapiju","kom",[[14,94]],[25]],
+["Zidni rek ormar 6U","kom",[[15,95,137]],[17]],
+["Zidni rek ormar 9U","kom",[[15,95,137]],[17]],
+["Zidni rek ormar 12U","kom",[[15,95,137]],[17]],
+["Zidni rek ormar 15U","kom",[[15,95,137]],[17]],
+["Zidni rek ormar 18U","kom",[[15,95,137]],[17]],
+["Zidni rek ormar 22U","kom",[[15,95,137]],[17]],
+["Samostojeći rek ormar 22U 600x600","kom",[[15,95,138]],[17]],
+["Samostojeći rek ormar 27U 600x600","kom",[[15,95,138]],[17]],
+["Samostojeći rek ormar 32U 600x800","kom",[[15,95,138]],[17]],
+["Samostojeći rek ormar 42U 600x800","kom",[[15,95,138]],[17]],
+["Samostojeći rek ormar 42U 800x1000","kom",[[15,95,138]],[17]],
+["Samostojeći rek ormar 47U 800x1000","kom",[[15,95,138]],[17]],
+["Fiksna polica za rek","kom",[[15,95,75]],[17]],
+["Izvlačna polica za rek","kom",[[15,95,75]],[17]],
+["Ventilatorska jedinica za rek","kom",[[15,95,75]],[17]],
+["Termostat za rek","kom",[[15,95,75]],[17]],
+["PDU razdjelnik 19\" 8 utičnica","kom",[[15,95,75]],[17]],
+["Horizontalni organizator kablova 1U","kom",[[15,95,75]],[17]],
+["Vertikalni organizator kablova","kom",[[15,95,75]],[17]],
+["Slijepa maska 1U","kom",[[15,95,75]],[17]],
+["Set vijaka sa kaveznim maticama M6","kom",[[15,95,75]],[17]],
+["Četkasti uvod za kablove 1U","kom",[[15,95,75]],[17]],
+["Patch panel 24 porta Cat6 UTP","kom",[[15,96,139]],[17]],
+["Patch panel 24 porta Cat6 FTP","kom",[[15,96,139]],[17]],
+["Patch panel 24 porta Cat6A","kom",[[15,96,139]],[17]],
+["Patch panel 48 porta Cat6","kom",[[15,96,139]],[17]],
+["Modularni patch panel 24 porta (prazan)","kom",[[15,96,75]],[17]],
+["Keystone modul Cat6 UTP","kom",[[15,96,140]],[17]],
+["Keystone modul Cat6 FTP","kom",[[15,96,140]],[17]],
+["Keystone modul Cat6A","kom",[[15,96,140]],[17]],
+["RJ45 utičnica 1 port (sa nosačem i maskom)","kom",[[15,96,141]],[17]],
+["RJ45 utičnica 2 porta (sa nosačem i maskom)","kom",[[15,96,141]],[17]],
+["Nadgradna RJ45 kutija 1 port","kom",[[15,96,142]],[17]],
+["Nadgradna RJ45 kutija 2 porta","kom",[[15,96,142]],[17]],
+["RJ45 konektor Cat5e","kom",[[15,96,141]],[17]],
+["RJ45 konektor Cat6","kom",[[15,96,141]],[17]],
+["RJ45 konektor Cat6 FTP","kom",[[15,96,141]],[17]],
+["RJ45 konektor Cat6A","kom",[[15,96,141]],[17]],
+["Zaštitna kapica RJ45","kom",[[15,96,75]],[17]],
+["Patch kabl Cat6 0,5 m","kom",[[15,96,143]],[17]],
+["Patch kabl Cat6 1 m","kom",[[15,96,143]],[17]],
+["Patch kabl Cat6 2 m","kom",[[15,96,143]],[17]],
+["Patch kabl Cat6 3 m","kom",[[15,96,143]],[17]],
+["Patch kabl Cat6 5 m","kom",[[15,96,143]],[17]],
+["Patch kabl Cat6A 1 m","kom",[[15,96,143]],[17]],
+["Patch kabl Cat6A 2 m","kom",[[15,96,143]],[17]],
+["Patch kabl Cat6A 3 m","kom",[[15,96,143]],[17]],
+["Optički razdjelnik (ODF) 19\" 12 porta","kom",[[15,97,144]],[17]],
+["Optički razdjelnik (ODF) 19\" 24 porta","kom",[[15,97,144]],[17]],
+["Zidni optički razdjelnik","kom",[[15,97,75]],[17]],
+["Optički adapter LC duplex","kom",[[15,97,145]],[17]],
+["Optički adapter SC","kom",[[15,97,145]],[17]],
+["Pigtail LC SM","kom",[[15,97,146]],[17]],
+["Pigtail SC SM","kom",[[15,97,75]],[17]],
+["Pigtail LC MM","kom",[[15,97,146]],[17]],
+["Optički patch kabl LC-LC SM","kom",[[15,97,147]],[17]],
+["Optički patch kabl LC-LC MM","kom",[[15,97,147]],[17]],
+["Optički patch kabl SC-LC SM","kom",[[15,97,147]],[17]],
+["Zaštita spoja (smover)","kom",[[15,97,75]],[17]],
+["Kaseta za spojeve","kom",[[15,97,75]],[17]],
+["Spoljna optička spojnica (mufa)","kom",[[15,97,75]],[17]],
+["FTTH razdjelna kutija","kom",[[15,97,75]],[17]],
+["Optički razdjelnik (splitter) 1x8","kom",[[15,97,144]],[17]],
+["Oznake za portove i kablove","kom",[[15,98]],[17]],
+["Etikete za patch panel","kom",[[15,98]],[17]],
+["Neupravljivi switch 5 porta","kom",[[16,99,148]],[16]],
+["Neupravljivi switch 8 porta","kom",[[16,99,148]],[16]],
+["Neupravljivi switch 16 porta","kom",[[16,99,148]],[16]],
+["Neupravljivi switch 24 porta","kom",[[16,99,148]],[16]],
+["Upravljivi switch 8 porta","kom",[[16,99,149]],[16]],
+["Upravljivi switch 16 porta","kom",[[16,99,149]],[16]],
+["Upravljivi switch 24 porta","kom",[[16,99,149]],[16]],
+["Upravljivi switch 48 porta","kom",[[16,99,149]],[16]],
+["PoE switch 4 porta","kom",[[16,99,150]],[16]],
+["PoE switch 8 porta","kom",[[16,99,150]],[16]],
+["PoE switch 16 porta","kom",[[16,99,150]],[16]],
+["PoE switch 24 porta","kom",[[16,99,150]],[16]],
+["PoE switch 48 porta","kom",[[16,99,150]],[16]],
+["Core / agregacioni switch (SFP+)","kom",[[16,99,75]],[16]],
+["SFP modul 1G SM","kom",[[16,99,151]],[16]],
+["SFP modul 1G MM","kom",[[16,99,151]],[16]],
+["SFP+ modul 10G","kom",[[16,99,75]],[16]],
+["Media konverter (optika – UTP)","kom",[[16,99,75]],[16]],
 ["LTE / 4G ruter","kom",[[16,59]],[16]],
 ["Firewall (UTM)","kom",[[16,59]],[16]],
 ["Wi-Fi kontroler","kom",[[16,59]],[16]],
-["Wi-Fi access point unutrašnji","kom",[[16,99]],[16]],
-["Wi-Fi access point spoljni","kom",[[16,99]],[16]],
-["Mesh Wi-Fi sistem","kom",[[16,99]],[16]],
-["Radio link point-to-point (par)","kom",[[16,99]],[16]],
-["Nosač access point-a","kom",[[16,99]],[16]],
-["Server","kom",[[16,100]],[16]],
-["NAS uređaj","kom",[[16,100]],[16]],
-["Mrežni ormar UPS (rek)","kom",[[16,100]],[16]],
-["IP telefonska centrala","kom",[[16,100]],[16]],
-["VoIP telefon","kom",[[16,100]],[16]],
-["GSM gateway","kom",[[16,100]],[16]],
-["Audio pozivna tabla 1 taster","kom",[[17,101,152]],[22]],
-["Audio pozivna tabla 2 tastera","kom",[[17,101,152]],[22]],
-["Audio pozivna tabla 4 tastera","kom",[[17,101,152]],[22]],
-["Audio pozivna tabla 6+ tastera","kom",[[17,101,152]],[22]],
-["Video pozivna tabla 1 taster","kom",[[17,101,153]],[22]],
-["Video pozivna tabla 2 tastera","kom",[[17,101,153]],[22]],
-["Video pozivna tabla 4 tastera","kom",[[17,101,153]],[22]],
-["Digitalni video panel sa tastaturom (zgrade)","kom",[[17,101,75]],[22]],
-["IP pozivni panel sa čitačem kartica","kom",[[17,101,75]],[22]],
-["Dodatni modul tastera","kom",[[17,101,75]],[22]],
-["Modul čitača kartica","kom",[[17,101,75]],[22]],
-["Modul tastature","kom",[[17,101,75]],[22]],
-["Modul imenika (displej)","kom",[[17,101,75]],[22]],
-["Okvir za ugradnju 1 modul","kom",[[17,101,154]],[22]],
-["Okvir za ugradnju 2 modula","kom",[[17,101,154]],[22]],
-["Okvir za ugradnju 3 modula","kom",[[17,101,154]],[22]],
-["Nadžbukna kutija za panel","kom",[[17,101,75]],[22]],
-["Nadstrešnica za pozivni panel","kom",[[17,101,75]],[22]],
-["Audio slušalica (interfonski aparat)","kom",[[17,102]],[22]],
-["Video monitor 4,3\"","kom",[[17,102]],[22]],
-["Video monitor 7\"","kom",[[17,102]],[22]],
-["Video monitor 10\"","kom",[[17,102]],[22]],
-["IP video monitor 7\"","kom",[[17,102]],[22]],
-["IP video monitor 10\"","kom",[[17,102]],[22]],
-["Monitor sa Wi-Fi (aplikacija)","kom",[[17,102]],[22]],
-["Portirska stanica","kom",[[17,102]],[22]],
-["Dodatno zvono","kom",[[17,102]],[22]],
-["Napajanje interfonskog sistema","kom",[[17,92]],[22]],
-["Spratni razdjelnik video signala","kom",[[17,92]],[22]],
-["Gateway za mobilnu aplikaciju","kom",[[17,92]],[22]],
-["Taster za otvaranje vrata","kom",[[17,92]],[22]],
-["UHF zemaljska antena","kom",[[18,103,75]],[21]],
-["Satelitska antena 60 cm","kom",[[18,103,155]],[21]],
-["Satelitska antena 80 cm","kom",[[18,103,155]],[21]],
-["Satelitska antena 90 cm","kom",[[18,103,155]],[21]],
-["Satelitska antena 120 cm","kom",[[18,103,155]],[21]],
-["LNB single","kom",[[18,103,75]],[21]],
-["LNB twin","kom",[[18,103,75]],[21]],
-["LNB quad","kom",[[18,103,75]],[21]],
-["LNB quattro","kom",[[18,103,75]],[21]],
-["LNB unicable","kom",[[18,103,75]],[21]],
-["Zidni nosač antene","kom",[[18,103,75]],[21]],
-["Antenski stub 1,5 m","kom",[[18,103,156]],[21]],
-["Antenski stub 2 m","kom",[[18,103,156]],[21]],
-["Antenski stub 3 m","kom",[[18,103,156]],[21]],
-["Širokopojasni antenski pojačavač","kom",[[18,104]],[21]],
-["Kanalni pojačavač","kom",[[18,104]],[21]],
-["Multiswitch 5/4","kom",[[18,104]],[21]],
-["Multiswitch 5/8","kom",[[18,104]],[21]],
-["Multiswitch 5/12","kom",[[18,104]],[21]],
-["Multiswitch 5/16","kom",[[18,104]],[21]],
-["Multiswitch 9/8","kom",[[18,104]],[21]],
-["Multiswitch 9/16","kom",[[18,104]],[21]],
-["Kaskadni multiswitch","kom",[[18,104]],[21]],
-["Optički LNB","kom",[[18,104]],[21]],
-["Optički prijemnik (konverter)","kom",[[18,104]],[21]],
-["Razdjelnik 2 izlaza","kom",[[18,105,157]],[21]],
-["Razdjelnik 3 izlaza","kom",[[18,105,157]],[21]],
-["Razdjelnik 4 izlaza","kom",[[18,105,157]],[21]],
-["Razdjelnik 6 izlaza","kom",[[18,105,157]],[21]],
-["Razdjelnik 8 izlaza","kom",[[18,105,157]],[21]],
-["Odcjepnik 1 izlaz","kom",[[18,105,158]],[21]],
-["Odcjepnik 2 izlaza","kom",[[18,105,158]],[21]],
-["Odcjepnik 4 izlaza","kom",[[18,105,158]],[21]],
-["TV utičnica završna (TV-R)","kom",[[18,105,159]],[21]],
-["TV utičnica prolazna","kom",[[18,105,159]],[21]],
-["TV-R-SAT utičnica","kom",[[18,105,75]],[21]],
-["F konektor","kom",[[18,105,160]],[21]],
-["F konektor kompresioni","kom",[[18,105,160]],[21]],
-["Završni otpornik 75 Ω","kom",[[18,105,75]],[21]],
-["Prenaponska zaštita koaksijalna","kom",[[18,105,75]],[21]],
-["Modulator HDMI – DVB-T","kom",[[18,106]],[21]],
-["IPTV set-top box","kom",[[18,106]],[21]],
-["IPTV headend (streamer)","kom",[[18,106]],[21]],
-["Hotelski TV headend","kom",[[18,106]],[21]],
-["TV prijemnik 32\"","kom",[[18,107]],[21]],
-["TV prijemnik 43\"","kom",[[18,107]],[21]],
-["TV prijemnik 55\"","kom",[[18,107]],[21]],
-["TV prijemnik 65\"","kom",[[18,107]],[21]],
-["TV prijemnik 75\"","kom",[[18,107]],[21]],
-["Fiksni zidni nosač TV-a","kom",[[18,107]],[21]],
-["Pokretni zidni nosač TV-a","kom",[[18,107]],[21]],
-["Mikser-pojačalo 100V 60 W","kom",[[19,108]],[19]],
-["Mikser-pojačalo 100V 120 W","kom",[[19,108]],[19]],
-["Mikser-pojačalo 100V 240 W","kom",[[19,108]],[19]],
-["Mikser-pojačalo 100V 360 W","kom",[[19,108]],[19]],
-["Mikser-pojačalo 100V 500 W","kom",[[19,108]],[19]],
-["Pojačalo snage 100V 240 W","kom",[[19,108]],[19]],
-["Pojačalo snage 100V 480 W","kom",[[19,108]],[19]],
-["Zonska matrica / selektor zona","kom",[[19,108]],[19]],
-["Evakuaciona centrala EN54-16","kom",[[19,108]],[19]],
-["Proširenje zona evakuacione centrale","kom",[[19,108]],[19]],
-["Akumulator za evakuacionu centralu","kom",[[19,108]],[19]],
-["Muzički izvor (BT / USB / streaming)","kom",[[19,108]],[19]],
-["IP audio dekoder","kom",[[19,108]],[19]],
-["Pozivna stanica 1 zona","kom",[[19,109]],[19]],
-["Pozivna stanica multizonska","kom",[[19,109]],[19]],
-["Vatrogasna pozivna stanica","kom",[[19,109]],[19]],
-["Mikrofon na stalku","kom",[[19,109]],[19]],
-["Stoni mikrofon (gooseneck)","kom",[[19,109]],[19]],
-["Plafonski zvučnik 6 W 100V","kom",[[19,110]],[19]],
-["Plafonski zvučnik EN54-24 (sa kupolom)","kom",[[19,110]],[19]],
-["Zidni zvučnik (box) 10 W","kom",[[19,110]],[19]],
-["Zidni zvučnik (box) 20 W","kom",[[19,110]],[19]],
-["Zidni zvučnik EN54-24","kom",[[19,110]],[19]],
-["Projektor zvuka 10 W","kom",[[19,110]],[19]],
-["Projektor zvuka 20 W","kom",[[19,110]],[19]],
-["Horna (spoljni zvučnik) 30 W","kom",[[19,110]],[19]],
-["Stubni zvučnik 20 W","kom",[[19,110]],[19]],
-["Stubni zvučnik 40 W","kom",[[19,110]],[19]],
-["Viseći zvučnik (pendant)","kom",[[19,110]],[19]],
-["Baštenski zvučnik","kom",[[19,110]],[19]],
-["Subwoofer","kom",[[19,110]],[19]],
-["Regulator jačine zvuka 6 W","kom",[[19,111]],[19]],
-["Regulator jačine zvuka 12 W","kom",[[19,111]],[19]],
-["Regulator jačine zvuka 36 W","kom",[[19,111]],[19]],
-["Regulator jačine zvuka 100 W","kom",[[19,111]],[19]],
-["XLR konektor","kom",[[19,111]],[19]],
-["Jack 6,3 mm konektor","kom",[[19,111]],[19]],
-["RCA konektor","kom",[[19,111]],[19]],
-["SpeakON konektor","kom",[[19,111]],[19]],
-["Projektor","kom",[[20,112]],[25]],
-["Projekciono platno ručno","kom",[[20,112]],[25]],
-["Projekciono platno električno","kom",[[20,112]],[25]],
-["Nosač projektora","kom",[[20,112]],[25]],
-["Interaktivni displej 65\"","kom",[[20,112]],[25]],
-["Interaktivni displej 75\"","kom",[[20,112]],[25]],
-["Interaktivni displej 86\"","kom",[[20,112]],[25]],
-["Profesionalni monitor (digital signage) 43\"","kom",[[20,112]],[25]],
-["Profesionalni monitor (digital signage) 55\"","kom",[[20,112]],[25]],
-["Profesionalni monitor (digital signage) 65\"","kom",[[20,112]],[25]],
-["LED ekran","m²",[[20,112]],[25]],
-["Media player za digital signage","kom",[[20,112]],[25]],
-["HDMI kabl 1,5 m","kom",[[20,113,161]],[25]],
-["HDMI kabl 3 m","kom",[[20,113,161]],[25]],
-["HDMI kabl 5 m","kom",[[20,113,161]],[25]],
-["HDMI kabl 10 m","kom",[[20,113,161]],[25]],
-["HDMI kabl 15 m","kom",[[20,113,161]],[25]],
-["Aktivni optički HDMI kabl 20 m i više","kom",[[20,113,75]],[25]],
-["HDMI ekstender preko UTP (HDBaseT) – set","kom",[[20,113,75]],[25]],
-["HDMI splitter 1x2","kom",[[20,113,162]],[25]],
-["HDMI splitter 1x4","kom",[[20,113,162]],[25]],
-["HDMI switcher","kom",[[20,113,75]],[25]],
-["HDMI matrični prekidač 4x4","kom",[[20,113,163]],[25]],
-["HDMI matrični prekidač 8x8","kom",[[20,113,163]],[25]],
-["Prezentacijski switcher","kom",[[20,113,75]],[25]],
-["USB-C ekstender","kom",[[20,113,75]],[25]],
-["Bežični prezentacijski sistem","kom",[[20,114]],[25]],
-["Konferencijska PTZ kamera (USB)","kom",[[20,114]],[25]],
-["Konferencijski zvučnik sa mikrofonom","kom",[[20,114]],[25]],
-["Centralna jedinica konferencijskog sistema","kom",[[20,114]],[25]],
-["Delegatska jedinica (mikrofon)","kom",[[20,114]],[25]],
-["Predsjedavajuća jedinica (mikrofon)","kom",[[20,114]],[25]],
-["Sistem za simultano prevođenje – prijemnik sa slušalicama","kom",[[20,114]],[25]],
-["Bežični mikrofon ručni","kom",[[20,115]],[25]],
-["Bežični mikrofon – bubica","kom",[[20,115]],[25]],
-["Bežični mikrofon – naglavni","kom",[[20,115]],[25]],
-["Audio mikseta","kom",[[20,115]],[25]],
-["DSP procesor","kom",[[20,115]],[25]],
-["Aktivni zvučnik","kom",[[20,115]],[25]],
-["Kontrolni sistem sale (touch kontroler)","kom",[[20,116]],[25]],
-["Stona konektorska kutija (HDMI / USB / struja)","kom",[[20,116]],[25]],
-["Zidna konektorska ploča (HDMI / USB / audio)","kom",[[20,116]],[25]],
-["Sobni kontroler (RMS)","kom",[[21,117]],[26]],
-["Sklopka za karticu (energy saver)","kom",[[21,117]],[26]],
-["Panel DND / MUR","kom",[[21,117]],[26]],
-["Vratni panel (zvono + DND/MUR)","kom",[[21,117]],[26]],
-["Hotelski sobni termostat","kom",[[21,117]],[26]],
-["Magnetni kontakt prozora (isključenje klime)","kom",[[21,117]],[26]],
-["Hotelska brava sa čitačem kartica","kom",[[21,117]],[26]],
-["Hotelska RFID kartica","kom",[[21,117]],[26]],
-["Enkoder kartica (recepcija)","kom",[[21,117]],[26]],
-["Gateway RMS – PMS","kom",[[21,117]],[26]],
-["RMS softverska licenca","kom",[[21,117]],[26]],
-["Set sistema poziva za WC za OSI","kom",[[21,118]],[26]],
-["Potezni taster (vrpca)","kom",[[21,118]],[26]],
-["Taster za poništenje poziva","kom",[[21,118]],[26]],
-["Signalna lampa sa zujalicom","kom",[[21,118]],[26]],
-["Napajanje sistema poziva","kom",[[21,118]],[26]],
-["Sobni terminal","kom",[[21,119]],[26]],
-["Uzglavni taster sa kruškom","kom",[[21,119]],[26]],
-["Kupatilski potezni taster","kom",[[21,119]],[26]],
-["Hodnička signalna lampa","kom",[[21,119]],[26]],
-["Stanica medicinske sestre (displej)","kom",[[21,119]],[26]],
-["Automatska stanica (DDC kontroler) – mala, do 30 tačaka","kom",[[22,120,164]],[13]],
-["Automatska stanica (DDC kontroler) – srednja, 30–100 tačaka","kom",[[22,120,164]],[13]],
-["Automatska stanica (DDC kontroler) – velika, preko 100 tačaka","kom",[[22,120,164]],[13]],
-["PLC kontroler – kompaktni","kom",[[22,120,165]],[13]],
-["PLC kontroler – modularni (CPU)","kom",[[22,120,165]],[13]],
-["Sobni kontroler (fan coil / VAV)","kom",[[22,120,75]],[13]],
-["Kontroler za kotlarnicu / toplotnu podstanicu","kom",[[22,120,75]],[13]],
-["Komunikacioni modul (BACnet / Modbus / KNX)","kom",[[22,120,75]],[13]],
-["Gateway Modbus – BACnet","kom",[[22,120,75]],[13]],
-["M-Bus konverter (master)","kom",[[22,120,75]],[13]],
-["Operatorski panel (HMI) 7\"","kom",[[22,120,166]],[13]],
-["Operatorski panel (HMI) 10\"","kom",[[22,120,166]],[13]],
-["Operatorski panel (HMI) 15\"","kom",[[22,120,166]],[13]],
-["Industrijski switch","kom",[[22,120,75]],[13]],
-["BMS server / radna stanica (PC)","kom",[[22,120,75]],[13]],
-["Modul digitalnih ulaza (DI) 8 kanala","kom",[[22,121]],[13]],
-["Modul digitalnih ulaza (DI) 16 kanala","kom",[[22,121]],[13]],
-["Modul digitalnih izlaza (DO) 8 kanala – relejni","kom",[[22,121]],[13]],
-["Modul digitalnih izlaza (DO) 16 kanala","kom",[[22,121]],[13]],
-["Modul analognih ulaza (AI) 4 kanala","kom",[[22,121]],[13]],
-["Modul analognih ulaza (AI) 8 kanala","kom",[[22,121]],[13]],
-["Modul analognih izlaza (AO) 4 kanala","kom",[[22,121]],[13]],
-["Modul analognih izlaza (AO) 8 kanala","kom",[[22,121]],[13]],
-["Univerzalni modul (UI/UO) 8 kanala","kom",[[22,121]],[13]],
-["Univerzalni modul (UI/UO) 16 kanala","kom",[[22,121]],[13]],
-["Modul za ručno upravljanje (ručni prekidači)","kom",[[22,121]],[13]],
-["Bus / napojni modul za U/I module","kom",[[22,121]],[13]],
-["Modul za RS485 / Modbus komunikaciju","kom",[[22,121]],[13]],
-["Napajanje 24V DC 2,5 A","kom",[[22,122]],[13]],
-["Napajanje 24V DC 5 A","kom",[[22,122]],[13]],
-["Napajanje 24V DC 10 A","kom",[[22,122]],[13]],
-["Napajanje 24V DC 20 A","kom",[[22,122]],[13]],
-["AC transformator 230/24V AC 40 VA","kom",[[22,122]],[13]],
-["AC transformator 230/24V AC 100 VA","kom",[[22,122]],[13]],
-["AC transformator 230/24V AC 160 VA","kom",[[22,122]],[13]],
-["AC transformator 230/24V AC 250 VA","kom",[[22,122]],[13]],
-["AC transformator 230/24V AC 400 VA","kom",[[22,122]],[13]],
-["Upravljački transformator 400/230V","kom",[[22,122]],[13]],
-["DC UPS modul 24V sa baterijom","kom",[[22,122]],[13]],
-["Buffer modul 24V DC","kom",[[22,122]],[13]],
+["Wi-Fi access point unutrašnji","kom",[[16,100]],[16]],
+["Wi-Fi access point spoljni","kom",[[16,100]],[16]],
+["Mesh Wi-Fi sistem","kom",[[16,100]],[16]],
+["Radio link point-to-point (par)","kom",[[16,100]],[16]],
+["Nosač access point-a","kom",[[16,100]],[16]],
+["Server","kom",[[16,101]],[16]],
+["NAS uređaj","kom",[[16,101]],[16]],
+["Mrežni ormar UPS (rek)","kom",[[16,101]],[16]],
+["IP telefonska centrala","kom",[[16,101]],[16]],
+["VoIP telefon","kom",[[16,101]],[16]],
+["GSM gateway","kom",[[16,101]],[16]],
+["Audio pozivna tabla 1 taster","kom",[[17,102,152]],[22]],
+["Audio pozivna tabla 2 tastera","kom",[[17,102,152]],[22]],
+["Audio pozivna tabla 4 tastera","kom",[[17,102,152]],[22]],
+["Audio pozivna tabla 6+ tastera","kom",[[17,102,152]],[22]],
+["Video pozivna tabla 1 taster","kom",[[17,102,153]],[22]],
+["Video pozivna tabla 2 tastera","kom",[[17,102,153]],[22]],
+["Video pozivna tabla 4 tastera","kom",[[17,102,153]],[22]],
+["Digitalni video panel sa tastaturom (zgrade)","kom",[[17,102,75]],[22]],
+["IP pozivni panel sa čitačem kartica","kom",[[17,102,75]],[22]],
+["Dodatni modul tastera","kom",[[17,102,75]],[22]],
+["Modul čitača kartica","kom",[[17,102,75]],[22]],
+["Modul tastature","kom",[[17,102,75]],[22]],
+["Modul imenika (displej)","kom",[[17,102,75]],[22]],
+["Okvir za ugradnju 1 modul","kom",[[17,102,154]],[22]],
+["Okvir za ugradnju 2 modula","kom",[[17,102,154]],[22]],
+["Okvir za ugradnju 3 modula","kom",[[17,102,154]],[22]],
+["Nadžbukna kutija za panel","kom",[[17,102,75]],[22]],
+["Nadstrešnica za pozivni panel","kom",[[17,102,75]],[22]],
+["Audio slušalica (interfonski aparat)","kom",[[17,103]],[22]],
+["Video monitor 4,3\"","kom",[[17,103]],[22]],
+["Video monitor 7\"","kom",[[17,103]],[22]],
+["Video monitor 10\"","kom",[[17,103]],[22]],
+["IP video monitor 7\"","kom",[[17,103]],[22]],
+["IP video monitor 10\"","kom",[[17,103]],[22]],
+["Monitor sa Wi-Fi (aplikacija)","kom",[[17,103]],[22]],
+["Portirska stanica","kom",[[17,103]],[22]],
+["Dodatno zvono","kom",[[17,103]],[22]],
+["Napajanje interfonskog sistema","kom",[[17,93]],[22]],
+["Spratni razdjelnik video signala","kom",[[17,93]],[22]],
+["Gateway za mobilnu aplikaciju","kom",[[17,93]],[22]],
+["Taster za otvaranje vrata","kom",[[17,93]],[22]],
+["UHF zemaljska antena","kom",[[18,104,75]],[21]],
+["Satelitska antena 60 cm","kom",[[18,104,155]],[21]],
+["Satelitska antena 80 cm","kom",[[18,104,155]],[21]],
+["Satelitska antena 90 cm","kom",[[18,104,155]],[21]],
+["Satelitska antena 120 cm","kom",[[18,104,155]],[21]],
+["LNB single","kom",[[18,104,75]],[21]],
+["LNB twin","kom",[[18,104,75]],[21]],
+["LNB quad","kom",[[18,104,75]],[21]],
+["LNB quattro","kom",[[18,104,75]],[21]],
+["LNB unicable","kom",[[18,104,75]],[21]],
+["Zidni nosač antene","kom",[[18,104,75]],[21]],
+["Antenski stub 1,5 m","kom",[[18,104,156]],[21]],
+["Antenski stub 2 m","kom",[[18,104,156]],[21]],
+["Antenski stub 3 m","kom",[[18,104,156]],[21]],
+["Širokopojasni antenski pojačavač","kom",[[18,105]],[21]],
+["Kanalni pojačavač","kom",[[18,105]],[21]],
+["Multiswitch 5/4","kom",[[18,105]],[21]],
+["Multiswitch 5/8","kom",[[18,105]],[21]],
+["Multiswitch 5/12","kom",[[18,105]],[21]],
+["Multiswitch 5/16","kom",[[18,105]],[21]],
+["Multiswitch 9/8","kom",[[18,105]],[21]],
+["Multiswitch 9/16","kom",[[18,105]],[21]],
+["Kaskadni multiswitch","kom",[[18,105]],[21]],
+["Optički LNB","kom",[[18,105]],[21]],
+["Optički prijemnik (konverter)","kom",[[18,105]],[21]],
+["Razdjelnik 2 izlaza","kom",[[18,106,157]],[21]],
+["Razdjelnik 3 izlaza","kom",[[18,106,157]],[21]],
+["Razdjelnik 4 izlaza","kom",[[18,106,157]],[21]],
+["Razdjelnik 6 izlaza","kom",[[18,106,157]],[21]],
+["Razdjelnik 8 izlaza","kom",[[18,106,157]],[21]],
+["Odcjepnik 1 izlaz","kom",[[18,106,158]],[21]],
+["Odcjepnik 2 izlaza","kom",[[18,106,158]],[21]],
+["Odcjepnik 4 izlaza","kom",[[18,106,158]],[21]],
+["TV utičnica završna (TV-R)","kom",[[18,106,159]],[21]],
+["TV utičnica prolazna","kom",[[18,106,159]],[21]],
+["TV-R-SAT utičnica","kom",[[18,106,75]],[21]],
+["F konektor","kom",[[18,106,160]],[21]],
+["F konektor kompresioni","kom",[[18,106,160]],[21]],
+["Završni otpornik 75 Ω","kom",[[18,106,75]],[21]],
+["Prenaponska zaštita koaksijalna","kom",[[18,106,75]],[21]],
+["Modulator HDMI – DVB-T","kom",[[18,107]],[21]],
+["IPTV set-top box","kom",[[18,107]],[21]],
+["IPTV headend (streamer)","kom",[[18,107]],[21]],
+["Hotelski TV headend","kom",[[18,107]],[21]],
+["TV prijemnik 32\"","kom",[[18,108]],[21]],
+["TV prijemnik 43\"","kom",[[18,108]],[21]],
+["TV prijemnik 55\"","kom",[[18,108]],[21]],
+["TV prijemnik 65\"","kom",[[18,108]],[21]],
+["TV prijemnik 75\"","kom",[[18,108]],[21]],
+["Fiksni zidni nosač TV-a","kom",[[18,108]],[21]],
+["Pokretni zidni nosač TV-a","kom",[[18,108]],[21]],
+["Mikser-pojačalo 100V 60 W","kom",[[19,109]],[19]],
+["Mikser-pojačalo 100V 120 W","kom",[[19,109]],[19]],
+["Mikser-pojačalo 100V 240 W","kom",[[19,109]],[19]],
+["Mikser-pojačalo 100V 360 W","kom",[[19,109]],[19]],
+["Mikser-pojačalo 100V 500 W","kom",[[19,109]],[19]],
+["Pojačalo snage 100V 240 W","kom",[[19,109]],[19]],
+["Pojačalo snage 100V 480 W","kom",[[19,109]],[19]],
+["Zonska matrica / selektor zona","kom",[[19,109]],[19]],
+["Evakuaciona centrala EN54-16","kom",[[19,109]],[19]],
+["Proširenje zona evakuacione centrale","kom",[[19,109]],[19]],
+["Akumulator za evakuacionu centralu","kom",[[19,109]],[19]],
+["Muzički izvor (BT / USB / streaming)","kom",[[19,109]],[19]],
+["IP audio dekoder","kom",[[19,109]],[19]],
+["Pozivna stanica 1 zona","kom",[[19,110]],[19]],
+["Pozivna stanica multizonska","kom",[[19,110]],[19]],
+["Vatrogasna pozivna stanica","kom",[[19,110]],[19]],
+["Mikrofon na stalku","kom",[[19,110]],[19]],
+["Stoni mikrofon (gooseneck)","kom",[[19,110]],[19]],
+["Plafonski zvučnik 6 W 100V","kom",[[19,111]],[19]],
+["Plafonski zvučnik EN54-24 (sa kupolom)","kom",[[19,111]],[19]],
+["Zidni zvučnik (box) 10 W","kom",[[19,111]],[19]],
+["Zidni zvučnik (box) 20 W","kom",[[19,111]],[19]],
+["Zidni zvučnik EN54-24","kom",[[19,111]],[19]],
+["Projektor zvuka 10 W","kom",[[19,111]],[19]],
+["Projektor zvuka 20 W","kom",[[19,111]],[19]],
+["Horna (spoljni zvučnik) 30 W","kom",[[19,111]],[19]],
+["Stubni zvučnik 20 W","kom",[[19,111]],[19]],
+["Stubni zvučnik 40 W","kom",[[19,111]],[19]],
+["Viseći zvučnik (pendant)","kom",[[19,111]],[19]],
+["Baštenski zvučnik","kom",[[19,111]],[19]],
+["Subwoofer","kom",[[19,111]],[19]],
+["Regulator jačine zvuka 6 W","kom",[[19,112]],[19]],
+["Regulator jačine zvuka 12 W","kom",[[19,112]],[19]],
+["Regulator jačine zvuka 36 W","kom",[[19,112]],[19]],
+["Regulator jačine zvuka 100 W","kom",[[19,112]],[19]],
+["XLR konektor","kom",[[19,112]],[19]],
+["Jack 6,3 mm konektor","kom",[[19,112]],[19]],
+["RCA konektor","kom",[[19,112]],[19]],
+["SpeakON konektor","kom",[[19,112]],[19]],
+["Projektor","kom",[[20,113]],[26]],
+["Projekciono platno ručno","kom",[[20,113]],[26]],
+["Projekciono platno električno","kom",[[20,113]],[26]],
+["Nosač projektora","kom",[[20,113]],[26]],
+["Interaktivni displej 65\"","kom",[[20,113]],[26]],
+["Interaktivni displej 75\"","kom",[[20,113]],[26]],
+["Interaktivni displej 86\"","kom",[[20,113]],[26]],
+["Profesionalni monitor (digital signage) 43\"","kom",[[20,113]],[26]],
+["Profesionalni monitor (digital signage) 55\"","kom",[[20,113]],[26]],
+["Profesionalni monitor (digital signage) 65\"","kom",[[20,113]],[26]],
+["LED ekran","m²",[[20,113]],[26]],
+["Media player za digital signage","kom",[[20,113]],[26]],
+["HDMI kabl 1,5 m","kom",[[20,114,161]],[26]],
+["HDMI kabl 3 m","kom",[[20,114,161]],[26]],
+["HDMI kabl 5 m","kom",[[20,114,161]],[26]],
+["HDMI kabl 10 m","kom",[[20,114,161]],[26]],
+["HDMI kabl 15 m","kom",[[20,114,161]],[26]],
+["Aktivni optički HDMI kabl 20 m i više","kom",[[20,114,75]],[26]],
+["HDMI ekstender preko UTP (HDBaseT) – set","kom",[[20,114,75]],[26]],
+["HDMI splitter 1x2","kom",[[20,114,162]],[26]],
+["HDMI splitter 1x4","kom",[[20,114,162]],[26]],
+["HDMI switcher","kom",[[20,114,75]],[26]],
+["HDMI matrični prekidač 4x4","kom",[[20,114,163]],[26]],
+["HDMI matrični prekidač 8x8","kom",[[20,114,163]],[26]],
+["Prezentacijski switcher","kom",[[20,114,75]],[26]],
+["USB-C ekstender","kom",[[20,114,75]],[26]],
+["Bežični prezentacijski sistem","kom",[[20,115]],[26]],
+["Konferencijska PTZ kamera (USB)","kom",[[20,115]],[26]],
+["Konferencijski zvučnik sa mikrofonom","kom",[[20,115]],[26]],
+["Centralna jedinica konferencijskog sistema","kom",[[20,115]],[26]],
+["Delegatska jedinica (mikrofon)","kom",[[20,115]],[26]],
+["Predsjedavajuća jedinica (mikrofon)","kom",[[20,115]],[26]],
+["Sistem za simultano prevođenje – prijemnik sa slušalicama","kom",[[20,115]],[26]],
+["Bežični mikrofon ručni","kom",[[20,116]],[26]],
+["Bežični mikrofon – bubica","kom",[[20,116]],[26]],
+["Bežični mikrofon – naglavni","kom",[[20,116]],[26]],
+["Audio mikseta","kom",[[20,116]],[26]],
+["DSP procesor","kom",[[20,116]],[26]],
+["Aktivni zvučnik","kom",[[20,116]],[26]],
+["Kontrolni sistem sale (touch kontroler)","kom",[[20,117]],[26]],
+["Stona konektorska kutija (HDMI / USB / struja)","kom",[[20,117]],[26]],
+["Zidna konektorska ploča (HDMI / USB / audio)","kom",[[20,117]],[26]],
+["Sobni kontroler (RMS)","kom",[[21,118]],[27]],
+["Sklopka za karticu (energy saver)","kom",[[21,118]],[27]],
+["Panel DND / MUR","kom",[[21,118]],[27]],
+["Vratni panel (zvono + DND/MUR)","kom",[[21,118]],[27]],
+["Hotelski sobni termostat","kom",[[21,118]],[27]],
+["Magnetni kontakt prozora (isključenje klime)","kom",[[21,118]],[27]],
+["Hotelska brava sa čitačem kartica","kom",[[21,118]],[27]],
+["Hotelska RFID kartica","kom",[[21,118]],[27]],
+["Enkoder kartica (recepcija)","kom",[[21,118]],[27]],
+["Gateway RMS – PMS","kom",[[21,118]],[27]],
+["RMS softverska licenca","kom",[[21,118]],[27]],
+["Set sistema poziva za WC za OSI","kom",[[21,119]],[27]],
+["Potezni taster (vrpca)","kom",[[21,119]],[27]],
+["Taster za poništenje poziva","kom",[[21,119]],[27]],
+["Signalna lampa sa zujalicom","kom",[[21,119]],[27]],
+["Napajanje sistema poziva","kom",[[21,119]],[27]],
+["Sobni terminal","kom",[[21,120]],[27]],
+["Uzglavni taster sa kruškom","kom",[[21,120]],[27]],
+["Kupatilski potezni taster","kom",[[21,120]],[27]],
+["Hodnička signalna lampa","kom",[[21,120]],[27]],
+["Stanica medicinske sestre (displej)","kom",[[21,120]],[27]],
+["Automatska stanica (DDC kontroler) – mala, do 30 tačaka","kom",[[22,121,164]],[13]],
+["Automatska stanica (DDC kontroler) – srednja, 30–100 tačaka","kom",[[22,121,164]],[13]],
+["Automatska stanica (DDC kontroler) – velika, preko 100 tačaka","kom",[[22,121,164]],[13]],
+["PLC kontroler – kompaktni","kom",[[22,121,165]],[13]],
+["PLC kontroler – modularni (CPU)","kom",[[22,121,165]],[13]],
+["Sobni kontroler (fan coil / VAV)","kom",[[22,121,75]],[13]],
+["Kontroler za kotlarnicu / toplotnu podstanicu","kom",[[22,121,75]],[13]],
+["Komunikacioni modul (BACnet / Modbus / KNX)","kom",[[22,121,75]],[13]],
+["Gateway Modbus – BACnet","kom",[[22,121,75]],[13]],
+["M-Bus konverter (master)","kom",[[22,121,75]],[13]],
+["Operatorski panel (HMI) 7\"","kom",[[22,121,166]],[13]],
+["Operatorski panel (HMI) 10\"","kom",[[22,121,166]],[13]],
+["Operatorski panel (HMI) 15\"","kom",[[22,121,166]],[13]],
+["Industrijski switch","kom",[[22,121,75]],[13]],
+["BMS server / radna stanica (PC)","kom",[[22,121,75]],[13]],
+["Modul digitalnih ulaza (DI) 8 kanala","kom",[[22,122]],[13]],
+["Modul digitalnih ulaza (DI) 16 kanala","kom",[[22,122]],[13]],
+["Modul digitalnih izlaza (DO) 8 kanala – relejni","kom",[[22,122]],[13]],
+["Modul digitalnih izlaza (DO) 16 kanala","kom",[[22,122]],[13]],
+["Modul analognih ulaza (AI) 4 kanala","kom",[[22,122]],[13]],
+["Modul analognih ulaza (AI) 8 kanala","kom",[[22,122]],[13]],
+["Modul analognih izlaza (AO) 4 kanala","kom",[[22,122]],[13]],
+["Modul analognih izlaza (AO) 8 kanala","kom",[[22,122]],[13]],
+["Univerzalni modul (UI/UO) 8 kanala","kom",[[22,122]],[13]],
+["Univerzalni modul (UI/UO) 16 kanala","kom",[[22,122]],[13]],
+["Modul za ručno upravljanje (ručni prekidači)","kom",[[22,122]],[13]],
+["Bus / napojni modul za U/I module","kom",[[22,122]],[13]],
+["Modul za RS485 / Modbus komunikaciju","kom",[[22,122]],[13]],
+["Napajanje 24V DC 2,5 A","kom",[[22,123]],[13]],
+["Napajanje 24V DC 5 A","kom",[[22,123]],[13]],
+["Napajanje 24V DC 10 A","kom",[[22,123]],[13]],
+["Napajanje 24V DC 20 A","kom",[[22,123]],[13]],
+["AC transformator 230/24V AC 40 VA","kom",[[22,123]],[13]],
+["AC transformator 230/24V AC 100 VA","kom",[[22,123]],[13]],
+["AC transformator 230/24V AC 160 VA","kom",[[22,123]],[13]],
+["AC transformator 230/24V AC 250 VA","kom",[[22,123]],[13]],
+["AC transformator 230/24V AC 400 VA","kom",[[22,123]],[13]],
+["Upravljački transformator 400/230V","kom",[[22,123]],[13]],
+["DC UPS modul 24V sa baterijom","kom",[[22,123]],[13]],
+["Buffer modul 24V DC","kom",[[22,123]],[13]],
 ["Relej 24V sa podnožjem 1CO","kom",[[22,45]],[13]],
 ["Relej 24V sa podnožjem 2CO","kom",[[22,45]],[13]],
 ["Relej 230V sa podnožjem 2CO","kom",[[22,45]],[13]],
@@ -4861,32 +5057,32 @@ const KONFIG = {
 ["Mjerač električne energije (Modbus)","kom",[[22,55]],[15]],
 ["Detektor gasa / CO","kom",[[22,55]],[15]],
 ["Senzor nivoa (plovak)","kom",[[22,55]],[15]],
-["Ventil 2-putni DN15–DN25","kom",[[22,123,167]],[15]],
-["Ventil 2-putni DN32–DN50","kom",[[22,123,167]],[15]],
-["Ventil 2-putni DN65 i veći","kom",[[22,123,167]],[15]],
-["Ventil 3-putni DN15–DN25","kom",[[22,123,167]],[15]],
-["Ventil 3-putni DN32–DN50","kom",[[22,123,167]],[15]],
-["Ventil 3-putni DN65 i veći","kom",[[22,123,167]],[15]],
-["Nezavisni regulacioni ventil (PICV)","kom",[[22,123,75]],[15]],
-["Pogon ventila 24V 0–10V","kom",[[22,123,168]],[15]],
-["Pogon ventila 24V / 230V 3-tačkasti","kom",[[22,123,168]],[15]],
-["Termoelektrični pogon (fan coil / podno)","kom",[[22,123,75]],[15]],
-["Pogon klapne 5 Nm","kom",[[22,123,169]],[15]],
-["Pogon klapne 10 Nm","kom",[[22,123,169]],[15]],
-["Pogon klapne 20 Nm i više","kom",[[22,123,169]],[15]],
-["Pogon klapne sa povratnom oprugom","kom",[[22,123,169]],[15]],
-["Pogon protivpožarne klapne","kom",[[22,123,75]],[15]],
-["Elektromagnetni ventil","kom",[[22,123,75]],[15]],
-["Sobni termostat (uključi/isključi)","kom",[[22,124]],[15]],
-["Sobni termostat za fan coil","kom",[[22,124]],[15]],
-["Digitalni programabilni termostat","kom",[[22,124]],[15]],
-["Komunikacioni sobni termostat (Modbus / KNX)","kom",[[22,124]],[15]],
-["Termostat za podno grijanje (sa podnom sondom)","kom",[[22,124]],[15]],
-["Kapilarni termostat protiv smrzavanja","kom",[[22,124]],[15]],
-["Uronski termostat (kotao / bojler)","kom",[[22,124]],[15]],
-["Naležući termostat","kom",[[22,124]],[15]],
-["Sigurnosni termostat (graničnik)","kom",[[22,124]],[15]],
-["Higrostat","kom",[[22,124]],[15]],
+["Ventil 2-putni DN15–DN25","kom",[[22,124,167]],[15]],
+["Ventil 2-putni DN32–DN50","kom",[[22,124,167]],[15]],
+["Ventil 2-putni DN65 i veći","kom",[[22,124,167]],[15]],
+["Ventil 3-putni DN15–DN25","kom",[[22,124,167]],[15]],
+["Ventil 3-putni DN32–DN50","kom",[[22,124,167]],[15]],
+["Ventil 3-putni DN65 i veći","kom",[[22,124,167]],[15]],
+["Nezavisni regulacioni ventil (PICV)","kom",[[22,124,75]],[15]],
+["Pogon ventila 24V 0–10V","kom",[[22,124,168]],[15]],
+["Pogon ventila 24V / 230V 3-tačkasti","kom",[[22,124,168]],[15]],
+["Termoelektrični pogon (fan coil / podno)","kom",[[22,124,75]],[15]],
+["Pogon klapne 5 Nm","kom",[[22,124,169]],[15]],
+["Pogon klapne 10 Nm","kom",[[22,124,169]],[15]],
+["Pogon klapne 20 Nm i više","kom",[[22,124,169]],[15]],
+["Pogon klapne sa povratnom oprugom","kom",[[22,124,169]],[15]],
+["Pogon protivpožarne klapne","kom",[[22,124,75]],[15]],
+["Elektromagnetni ventil","kom",[[22,124,75]],[15]],
+["Sobni termostat (uključi/isključi)","kom",[[22,125]],[15]],
+["Sobni termostat za fan coil","kom",[[22,125]],[15]],
+["Digitalni programabilni termostat","kom",[[22,125]],[15]],
+["Komunikacioni sobni termostat (Modbus / KNX)","kom",[[22,125]],[15]],
+["Termostat za podno grijanje (sa podnom sondom)","kom",[[22,125]],[15]],
+["Kapilarni termostat protiv smrzavanja","kom",[[22,125]],[15]],
+["Uronski termostat (kotao / bojler)","kom",[[22,125]],[15]],
+["Naležući termostat","kom",[[22,125]],[15]],
+["Sigurnosni termostat (graničnik)","kom",[[22,125]],[15]],
+["Higrostat","kom",[[22,125]],[15]],
 ["Kabl J-Y(St)Y 2x2x0,8","m",[[22,39]],[5]],
 ["Kabl J-Y(St)Y 4x2x0,8","m",[[22,39]],[5]],
 ["Kabl za Modbus / BACnet (oklopljena parica)","m",[[22,39]],[5]],
@@ -4895,141 +5091,240 @@ const KONFIG = {
 ["Provodnik H05V-K 1 mm² (šemiranje)","m",[[22,39]],[5]],
 ["Hilzna","kom",[[22,39]],[5]],
 ["Oznake za kablove i provodnike","kom",[[22,39]],[5]],
-["Montažno-betonska TS (MBTS) – kućište","kom",[[23,125]],[27]],
-["Kabelska betonska TS (KBTS) – kućište","kom",[[23,125]],[27]],
-["Stubna TS (STS) – stub sa konzolama","kom",[[23,125]],[27]],
-["Limena (kompaktna) TS – kućište","kom",[[23,125]],[27]],
-["Kadica / jama za skupljanje ulja","kom",[[23,125]],[27]],
-["Vrata TS sa ventilacionom rešetkom","kom",[[23,125]],[27]],
-["Ventilaciona rešetka (žaluzina)","kom",[[23,125]],[27]],
-["Pokrivna ploča kabelskog kanala (rebrasti lim)","m²",[[23,125]],[27]],
-["Uvodnica kabla kroz zid (zaptivna)","kom",[[23,125]],[27]],
-["RMU blok SF6 – 2K+1T","kom",[[23,126,83]],[28]],
-["RMU blok SF6 – 3K+1T","kom",[[23,126,83]],[28]],
-["RMU blok SF6 – 2K+2T","kom",[[23,126,83]],[28]],
-["SN ćelija – vodna (dovodna/odvodna)","kom",[[23,126,84]],[28]],
-["SN ćelija – trafo, sklopka + VN osigurači","kom",[[23,126,84]],[28]],
-["SN ćelija – trafo, sa prekidačem","kom",[[23,126,84]],[28]],
-["SN ćelija – mjerna","kom",[[23,126,84]],[28]],
-["SN ćelija – spojna / sekcijska","kom",[[23,126,84]],[28]],
-["Sklopka-rastavljač SN 24 kV, 630 A","kom",[[23,126,85]],[28]],
-["Rastavljač SN 24 kV","kom",[[23,126,85]],[28]],
-["Zemljospojnik SN","kom",[[23,126,85]],[28]],
-["Vakuumski prekidač SN 24 kV, 630 A","kom",[[23,126,85]],[28]],
-["VN osigurač (HH) 24 kV – 25 A","kom",[[23,126,86]],[28]],
-["VN osigurač (HH) 24 kV – 40 A","kom",[[23,126,86]],[28]],
-["VN osigurač (HH) 24 kV – 63 A","kom",[[23,126,86]],[28]],
-["VN osigurač (HH) 24 kV – 100 A","kom",[[23,126,86]],[28]],
-["Odvodnik prenapona SN 24 kV","kom",[[23,126,87]],[28]],
-["Potporni izolator SN","kom",[[23,126,87]],[28]],
-["Provodni izolator SN","kom",[[23,126,87]],[28]],
-["Kapacitivni indikator napona (VPIS)","kom",[[23,126,88]],[28]],
-["Indikator kvara (kratki spoj / zemljospoj)","kom",[[23,126,88]],[28]],
-["Strujni mjerni transformator SN","kom",[[23,126,88]],[28]],
-["Naponski mjerni transformator SN","kom",[[23,126,88]],[28]],
-["Zaštitni relej SN (nadstrujna i zemljospojna zaštita)","kom",[[23,126,89]],[28]],
-["Motorni pogon sklopke / prekidača","kom",[[23,126,85]],[28]],
-["Pomoćni kontakti i signalizacija ćelije","kom",[[23,126,89]],[28]],
-["Transformator uljni 10(20)/0,4 kV – 250 kVA","kom",[[23,127,90]],[29]],
-["Transformator uljni 10(20)/0,4 kV – 400 kVA","kom",[[23,127,90]],[29]],
-["Transformator uljni 10(20)/0,4 kV – 630 kVA","kom",[[23,127,90]],[29]],
-["Transformator uljni 10(20)/0,4 kV – 1000 kVA","kom",[[23,127,90]],[29]],
-["Transformator uljni 10(20)/0,4 kV – 1600 kVA","kom",[[23,127,90]],[29]],
-["Transformator suvi (livena smola) 10(20)/0,4 kV – 630 kVA","kom",[[23,127,91]],[29]],
-["Transformator suvi (livena smola) 10(20)/0,4 kV – 1000 kVA","kom",[[23,127,91]],[29]],
-["Transformator suvi (livena smola) 10(20)/0,4 kV – 1250 kVA","kom",[[23,127,91]],[29]],
-["Transformator suvi (livena smola) 10(20)/0,4 kV – 1600 kVA","kom",[[23,127,91]],[29]],
-["Transformator suvi (livena smola) 10(20)/0,4 kV – 2000 kVA","kom",[[23,127,91]],[29]],
-["Zaštitno kućište za suvi transformator","kom",[[23,127,91]],[29]],
-["Termička zaštita – PT100 sonde + termorelej","kom",[[23,127,92]],[29]],
-["Kontaktni termometar (uljni transformator)","kom",[[23,127,90]],[29]],
-["Buholc relej","kom",[[23,127,92]],[29]],
-["Sušač vazduha (silikagel)","kom",[[23,127,92]],[29]],
-["Antivibracioni podmetači transformatora","kom",[[23,127,92]],[29]],
-["Šine / točkovi za transformator","kom",[[23,127,92]],[29]],
-["XHE 49-A 1x50/16 mm² 12/20 kV","m",[[23,128,93]],[30]],
-["XHE 49-A 1x95/16 mm² 12/20 kV","m",[[23,128,93]],[30]],
-["XHE 49-A 1x150/25 mm² 12/20 kV","m",[[23,128,93]],[30]],
-["XHE 49-A 1x240/25 mm² 12/20 kV","m",[[23,128,93]],[30]],
-["NA2XS(F)2Y 1x150/25 mm² 12/20 kV","m",[[23,128,93]],[30]],
-["NA2XS(F)2Y 1x240/25 mm² 12/20 kV","m",[[23,128,93]],[30]],
-["Kabelska završnica SN unutrašnja 50–95 mm² (set 3 faze)","set",[[23,128,94]],[30]],
-["Kabelska završnica SN unutrašnja 120–240 mm² (set 3 faze)","set",[[23,128,94]],[30]],
-["Kabelska završnica SN vanjska 50–95 mm² (set 3 faze)","set",[[23,128,94]],[30]],
-["Kabelska završnica SN vanjska 120–240 mm² (set 3 faze)","set",[[23,128,94]],[30]],
-["Utična T-glava za RMU / ćeliju 630 A (set 3 faze)","set",[[23,128,95]],[30]],
-["Ugaona utična glava 250 A (set 3 faze)","set",[[23,128,95]],[30]],
-["Kabelska spojnica SN 50–95 mm² (set 3 faze)","set",[[23,128,96]],[30]],
-["Kabelska spojnica SN 120–240 mm² (set 3 faze)","set",[[23,128,96]],[30]],
-["Prelazna spojnica SN (papir / XLPE)","set",[[23,128,96]],[30]],
-["Kabelska stopica Al/Cu SN","kom",[[23,128,97]],[30]],
-["Obujmica za SN kabl","kom",[[23,128,97]],[30]],
-["NN blok / razvodni ormar TS","kom",[[23,129,98]],[31]],
-["Vazdušni prekidač (ACB) 1000 A","kom",[[23,129,99]],[31]],
-["Vazdušni prekidač (ACB) 1600 A","kom",[[23,129,99]],[31]],
-["Vazdušni prekidač (ACB) 2500 A","kom",[[23,129,99]],[31]],
-["Kompaktni prekidač (MCCB) 630 A – izvod TS","kom",[[23,129,99]],[31]],
-["Letvasti rastavljač sa osiguračima NH2 400 A","kom",[[23,129,99]],[31]],
-["Letvasti rastavljač sa osiguračima NH3 630 A","kom",[[23,129,99]],[31]],
-["NH osigurač 250 A","kom",[[23,129,100]],[31]],
-["NH osigurač 400 A","kom",[[23,129,100]],[31]],
-["NH osigurač 630 A","kom",[[23,129,100]],[31]],
-["Strujni mjerni transformator NN 1000/5 A","kom",[[23,129,101]],[31]],
-["Strujni mjerni transformator NN 1500/5 A","kom",[[23,129,101]],[31]],
-["Strujni mjerni transformator NN 2500/5 A","kom",[[23,129,101]],[31]],
-["Brojilo poluindirektno (TS)","kom",[[23,129,101]],[31]],
-["Multimetar / analizator mreže","kom",[[23,129,101]],[31]],
-["Bakarna sabirnica Cu 60x10 mm","m",[[23,129,102]],[31]],
-["Bakarna sabirnica Cu 80x10 mm","m",[[23,129,102]],[31]],
-["Bakarna sabirnica Cu 100x10 mm","m",[[23,129,102]],[31]],
-["Fleksibilna Cu veza (pletenica) transformator–sabirnice","kom",[[23,129,102]],[31]],
-["Kabl NN veza transformator–NN blok 1x240 mm²","m",[[23,129,98]],[31]],
-["Kabl NN veza transformator–NN blok 1x300 mm²","m",[[23,129,98]],[31]],
-["Fiksna kondenzatorska baterija za transformator","kom",[[23,130]],[32]],
-["Ormar automatske kompenzacije","kom",[[23,130]],[32]],
-["Regulator reaktivne snage","kom",[[23,130]],[32]],
-["Kondenzatorski stepen 25 kvar","kom",[[23,130]],[32]],
-["Kondenzatorski stepen 50 kvar","kom",[[23,130]],[32]],
-["Kondenzatorski kontaktor","kom",[[23,130]],[32]],
-["Prigušnica za filtar (detuned)","kom",[[23,130]],[32]],
-["Pocinčana traka FeZn 30x4 mm – uzemljivač TS","m",[[23,131]],[33]],
-["Bakarno uže 50 mm² – uzemljenje opreme","m",[[23,131]],[33]],
-["Bakarno uže 95 mm² – uzemljenje opreme","m",[[23,131]],[33]],
-["Sabirnica za uzemljenje TS (glavna)","kom",[[23,131]],[33]],
-["Mjerni (rastavni) spoj uzemljenja","kom",[[23,131]],[33]],
-["Ukrsni komad traka–traka","kom",[[23,131]],[33]],
-["Ispravljač sa baterijama 24 V DC","kom",[[23,132]],[34]],
-["Ispravljač sa baterijama 48 V DC","kom",[[23,132]],[34]],
-["Ispravljač sa baterijama 110 V DC","kom",[[23,132]],[34]],
-["Akumulatorska baterija za TS","kom",[[23,132]],[34]],
-["RTU / ormar daljinskog nadzora (SCADA)","kom",[[23,132]],[34]],
-["GSM / LTE modem za TS","kom",[[23,132]],[34]],
-["Pomoćni razvodni ormarić sopstvene potrošnje TS","kom",[[23,132]],[34]],
-["Izolacioni tepih 20 kV","kom",[[23,133,103]],[35,27]],
-["Izolaciona (manipulativna) motka SN","kom",[[23,133,103]],[35,27]],
-["Komplet za uzemljenje i kratko spajanje SN","kom",[[23,133,103]],[35,27]],
-["Ispitivač napona SN","kom",[[23,133,103]],[35,27]],
-["Zaštitne dielektrične rukavice 20 kV","par",[[23,133,103]],[35,27]],
-["Tablica „Opasnost – visoki napon“","kom",[[23,133,104]],[35,27]],
-["Tablica sa nazivom TS","kom",[[23,133,104]],[35,27]],
-["Jednopolna šema TS u ramu","kom",[[23,133,104]],[35,27]],
-["Uputstvo za rukovanje i prvu pomoć","kom",[[23,133,104]],[35,27]],
-["Aparat za gašenje CO2 5 kg","kom",[[23,133,105]],[35,27]],
-["Svjetiljka TS IP65","kom",[[23,133,105]],[35,27]],
-["Utičnica 230 V u TS","kom",[[23,133,105]],[35,27]],
-["Ventilator TS sa termostatom","kom",[[23,133,105]],[35,27]],
-["Grijač protiv kondenzacije","kom",[[23,133,105]],[35,27]],
-["Brava i blokade (interlock) TS","kom",[[23,133,105]],[35,27]],
-["PV modul (panel)","kom",[[24,134]],[36]],
-["Montažna šina / profil","m",[[24,134]],[37]],
-["Krovna kuka / nosač","kom",[[24,134]],[37]],
-["Stezaljka (krajnja / srednja)","kom",[[24,134]],[37]],
-["Solarni kabal H1Z2Z2-K 1x6","m",[[24,134]],[38]],
-["MC4 konektor (par)","kom",[[24,134]],[38]],
-["DC razvodni ormar (SPD, osigurači)","kom",[[24,134]],[39]],
-["Invertor","kom",[[24,134]],[40]],
-["Baterijski modul","kom",[[24,134]],[41]],
-["Smart meter / monitoring modul","kom",[[24,134]],[42]]
+["Montažno-betonska TS (MBTS) – kućište","kom",[[23,126]],[28]],
+["Kabelska betonska TS (KBTS) – kućište","kom",[[23,126]],[28]],
+["Stubna TS (STS) – stub sa konzolama","kom",[[23,126]],[28]],
+["Limena (kompaktna) TS – kućište","kom",[[23,126]],[28]],
+["Kadica / jama za skupljanje ulja","kom",[[23,126]],[28]],
+["Vrata TS sa ventilacionom rešetkom","kom",[[23,126]],[28]],
+["Ventilaciona rešetka (žaluzina)","kom",[[23,126]],[28]],
+["Pokrivna ploča kabelskog kanala (rebrasti lim)","m²",[[23,126]],[28]],
+["Uvodnica kabla kroz zid (zaptivna)","kom",[[23,126]],[28]],
+["RMU blok SF6 – 2K+1T","kom",[[23,127,83]],[29]],
+["RMU blok SF6 – 3K+1T","kom",[[23,127,83]],[29]],
+["RMU blok SF6 – 2K+2T","kom",[[23,127,83]],[29]],
+["SN ćelija – vodna (dovodna/odvodna)","kom",[[23,127,84]],[29]],
+["SN ćelija – trafo, sklopka + VN osigurači","kom",[[23,127,84]],[29]],
+["SN ćelija – trafo, sa prekidačem","kom",[[23,127,84]],[29]],
+["SN ćelija – mjerna","kom",[[23,127,84]],[29]],
+["SN ćelija – spojna / sekcijska","kom",[[23,127,84]],[29]],
+["Sklopka-rastavljač SN 24 kV, 630 A","kom",[[23,127,85]],[29]],
+["Rastavljač SN 24 kV","kom",[[23,127,85]],[29]],
+["Zemljospojnik SN","kom",[[23,127,85]],[29]],
+["Vakuumski prekidač SN 24 kV, 630 A","kom",[[23,127,85]],[29]],
+["VN osigurač (HH) 24 kV – 25 A","kom",[[23,127,86]],[29]],
+["VN osigurač (HH) 24 kV – 40 A","kom",[[23,127,86]],[29]],
+["VN osigurač (HH) 24 kV – 63 A","kom",[[23,127,86]],[29]],
+["VN osigurač (HH) 24 kV – 100 A","kom",[[23,127,86]],[29]],
+["Odvodnik prenapona SN 24 kV","kom",[[23,127,87]],[29]],
+["Potporni izolator SN","kom",[[23,127,87]],[29]],
+["Provodni izolator SN","kom",[[23,127,87]],[29]],
+["Kapacitivni indikator napona (VPIS)","kom",[[23,127,88]],[29]],
+["Indikator kvara (kratki spoj / zemljospoj)","kom",[[23,127,88]],[29]],
+["Strujni mjerni transformator SN","kom",[[23,127,88]],[29]],
+["Naponski mjerni transformator SN","kom",[[23,127,88]],[29]],
+["Zaštitni relej SN (nadstrujna i zemljospojna zaštita)","kom",[[23,127,89]],[29]],
+["Motorni pogon sklopke / prekidača","kom",[[23,127,85]],[29]],
+["Pomoćni kontakti i signalizacija ćelije","kom",[[23,127,89]],[29]],
+["Transformator uljni 10(20)/0,4 kV – 250 kVA","kom",[[23,128,90]],[30]],
+["Transformator uljni 10(20)/0,4 kV – 400 kVA","kom",[[23,128,90]],[30]],
+["Transformator uljni 10(20)/0,4 kV – 630 kVA","kom",[[23,128,90]],[30]],
+["Transformator uljni 10(20)/0,4 kV – 1000 kVA","kom",[[23,128,90]],[30]],
+["Transformator uljni 10(20)/0,4 kV – 1600 kVA","kom",[[23,128,90]],[30]],
+["Transformator suvi (livena smola) 10(20)/0,4 kV – 630 kVA","kom",[[23,128,91]],[30]],
+["Transformator suvi (livena smola) 10(20)/0,4 kV – 1000 kVA","kom",[[23,128,91]],[30]],
+["Transformator suvi (livena smola) 10(20)/0,4 kV – 1250 kVA","kom",[[23,128,91]],[30]],
+["Transformator suvi (livena smola) 10(20)/0,4 kV – 1600 kVA","kom",[[23,128,91]],[30]],
+["Transformator suvi (livena smola) 10(20)/0,4 kV – 2000 kVA","kom",[[23,128,91]],[30]],
+["Zaštitno kućište za suvi transformator","kom",[[23,128,91]],[30]],
+["Termička zaštita – PT100 sonde + termorelej","kom",[[23,128,92]],[30]],
+["Kontaktni termometar (uljni transformator)","kom",[[23,128,90]],[30]],
+["Buholc relej","kom",[[23,128,92]],[30]],
+["Sušač vazduha (silikagel)","kom",[[23,128,92]],[30]],
+["Antivibracioni podmetači transformatora","kom",[[23,128,92]],[30]],
+["Šine / točkovi za transformator","kom",[[23,128,92]],[30]],
+["XHE 49-A 1x50/16 mm² 12/20 kV","m",[[23,129,93]],[31]],
+["XHE 49-A 1x95/16 mm² 12/20 kV","m",[[23,129,93]],[31]],
+["XHE 49-A 1x150/25 mm² 12/20 kV","m",[[23,129,93]],[31]],
+["XHE 49-A 1x240/25 mm² 12/20 kV","m",[[23,129,93]],[31]],
+["NA2XS(F)2Y 1x150/25 mm² 12/20 kV","m",[[23,129,93]],[31]],
+["NA2XS(F)2Y 1x240/25 mm² 12/20 kV","m",[[23,129,93]],[31]],
+["Kabelska završnica SN unutrašnja 50–95 mm² (set 3 faze)","set",[[23,129,94]],[31]],
+["Kabelska završnica SN unutrašnja 120–240 mm² (set 3 faze)","set",[[23,129,94]],[31]],
+["Kabelska završnica SN vanjska 50–95 mm² (set 3 faze)","set",[[23,129,94]],[31]],
+["Kabelska završnica SN vanjska 120–240 mm² (set 3 faze)","set",[[23,129,94]],[31]],
+["Utična T-glava za RMU / ćeliju 630 A (set 3 faze)","set",[[23,129,95]],[31]],
+["Ugaona utična glava 250 A (set 3 faze)","set",[[23,129,95]],[31]],
+["Kabelska spojnica SN 50–95 mm² (set 3 faze)","set",[[23,129,96]],[31]],
+["Kabelska spojnica SN 120–240 mm² (set 3 faze)","set",[[23,129,96]],[31]],
+["Prelazna spojnica SN (papir / XLPE)","set",[[23,129,96]],[31]],
+["Kabelska stopica Al/Cu SN","kom",[[23,129,97]],[31]],
+["Obujmica za SN kabl","kom",[[23,129,97]],[31]],
+["NN blok / razvodni ormar TS","kom",[[23,130,98]],[32]],
+["Vazdušni prekidač (ACB) 1000 A","kom",[[23,130,99]],[32]],
+["Vazdušni prekidač (ACB) 1600 A","kom",[[23,130,99]],[32]],
+["Vazdušni prekidač (ACB) 2500 A","kom",[[23,130,99]],[32]],
+["Kompaktni prekidač (MCCB) 630 A – izvod TS","kom",[[23,130,99]],[32]],
+["Letvasti rastavljač sa osiguračima NH2 400 A","kom",[[23,130,99]],[32]],
+["Letvasti rastavljač sa osiguračima NH3 630 A","kom",[[23,130,99]],[32]],
+["NH osigurač 250 A","kom",[[23,130,100]],[32]],
+["NH osigurač 400 A","kom",[[23,130,100]],[32]],
+["NH osigurač 630 A","kom",[[23,130,100]],[32]],
+["Strujni mjerni transformator NN 1000/5 A","kom",[[23,130,101]],[32]],
+["Strujni mjerni transformator NN 1500/5 A","kom",[[23,130,101]],[32]],
+["Strujni mjerni transformator NN 2500/5 A","kom",[[23,130,101]],[32]],
+["Brojilo poluindirektno (TS)","kom",[[23,130,101]],[32]],
+["Multimetar / analizator mreže","kom",[[23,130,101]],[32]],
+["Bakarna sabirnica Cu 60x10 mm","m",[[23,130,102]],[32]],
+["Bakarna sabirnica Cu 80x10 mm","m",[[23,130,102]],[32]],
+["Bakarna sabirnica Cu 100x10 mm","m",[[23,130,102]],[32]],
+["Fleksibilna Cu veza (pletenica) transformator–sabirnice","kom",[[23,130,102]],[32]],
+["Kabl NN veza transformator–NN blok 1x240 mm²","m",[[23,130,98]],[32]],
+["Kabl NN veza transformator–NN blok 1x300 mm²","m",[[23,130,98]],[32]],
+["Fiksna kondenzatorska baterija za transformator","kom",[[23,131]],[33]],
+["Ormar automatske kompenzacije","kom",[[23,131]],[33]],
+["Regulator reaktivne snage","kom",[[23,131]],[33]],
+["Kondenzatorski stepen 25 kvar","kom",[[23,131]],[33]],
+["Kondenzatorski stepen 50 kvar","kom",[[23,131]],[33]],
+["Kondenzatorski kontaktor","kom",[[23,131]],[33]],
+["Prigušnica za filtar (detuned)","kom",[[23,131]],[33]],
+["Pocinčana traka FeZn 30x4 mm – uzemljivač TS","m",[[23,132]],[34]],
+["Bakarno uže 50 mm² – uzemljenje opreme","m",[[23,132]],[34]],
+["Bakarno uže 95 mm² – uzemljenje opreme","m",[[23,132]],[34]],
+["Sabirnica za uzemljenje TS (glavna)","kom",[[23,132]],[34]],
+["Mjerni (rastavni) spoj uzemljenja","kom",[[23,132]],[34]],
+["Ukrsni komad traka–traka","kom",[[23,132]],[34]],
+["Ispravljač sa baterijama 24 V DC","kom",[[23,133]],[35]],
+["Ispravljač sa baterijama 48 V DC","kom",[[23,133]],[35]],
+["Ispravljač sa baterijama 110 V DC","kom",[[23,133]],[35]],
+["Akumulatorska baterija za TS","kom",[[23,133]],[35]],
+["RTU / ormar daljinskog nadzora (SCADA)","kom",[[23,133]],[35]],
+["GSM / LTE modem za TS","kom",[[23,133]],[35]],
+["Pomoćni razvodni ormarić sopstvene potrošnje TS","kom",[[23,133]],[35]],
+["Izolacioni tepih 20 kV","kom",[[23,134,103]],[36,28]],
+["Izolaciona (manipulativna) motka SN","kom",[[23,134,103]],[36,28]],
+["Komplet za uzemljenje i kratko spajanje SN","kom",[[23,134,103]],[36,28]],
+["Ispitivač napona SN","kom",[[23,134,103]],[36,28]],
+["Zaštitne dielektrične rukavice 20 kV","par",[[23,134,103]],[36,28]],
+["Tablica „Opasnost – visoki napon“","kom",[[23,134,104]],[36,28]],
+["Tablica sa nazivom TS","kom",[[23,134,104]],[36,28]],
+["Jednopolna šema TS u ramu","kom",[[23,134,104]],[36,28]],
+["Uputstvo za rukovanje i prvu pomoć","kom",[[23,134,104]],[36,28]],
+["Aparat za gašenje CO2 5 kg","kom",[[23,134,105]],[36,28]],
+["Svjetiljka TS IP65","kom",[[23,134,105]],[36,28]],
+["Utičnica 230 V u TS","kom",[[23,134,105]],[36,28]],
+["Ventilator TS sa termostatom","kom",[[23,134,105]],[36,28]],
+["Grijač protiv kondenzacije","kom",[[23,134,105]],[36,28]],
+["Brava i blokade (interlock) TS","kom",[[23,134,105]],[36,28]],
+["Kontejner sa agensom FK-5-1-12 (Sinorix 1230 / Novec 1230), 42 bar","kom",[[24,135]],[37]],
+["Kontejner sa agensom FK-5-1-12 (Sinorix 1230 / Novec 1230), 25 bar","kom",[[24,135]],[37]],
+["Kontejner sa agensom HFC-227ea (Sinorix 227 / FM-200)","kom",[[24,135]],[37]],
+["Agens FK-5-1-12 – punjenje","kg",[[24,135]],[37]],
+["Agens HFC-227ea – punjenje","kg",[[24,135]],[37]],
+["Ventil kontejnera sa manometrom","kom",[[24,135]],[37]],
+["Presostat za nadzor pritiska u kontejneru","kom",[[24,135]],[37]],
+["Uređaj za nadzor sadržaja / vaganje kontejnera","kom",[[24,135]],[37]],
+["Elektromagnetni aktuator ventila (solenoid)","kom",[[24,135]],[37]],
+["Pneumatski aktuator ventila","kom",[[24,135]],[37]],
+["Ručni aktuator ventila","kom",[[24,135]],[37]],
+["Pilot boca N2 sa aktuatorom","kom",[[24,135]],[37]],
+["Fleksibilno crijevo za pražnjenje","kom",[[24,135]],[37]],
+["Fleksibilno crijevo za pilot aktivaciju","kom",[[24,135]],[37]],
+["Nepovratni ventil kolektora","kom",[[24,135]],[37]],
+["Kolektor (manifold) baterije kontejnera","kom",[[24,135]],[37]],
+["Zidni nosač / obujmica kontejnera","kom",[[24,135]],[37]],
+["Regal za bateriju kontejnera","kom",[[24,135]],[37]],
+["Boca inertnog gasa 80 l, 300 bar (Sinorix N2 / Argon / IG-541, CDT)","kom",[[24,136]],[37]],
+["Boca inertnog gasa 140 l, 300 bar (Sinorix CDT)","kom",[[24,136]],[37]],
+["Boca inertnog gasa 80 l, 200 bar","kom",[[24,136]],[37]],
+["Boca CO2 45 kg (Sinorix CO2)","kom",[[24,136]],[37]],
+["Ventil boce sa regulatorom konstantnog protoka (CDT)","kom",[[24,136]],[37]],
+["Ventil boce inertnog gasa / CO2","kom",[[24,136]],[37]],
+["Redukciona (prigušna) ploča – orifice","kom",[[24,136]],[37]],
+["Kolektor visokog pritiska","kom",[[24,136]],[37]],
+["Sigurnosni ventil kolektora","kom",[[24,136]],[37]],
+["Ventil sa vremenskim kašnjenjem (pneumatski)","kom",[[24,136]],[37]],
+["Blokadni ventil (lockout) za CO2","kom",[[24,136]],[37]],
+["Pneumatska sirena CO2","kom",[[24,136]],[37]],
+["Odorizator CO2","kom",[[24,136]],[37]],
+["Presostat signalizacije pražnjenja","kom",[[24,136]],[37]],
+["Nosač / regal baterije boca","kom",[[24,136]],[37]],
+["Usmjerni (selektorski) ventil za zonu","kom",[[24,137]],[38,37]],
+["Aktuator usmjernog ventila","kom",[[24,137]],[38,37]],
+["Mlaznica 360°","kom",[[24,137]],[38,37]],
+["Mlaznica 180°","kom",[[24,137]],[38,37]],
+["Mlaznica za podpodni / spušteni plafon","kom",[[24,137]],[38,37]],
+["Tiha mlaznica (Sinorix Silent Nozzle)","kom",[[24,137]],[38,37]],
+["Mlaznica inertnog gasa / CO2","kom",[[24,137]],[38,37]],
+["Bešavna čelična cijev DN15 (EN 10216 / ASTM A106)","m",[[24,138]],[38,39]],
+["Bešavna čelična cijev DN20","m",[[24,138]],[38,39]],
+["Bešavna čelična cijev DN25","m",[[24,138]],[38,39]],
+["Bešavna čelična cijev DN32","m",[[24,138]],[38,39]],
+["Bešavna čelična cijev DN40","m",[[24,138]],[38,39]],
+["Bešavna čelična cijev DN50","m",[[24,138]],[38,39]],
+["Pocinčana čelična cijev sa navojem","m",[[24,138]],[38,39]],
+["Koljeno 90° visokog pritiska","kom",[[24,138]],[38,39]],
+["T-komad visokog pritiska","kom",[[24,138]],[38,39]],
+["Redukcija visokog pritiska","kom",[[24,138]],[38,39]],
+["Spojnica (muf) visokog pritiska","kom",[[24,138]],[38,39]],
+["Holender visokog pritiska","kom",[[24,138]],[38,39]],
+["Prirubnica sa zaptivkom i vijcima","kom",[[24,138]],[38,39]],
+["Obujmica cjevovoda sa gumom","kom",[[24,138]],[38,39]],
+["Navojna šipka i anker","kom",[[24,138]],[38,39]],
+["Boja cjevovoda RAL 3000 (crvena)","kg",[[24,138]],[38,39]],
+["Aerosolni generator do 100 g","kom",[[24,139]],[40]],
+["Aerosolni generator 100–500 g","kom",[[24,139]],[40]],
+["Aerosolni generator 0,5–3 kg","kom",[[24,139]],[40]],
+["Automatski aerosolni gasilac za razvodni ormar (samostalni)","kom",[[24,139]],[40]],
+["Termički aktivator aerosolnog generatora","kom",[[24,139]],[40]],
+["Električni aktivator (startni modul) generatora","kom",[[24,139]],[40]],
+["Nosač aerosolnog generatora","kom",[[24,139]],[40]],
+["Upravljačka centrala aerosolnog gašenja","kom",[[24,139]],[40]],
+["Pumpna jedinica vodene magle visokog pritiska","kom",[[24,140]],[39]],
+["Baterija cilindara voda + azot (Sinorix H2O Gas)","kom",[[24,140]],[39]],
+["Jedinica vodene magle (Sinorix H2O Jet)","kom",[[24,140]],[39]],
+["Sekcijski ventil vodene magle","kom",[[24,140]],[39]],
+["Mlaznica vodene magle","kom",[[24,140]],[39]],
+["Cijev od nerđajućeg čelika visokog pritiska","m",[[24,140]],[39]],
+["Fiting od nerđajućeg čelika","kom",[[24,140]],[39]],
+["Filter / hvatač nečistoća","kom",[[24,140]],[39]],
+["Centrala za upravljanje gašenjem (Siemens Sinteso XC10 ili ekv.)","kom",[[24,75]],[24]],
+["Modul za upravljanje gašenjem u centrali dojave požara","kom",[[24,75]],[24]],
+["Ručni taster za aktivaciju gašenja (žuti)","kom",[[24,75]],[24]],
+["Taster za odlaganje / blokadu gašenja (plavi)","kom",[[24,75]],[24]],
+["Ključ-prekidač automatski / ručni režim","kom",[[24,75]],[24]],
+["Svjetlosni panel \"GAS – NE ULAZI\"","kom",[[24,75]],[24]],
+["Svjetlosno-zvučni panel \"GAŠENJE U TOKU – NAPUSTI PROSTORIJU\"","kom",[[24,75]],[24]],
+["Sirena sa bljeskalicom – predalarm","kom",[[24,75]],[24]],
+["Paralelni indikator / repetitor stanja gašenja","kom",[[24,75]],[24]],
+["Detektor dima (dvozonska zavisnost)","kom",[[24,75]],[24]],
+["Detektor toplote","kom",[[24,75]],[24]],
+["Ulazno-izlazni modul (isključenje ventilacije, klime, napajanja)","kom",[[24,75]],[24]],
+["Kontakt / elektromagnetni držač vrata","kom",[[24,75]],[24]],
+["Vatrootporni kabl za aktivaciju JE-H(St)H FE180 2x2x0,8","m",[[24,75]],[24]],
+["Napojna jedinica 24 V DC sa akumulatorima","kom",[[24,75]],[24]],
+["Klapna za rasterećenje nadpritiska (pressure relief)","kom",[[24,141]],[41]],
+["Protivpožarna klapna sa motornim pogonom","kom",[[24,141]],[41]],
+["Zaptivanje prodora (protivpožarna masa / manžetna)","kom",[[24,141]],[41]],
+["Znak upozorenja i uputstvo za postupanje","kom",[[24,141]],[41]],
+["Šema sistema gašenja (uramljena)","kom",[[24,141]],[41]],
+["Test zaptivenosti prostorije (Door Fan Test)","kom",[[24,142]],[42]],
+["Ispitivanje cjevovoda pritiskom","kom",[[24,142]],[42]],
+["Funkcionalno ispitivanje sistema gašenja","kom",[[24,142]],[42]],
+["Vaganje / provjera sadržaja kontejnera","kom",[[24,142]],[42]],
+["Dopuna / prepunjavanje kontejnera","kom",[[24,142]],[42]],
+["Hidrostatsko ispitivanje (atest) boce","kom",[[24,142]],[42]],
+["Zamjena aktuatora / pirotehničkog elementa","kom",[[24,142]],[42]],
+["PV modul (panel)","kom",[[25,143]],[43]],
+["Montažna šina / profil","m",[[25,143]],[44]],
+["Krovna kuka / nosač","kom",[[25,143]],[44]],
+["Stezaljka (krajnja / srednja)","kom",[[25,143]],[44]],
+["Solarni kabal H1Z2Z2-K 1x6","m",[[25,143]],[45]],
+["MC4 konektor (par)","kom",[[25,143]],[45]],
+["DC razvodni ormar (SPD, osigurači)","kom",[[25,143]],[46]],
+["Invertor","kom",[[25,143]],[47]],
+["Baterijski modul","kom",[[25,143]],[48]],
+["Smart meter / monitoring modul","kom",[[25,143]],[49]]
  ],
  "korisnici": [
   {"ime":"Krsto Đorđević","uloga":"mg","h":"c1d39fd3e646f9baca756a7fe9f320dc7f25c577f9acc9574eeb1b316b129fa4"},
@@ -5177,7 +5472,7 @@ function pdfHtml_(z, o, logo) {
 
   // materijal grupisan po fazi › podfazi
   // materijal razvrstan: FAZA (Jaka struja, Slaba struja, Automatika) → podfaza → stavke
-  const RED_FAZA = ['Jaka struja', 'Slaba struja', 'Automatika', 'Fotonaponski sistemi', 'Trafostanice'];
+  const RED_FAZA = ['Jaka struja', 'Slaba struja', 'Automatika', 'Fotonaponski sistemi', 'Trafostanice', 'Gašenje požara'];
   const fi = f => { const i = RED_FAZA.indexOf(f); return i < 0 ? 99 : i; };
   const redPod = [];
   (z.ugradjeno || []).forEach(m => { const g = m.faza + ' › ' + m.podfaza; if (redPod.indexOf(g) < 0) redPod.push(g); });
@@ -5203,7 +5498,7 @@ function pdfHtml_(z, o, logo) {
 
   const vrste = (z.vrste || []).map(v => '<span class="pill">' + e(v) + '</span>').join(' ');
   // izvedeni radovi po fazi i podsistemu
-  const RF = ['Jaka struja', 'Slaba struja', 'Automatika', 'Fotonaponski sistemi', 'Trafostanice'];
+  const RF = ['Jaka struja', 'Slaba struja', 'Automatika', 'Fotonaponski sistemi', 'Trafostanice', 'Gašenje požara'];
   const rfi = fp => { const i = RF.indexOf(fp.split(' › ')[0]); return i < 0 ? 99 : i; };
   const rad = (z.radovi || []).map((r, i) => ({ r: r, i: i })).sort((x, y) => rfi(x.r.fp) - rfi(y.r.fp) || x.i - y.i).map(x => x.r);
   let radRows = '', rfz = '';
@@ -5471,11 +5766,15 @@ function prebaciTab(tab) {
   $('panePl').hidden = tab !== 'pl';
   $('paneNd').hidden = tab !== 'nd';
   if (tab === 'vz' && !vzUprava()) tab = 'iz';
+  if (tab === 'ad' && !KONFIG.admin) tab = 'iz';
+  if (tab === 'vz' && KONFIG.admin) { adPostavi('vz'); tab = 'ad'; }
+  if (tab === 'iz' && KONFIG.admin) tab = 'ad';
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   document.querySelectorAll('.pane-iz').forEach(el => el.hidden = tab !== 'iz');
   $('paneRc').hidden = tab !== 'rc'; $('panePl').hidden = tab !== 'pl'; $('paneNd').hidden = tab !== 'nd';
   $('paneMg').hidden = tab !== 'mg'; $('paneVz').hidden = tab !== 'vz'; if (tab === 'vz') renderVzMg();
-  $('hi').textContent = tab === 'rc' ? 'Računi' : tab === 'pl' ? 'Plan rada' : tab === 'nd' ? 'Nedjeljni izvještaj' : tab === 'mg' ? 'Nedjeljne obaveze' : tab === 'vz' ? 'Vozni park' : 'Dnevni izvještaj';
+  $('paneAd').hidden = tab !== 'ad'; if (tab === 'ad') adOtvori($('paneAd').dataset.v || 'obj');
+  $('hi').textContent = tab === 'rc' ? 'Računi' : tab === 'pl' ? 'Plan rada' : tab === 'nd' ? 'Nedjeljni izvještaj' : tab === 'mg' ? 'Nedjeljne obaveze' : tab === 'vz' ? 'Vozni park' : tab === 'ad' ? 'Administracija' : 'Dnevni izvještaj';
   rcSet('tab', tab); window.scrollTo(0, 0);
 }
 $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) prebaciTab(b.dataset.tab); };
@@ -5485,7 +5784,7 @@ function initRacuni() {
   $('rcKup').innerHTML = '<option value="">— izaberi —</option>' + S.d.zaposleni.map(n => '<option value="' + esc(n) + '">' + esc(n) + '</option>').join('');
   $('rcKup').value = rcGet('kupio', '') || $('sastavio').value || '';
   renderRcChips(); renderRcPl(); renderStavke();
-  { const t = rcGet('tab', 'iz'); if (t === 'rc' || (KONFIG.inzenjeri && (t === 'pl' || t === 'nd')) || (KONFIG.menadzment && t === 'mg')) prebaciTab(t); }
+  { const t = rcGet('tab', 'iz'); if (KONFIG.admin) prebaciTab(t === 'rc' ? 'rc' : 'ad'); else if (t === 'rc' || (KONFIG.inzenjeri && (t === 'pl' || t === 'nd')) || (KONFIG.menadzment && t === 'mg')) prebaciTab(t); }
 }
 function renderRcChips() {
   const dob = [...new Set(rcGet('dobavljaci', []).concat(DOBAVLJACI_START))].slice(0, 8);
@@ -5513,6 +5812,35 @@ function renderThumbs() {
 }
 $('rcThumbs').onclick = e => { const b = e.target.closest('[data-x]'); if (!b) return; URL.revokeObjectURL(RC.slike[+b.dataset.x].url); RC.slike.splice(+b.dataset.x, 1); RC.gotove = []; $('rcOut').hidden = true; renderThumbs(); rcZakaziCitanje(); };
 
+function ucitajJsQR() {
+  if (window.jsQR) return Promise.resolve();
+  const izvori = ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js'];
+  return izvori.reduce((p, u) => p.catch(() => new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = u; sc.onload = () => window.jsQR ? res() : rej(new Error('jsQR')); sc.onerror = () => { sc.remove(); rej(new Error('jsQR')); }; document.head.appendChild(sc); })), Promise.reject());
+}
+/* traži fiskalni QR kod na fotografiji računa (BarcodeDetector ako ga telefon ima, inače jsQR u više veličina) */
+async function rcQr(file) {
+  const url = URL.createObjectURL(file);
+  try {
+    const im = await ucitajSliku(url), fisk = t => /tax\.gov\.me/i.test(t || '') && /iic=/i.test(t || '');
+    if ('BarcodeDetector' in window) { try { const l = await new BarcodeDetector({ formats: ['qr_code'] }).detect(im); const t = l.map(x => x.rawValue).find(fisk); if (t) return t; } catch (e) {} }
+    try { await ucitajJsQR(); } catch (e) { return ''; }
+    const M = Math.max(im.naturalWidth, im.naturalHeight);
+    for (const w of [1600, 1100, 2400, 800]) {
+      const k = Math.min(1, w / M), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, c.width, c.height);
+      const r = window.jsQR(g.getImageData(0, 0, c.width, c.height).data, c.width, c.height, { inversionAttempts: 'attemptBoth' });
+      if (r && fisk(r.data)) return r.data;
+      if (k === 1 && w >= M) break;
+    }
+  } catch (e) {} finally { URL.revokeObjectURL(url); }
+  return '';
+}
+function rcQrParse(t) {
+  const i = String(t).indexOf('?'); if (i < 0) return null; const q = {};
+  String(t).slice(i + 1).split('&').forEach(p => { const j = p.indexOf('='); if (j > 0) { try { q[p.slice(0, j).toLowerCase()] = decodeURIComponent(p.slice(j + 1)); } catch (e) { q[p.slice(0, j).toLowerCase()] = p.slice(j + 1); } } });
+  if (q.crtd) q.crtd = q.crtd.replace(' ', '+');
+  return q.iic && q.tin && q.crtd ? { iic: q.iic, tin: q.tin, crtd: q.crtd, ord: q.ord || '', bu: q.bu || '', cr: q.cr || '', sw: q.sw || '', prc: q.prc || '' } : null;
+}
 function ucitajSliku(url) { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Slika se ne može učitati.')); im.src = url; }); }
 const sigurnoIme = s => String(s || '').replace(/[\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim();
 
@@ -5565,7 +5893,7 @@ function podaciRacuna() {
   const zbir = Math.round(stavke.reduce((a, x) => a + (+x.iznos || 0), 0) * 100) / 100;
   return { dobavljac: $('rcDob').value.trim(), pib: RC.pib || '', gradiliste: obj || gr[0] || '', gradilista: gr, opstina: opstinaObj(obj || gr[0]), opstine: opstine,
     datum: $('rcDat').value, broj: $('rcBr').value.trim(), iznos: $('rcIzn').value || (zbir ? String(zbir) : ''), placanje: RC.pl, kupio: $('rcKup').value,
-    napomena: $('rcNap').value.trim(), stavke: stavke, rasp: rasp && gr.length > 1 };
+    napomena: $('rcNap').value.trim(), stavke: stavke, rasp: rasp && gr.length > 1, iic: RC.qr ? RC.qr.iic : '' };
 }
 const evro = x => (Number(x) || 0).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const brojU = v => { const t = String(v == null ? '' : v).trim().replace(/\s/g, ''); if (!t) return 0; return Number(/,\d{1,4}$/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t.replace(/,/g, '')) || 0; };
@@ -5647,13 +5975,18 @@ async function procitajRacun() {
   const n = RC.slike.length;
   rcCit('<span class="spin"></span>' + T('Čitam račun…') + ' ' + (n > 1 ? '(' + n + ' ' + T('strane') + ') ' : '') + '<small style="font-weight:500">' + T('obično 5–20 sekundi') + '</small>');
   try {
+    let q = null; for (const x of RC.slike) { q = rcQrParse(await rcQr(x.file)); if (q) break; }
+    RC.qr = q; RC.dup = null;
+    if (q) { const d = q.crtd.slice(0, 10); if (d <= S.d.danas) $('rcDat').value = d; if (+q.prc) $('rcIzn').value = q.prc; RC.pib = q.tin;
+      if (!$('rcBr').value.trim() && q.bu && q.ord && q.cr) $('rcBr').value = q.bu + '/' + q.ord + '/' + d.slice(0, 4) + '/' + q.cr;
+      rcCit('<span class="spin"></span>🧾 ' + T('Fiskalni QR kod pročitan') + ': ' + evro(q.prc) + ' · ' + lijepDatum(d) + ' – ' + T('preuzimam stavke…')); }
     const slike = [];
     for (const x of RC.slike) slike.push({ b64: await slikaZaCitanje(x.file) });
-    const r = await fetch(rcDriveUrl(), { method: 'POST', body: JSON.stringify({ k: KONFIG.serverKljuc, token: rcToken(), akcija: 'procitaj', slike: slike }) });
+    const r = await fetch(rcDriveUrl(), { method: 'POST', body: JSON.stringify({ k: KONFIG.serverKljuc, token: rcToken(), akcija: 'procitaj', slike: slike, qr: q }) });
     const o = await r.json();
     if (!o.ok) throw new Error(o.greska || 'Greška');
     if (RC.cit.ponovo) return;   // u međuvremenu dodata strana – čita se ponovo
-    primijeniRacun(o.racun || {});
+    RC.dup = o.duplikat || null; primijeniRacun(o.racun || {});
   } catch (e) {
     if (!RC.cit.ponovo) rcCit('⚠ ' + T('Račun nije pročitan') + ': ' + esc(e.message || String(e)) + ' <button type="button" id="rcCitPon">↻ ' + T('Pokušaj ponovo') + '</button><br><small style="font-weight:500">' + T('Podatke i stavke možeš unijeti i ručno.') + '</small>', 'err');
   } finally {
@@ -5665,6 +5998,7 @@ function primijeniRacun(r) {
   const post = (id, v) => { if (v && !$(id).value.trim()) $(id).value = v; };
   if (r.dobavljac) { const poz = [...new Set(rcGet('dobavljaci', []).concat(DOBAVLJACI_START))];
     const p = poz.find(x => r.dobavljac.toLowerCase().indexOf(x.toLowerCase()) >= 0); post('rcDob', p || r.dobavljac); }
+  if (r.fiskalni) { if (r.broj) $('rcBr').value = r.broj; if (r.datum) $('rcDat').value = r.datum; if (r.ukupno) $('rcIzn').value = r.ukupno; }
   post('rcBr', r.broj);
   if (r.datum && r.datum <= S.d.danas && ($('rcDat').value === S.d.danas || !$('rcDat').value)) $('rcDat').value = r.datum;
   if (r.ukupno && !$('rcIzn').value) $('rcIzn').value = r.ukupno;
@@ -5675,7 +6009,9 @@ function primijeniRacun(r) {
   if (!RC.rucno || !RC.stavke.length) { RC.stavke = st; RC.rucno = false; }
   renderRcChips(); renderStavke(); rcPonisti();
   const zb = st.reduce((a, x) => a + x.iznos, 0);
-  rcCit('✓ ' + T('Račun je pročitan') + ': <b data-notr>' + esc($('rcDob').value) + '</b> · ' + st.length + ' ' + T(st.length === 1 ? 'stavka' : 'stavki') + ' · ' + evro(r.ukupno || zb) +
+  rcCit((RC.dup ? '⚠️ <b>' + T('Ovaj račun je već unesen') + '</b>' + (RC.dup.autor ? ' (' + esc(RC.dup.autor) + (RC.dup.datum ? ', ' + esc(lijepDatum(String(RC.dup.datum).slice(0, 10))) : '') + ')' : '') + '<br>' : '') +
+    (r.fiskalni ? '🧾 ' + (r.fiskalni === 'portal' ? T('Fiskalni račun – podaci i stavke preuzeti od Uprave prihoda') : T('Fiskalni račun – datum, iznos i PIB iz QR koda')) + '<br>' : '') +
+    '✓ ' + T('Račun je pročitan') + ': <b data-notr>' + esc($('rcDob').value) + '</b> · ' + st.length + ' ' + T(st.length === 1 ? 'stavka' : 'stavki') + ' · ' + evro(r.ukupno || zb) +
     '<br><small style="font-weight:500">' + T('Provjeri stavke i izaberi gradilište.') + '</small>', 'ok');
 }
 $('rcCit').addEventListener('click', e => {
@@ -5750,6 +6086,7 @@ function pdfRacun_(p, logo) {
 $('rcMark').onclick = async () => {
   const p = podaciRacuna();
   if (!RC.slike.length) return toast('Fotografiši račun');
+  if (RC.dup && !confirm(T('Ovaj fiskalni račun je već unesen') + (RC.dup.autor ? ' (' + RC.dup.autor + ')' : '') + '. ' + T('Sačuvati ga ponovo?'))) return;
   if (RC.cit.radi) return toast('Sačekaj – račun se još čita');
   if (!p.dobavljac) return toast('Upiši dobavljača');
   if (!p.datum) return toast('Upiši datum računa');
@@ -5828,7 +6165,7 @@ $('rcCfg').onclick = e => { e.preventDefault(); podesiDrive(); };
 $('rcNew').onclick = () => {
   RC.slike.forEach(s => URL.revokeObjectURL(s.url)); RC.gotove.forEach(x => URL.revokeObjectURL(x.url));
   if (RC.pdf) URL.revokeObjectURL(RC.pdf.url);
-  RC.slike = []; RC.gotove = []; RC.pl = ''; RC.pdf = null; RC.stavke = []; RC.rucno = false; RC.pib = ''; clearTimeout(RC.cit.t); RC.cit.ponovo = false;
+  RC.slike = []; RC.gotove = []; RC.pl = ''; RC.pdf = null; RC.stavke = []; RC.rucno = false; RC.pib = ''; RC.qr = null; RC.dup = null; clearTimeout(RC.cit.t); RC.cit.ponovo = false;
   ['rcDob', 'rcObj', 'rcBr', 'rcIzn', 'rcNap'].forEach(id => $(id).value = ''); $('rcRaspOn').checked = false;
   $('rcDat').value = S.d.danas; $('rcOut').hidden = true; rcCit(''); renderThumbs(); renderRcChips(); renderRcPl(); renderStavke(); window.scrollTo({ top: 0, behavior: 'smooth' });
 };
@@ -7222,7 +7559,7 @@ const EN = {
   'Ova verzija aplikacije nije povezana sa serverom – nalog NIJE poslat na odobrenje. Pošalji PDF ručno i javi upravi.': 'This app version is not connected to the server – the report was NOT sent for approval. Send the PDF manually and tell management.', 'veza prekinuta (možda prevelik fajl ili slab internet)': 'connection dropped (file too large or weak internet)', 'nepoznata greška': 'unknown error',
   'Čeka slanje na server': 'Waiting to be sent', 'Ovi izvještaji su sačuvani na uređaju i šalju se sami čim ima veze. Ništa se ne briše samo od sebe.': 'These reports are stored on the device and are sent automatically when online. Nothing is deleted automatically.',
   'pokušaja': 'attempts', 'na redu': 'queued', 'Ukloni': 'Remove', 'Sve je poslato.': 'Everything has been sent.', 'Zatvori': 'Close', 'Pošalji sad': 'Send now', 'Šaljem…': 'Sending…', 'Još čeka': 'Still waiting',
-  'Ukloniti iz reda za slanje? Izvještaj NEĆE stići na server.': 'Remove from the queue? The report will NOT reach the server.', 'Trafostanice': 'Transformer substations', 'Dodatni radovi': 'Additional works', 'Dodatni rad': 'Additional work', 'dodatni radovi': 'additional works',
+  'Ukloniti iz reda za slanje? Izvještaj NEĆE stići na server.': 'Remove from the queue? The report will NOT reach the server.', 'Trafostanice': 'Transformer substations', 'Gašenje požara': 'Fire suppression', 'Dodatni radovi': 'Additional works', 'Dodatni rad': 'Additional work', 'dodatni radovi': 'additional works',
   'opis dodatnog rada, npr. dodatna rasvjeta garaže': 'description, e.g. extra garage lighting', 'iznos €': 'amount €', 'Fakturisano': 'Invoiced', 'šaljem u aplikaciju…': 'sending to the app…', 'Ponovo poslato u aplikaciju': 'Re-sent to the app', 'izvedeno': 'done', 'naplaćeno': 'collected', 'Izvedeno': 'Done', 'Preostalo / neizvedeno': 'Remaining / not done', 'Naplaćeno': 'Collected',
   'Fakturisano, nenaplaćeno': 'Invoiced, not collected', 'Izvedeno, nefakturisano': 'Done, not invoiced', 'Svi projekti – završenost i finansije': 'All projects – completion and finances', 'Zaposleni': 'Employees', 'Podizvođači': 'Subcontractors', 'uprava': 'management', 'inženjer': 'engineer', 'administracija': 'administration', 'tehničar': 'technician',
   'Šifre radnih mjesta su iz aneksa ugovora o radu od 01.12.2026.': 'Job codes are taken from the employment contract annexes of 01.12.2026.', 'Ovlašćenja su popunjena po Pravilniku – provjeri ih i sačuvaj.': 'Authorisations are pre-filled per the Rulebook – check and save them.', 'Server nije povezan.': 'Server not connected.', 'Nema promjena': 'No changes', 'Sačuvano': 'Saved', 'Nije sačuvano': 'Not saved',
