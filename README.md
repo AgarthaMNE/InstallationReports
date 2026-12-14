@@ -41,4 +41,4 @@ Da linkovi za plan rada i obaveze otvaraju aplikaciju: Podešavanja → Aplikaci
 - Nova ikona: zamijeni `ikona.png` (kvadrat 1024×1024 px, bitni dio slike u sredini – Android ikonu može iseći u krug).
 - Boja oko Android ikone: `IKONA_POZADINA` u `.github/workflows/apk.yml`.
 
-© 2026 IBT d.o.o. – Sva prava zadržana. Kopiranje i upotreba bez pisane saglasnosti nisu dozvoljeni.
+© 2026 – Sva prava zadržava autor. Korisnik licence: IBT d.o.o. Kopiranje i upotreba bez pisane saglasnosti autora nisu dozvoljeni.
