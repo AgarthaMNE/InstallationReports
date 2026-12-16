@@ -118,6 +118,27 @@ textarea{min-height:84px;resize:vertical}
 .drd3 label input{width:16px;height:16px;margin:0;padding:0}.drd3 label.dis{opacity:.4}
 .arhs{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13.5px}.arhs small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.arhb{display:flex;gap:6px;margin-top:6px}.arhb button{flex:1;margin:0;border:1.5px solid var(--line);background:var(--card);border-radius:8px;padding:6px;font:inherit;font-size:13px;font-weight:600}
 .nalsrv{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:var(--acc2);color:var(--acc);font-weight:600;font-size:14px;text-align:left}.nalsrv.ok{background:#e6f4ea;color:#1b7f3b}.nalsrv.err{background:#fff1e6;color:#b3261e}
+.odsja{margin:8px 0 2px;font-size:14px;color:var(--mut)}.odsja b{color:var(--ink,#16202e)}
+.odsnaj{display:inline-block;background:#e7f5ff;color:#1864ab;border-radius:8px;padding:0 6px;font-size:12px;font-weight:700}
+.obnot .neor{display:flex;gap:8px;align-items:center;margin:7px 0}.obnot .neor b{flex:1}.obnot .neor button{width:auto;padding:8px 12px;font-size:14px}
+.obnot .vrraz{color:#7d1010}
+.ispinfo{margin:0 0 12px;background:#fff4e5;border:1.5px solid #e8590c;border-radius:14px;padding:11px 12px;color:#5c2400;font-size:14px}.ispinfo small{display:block;margin-top:4px}.ispinfo button{margin-top:8px;border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:10px;padding:7px 12px;font:inherit;font-weight:700}
+.mnal .mnisp{margin:7px 0 0;padding:9px 12px;width:auto}
+.svoj{margin-top:12px}
+.alr{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;margin:7px 0;cursor:pointer;background:var(--card)}.alr.on{border-color:var(--acc);background:var(--acc2)}.alr.neakt{opacity:.55}
+.alr .alt{flex:1;min-width:0}.alr .alt small{display:block;color:var(--mut)}.alinv{font-size:12px;background:var(--acc2);color:var(--acc);border-radius:6px;padding:1px 6px;font-weight:700}
+.allok{margin-top:4px;font-size:13.5px;font-weight:600}.allok small{display:inline;font-weight:400;color:var(--mut)}.allok.mag{color:#2b8a3e}.allok.obj{color:#c2410c}.allok.voz{color:#1c7ed6}.allok.nep{color:#b3261e}
+.alb{display:flex;flex-direction:column;gap:4px}.alb button{border:0;background:none;font-size:18px;padding:2px 4px;cursor:pointer}
+.alchk input{width:22px;height:22px;margin:2px 0 0;pointer-events:none}
+.alprem{position:sticky;bottom:12px;z-index:5;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:10px 12px;box-shadow:0 10px 30px #0003;margin:10px 0}
+.alprem>div{display:flex;justify-content:space-between;align-items:center;gap:8px}.alprem .alx{border:0;background:none;font-size:18px;cursor:pointer}
+.alist{font-size:13px;color:var(--mut);margin:6px 0 0;border-left:3px solid var(--line);padding-left:8px;line-height:1.5}
+#alLokF{margin-top:8px}
+.ptr{position:fixed;top:6px;left:50%;transform:translate(-50%,0);z-index:40;width:42px;height:42px;border-radius:50%;background:var(--card);box-shadow:0 4px 14px #0003;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:var(--acc);opacity:0;pointer-events:none}
+.ptr.spreman{background:var(--acc);color:#fff}.ptr.radi{opacity:1!important;background:var(--acc);color:#fff;animation:ptrv .8s linear infinite}
+@keyframes ptrv{from{transform:translate(-50%,40px) rotate(0)}to{transform:translate(-50%,40px) rotate(360deg)}}
+html,body{overscroll-behavior-y:contain}
+.apkbar{top:auto;bottom:18px}.apkbar button.sek{background:transparent;border:1.5px solid #fff8}
 .syncbar{position:fixed;left:50%;transform:translateX(-50%);top:12px;z-index:25;background:#16202e;color:#fff;border-radius:14px;padding:10px 12px;font-size:14px;box-shadow:0 10px 30px #0005;display:flex;gap:10px;align-items:center;max-width:calc(100% - 24px)}.syncbar button{margin:0;border:0;border-radius:9px;background:#00a3ad;color:#fff;font:inherit;font-weight:700;padding:7px 12px}
 .katlb{display:block;margin:10px 0 4px;font-size:12px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 .katsel{width:100%;font-size:16px;font-weight:700;padding:12px;border-radius:12px}
@@ -150,6 +171,7 @@ textarea{min-height:84px;resize:vertical}
 .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px}
 .tabs button{border:0;background:none;color:var(--mut);font:inherit;font-size:15px;font-weight:700;padding:10px 6px;border-radius:10px}
 .tabs button.on{background:var(--acc);color:#fff}
+.tabs{display:flex;flex-wrap:wrap}.tabs button{flex:1 1 auto;white-space:nowrap}
 .bigbtn{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;border-radius:14px;padding:16px 8px;font-size:16px;font-weight:700;cursor:pointer;margin:0}
 .bigbtn.alt{background:var(--acc2);color:var(--acc)}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
@@ -405,6 +427,9 @@ input.ocrok{border-color:#14935b!important;box-shadow:0 0 0 3px #14935b22}
   #app.dsk .side .ubar{flex-wrap:wrap;margin:0 0 14px}#app.dsk .side .ubar span{flex:1 1 100%;margin-bottom:4px}
   #app.dsk .side .tabs{grid-auto-flow:row;grid-auto-columns:auto;border:0;padding:0;background:none;gap:4px;margin:0}
   #app.dsk .side .tabs button{text-align:left;padding:12px 14px;font-size:15px}
+  #app.dsk .side .tabs{flex-direction:column;flex-wrap:nowrap}
+  #app.dsk #paneOd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  #app.dsk #alLista{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:0 12px}
   #app.dsk .side .tabs button:not(.on):hover{background:var(--acc2);color:var(--acc)}
   .mainc{columns:3 380px;column-gap:20px;min-width:0;padding-bottom:110px}
   #mgSeg{grid-template-columns:repeat(4,1fr)}
@@ -486,7 +511,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
       </div>
     </header>
     <div class="ubar" id="ubar"><span id="uIme"></span><button type="button" id="uArh" hidden></button><button type="button" id="uLoz">🔑 Lozinka</button><button type="button" id="uOdj">Odjava</button></div>
-    <div class="obnot" id="obNot" hidden></div><div class="obnot vznot" id="vzNot" hidden></div><div class="obnot ndnot" id="ndNot" hidden></div><div class="obnot ndnot nrnot" id="nrNot" hidden></div><div class="obnot ndnot nrnot" id="odNot" hidden></div><div class="obnot ndnot" id="rcNot" hidden></div>
+    <div class="obnot" id="obNot" hidden></div><div class="obnot ndnot" id="vrNot" hidden></div><div class="obnot" id="neoNot" hidden></div><div class="obnot vznot" id="vzNot" hidden></div><div class="obnot ndnot" id="ndNot" hidden></div><div class="obnot ndnot nrnot" id="nrNot" hidden></div><div class="obnot ndnot nrnot" id="odNot" hidden></div><div class="obnot ndnot" id="rcNot" hidden></div>
     <nav class="tabs" id="tabs">
       <button type="button" data-tab="iz" class="on">📋 Dnevni izvještaj</button>
       <button type="button" data-tab="rc">🧾 Računi</button>
@@ -494,7 +519,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
       <button type="button" data-tab="nd" id="tabNd" hidden>📊 Nedjelja</button>
       <button type="button" data-tab="mg" id="tabMg" hidden>📌 Nedjeljne obaveze</button>
       <button type="button" data-tab="vz" id="tabVz" hidden>🚗 Vozila</button>
-      <button type="button" data-tab="ad" id="tabAd" hidden>🗂 Administracija</button>
+      <button type="button" data-tab="od" id="tabOd">🏖 Odsustva</button><button type="button" data-tab="al" id="tabAl">🧰 Alati</button><button type="button" data-tab="ad" id="tabAd" hidden>🗂 Administracija</button>
     </nav>
 
     <section class="card week pane-iz">
@@ -505,6 +530,8 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
 
     <section class="card pane-iz plcard" id="planCard" hidden></section>
     <form id="f" class="pane-iz" autocomplete="off">
+      <button type="button" class="resetbtn" id="resetBtn">↺ Obriši sve i sastavi novi nalog</button>
+      <div class="ispinfo" id="ispInfo" hidden></div>
       <section class="card">
         <h2><span class="n">1</span>Gdje i kada</h2>
         <div class="nalog" id="nalogInfo" hidden></div>
@@ -525,6 +552,7 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
         <div class="chips" id="vozChips"></div>
         <input id="vozIn" placeholder="Registracija vozila (npr. HN AB123)" autocapitalize="characters" style="margin-top:6px">
         <div id="vozStat" hidden></div>
+        <div class="svoj" id="svojWrap" hidden><label>🚘 Svojim (privatnim) autom</label><div class="hint" style="margin-top:0">Označi ko je iz ekipe došao svojim autom.</div><div class="chips" id="svojChips"></div></div>
         <div id="kmWrap" hidden>
           <div class="putfoto">
             <label class="pf" id="pfP"><i>📷</i><b>Krećem</b><small>slikaj kilometar-sat</small><input type="file" accept="image/*" capture="environment" id="fotoP" hidden></label>
@@ -592,21 +620,23 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
         <textarea id="prob" hidden placeholder="Npr. u stanu 406 ne može da se radi zbog gipsanih ploča"></textarea>
       </section>
 
-      <button type="button" class="resetbtn" id="resetBtn">↺ Obriši sve i kreni ispočetka</button>
       <button class="primary" id="save" type="submit">Sačuvaj unos</button>
     </form>
 
     <section class="card pane-iz" id="mnCard" hidden><h2>📋 Status mojih naloga</h2><div id="mnLista"></div></section>
-    <section class="card pane-iz" id="odsSek">
-      <h2><span class="n">🏖</span>Odsustvo zaposlenih</h2>
-      <div class="hint" id="odsHint">Upiši svoj godišnji odmor, bolovanje ili drugo opravdano odsustvo. Podaci idu administraciji, koja svaki radni dan šalje upravi izvještaj ko nije radio i zašto.</div>
-      <label for="odsIme">Zaposleni</label><select id="odsIme"></select>
+    <div id="paneOd" hidden>
+    <section class="card" id="odsSek">
+      <h2><span class="n">🏖</span>Moje odsustvo</h2>
+      <div class="hint" id="odsHint">Upiši svoje odsustvo (bolovanje, slobodan dan, drugo opravdano odsustvo) i unaprijed najavi godišnji odmor. Odsustvo upisuje svako samo za sebe – podaci stižu administraciji i upravi. Ko je odsutan, ne može biti u radnom nalogu za taj dan.</div>
+      <select id="odsIme" hidden></select><div class="odsja" id="odsJa"></div>
       <label>Vrsta odsustva</label><div class="chips" id="odsVrsta"></div>
       <div class="two"><div><label for="odsOd">Od</label><input type="date" id="odsOd"></div><div><label for="odsDo">Do (uključujući)</label><input type="date" id="odsDo"></div></div>
       <label for="odsNap">Napomena</label><input id="odsNap" autocomplete="off" placeholder="npr. porodični razlozi, slava, ljekarski pregled">
       <button type="button" class="addmat" id="odsOk" style="background:var(--acc);color:#fff;border-color:var(--acc)">💾 Upiši odsustvo</button>
       <div id="odsLista"></div>
     </section>
+    <section class="card" id="odsSviSek" hidden><h2><span class="n">👥</span>Odsustva zaposlenih</h2><div class="hint">Tekuća i najavljena odsustva svih zaposlenih. Svako ih upisuje sam za sebe – nova stižu kao obavještenje na vrhu ekrana.</div><div id="odsSviLista"></div></section>
+    </div>
     <section class="card pane-iz"><h2>Moji zadnji unosi</h2><div id="recent"></div></section>
     <div id="paneRc" hidden>
       <section class="card">
@@ -785,6 +815,31 @@ h2 .n{background:linear-gradient(135deg,#00a3ad 0%,#00838b 55%,#3d6f9e 100%);box
     <div id="paneAd" hidden data-v="obj">
       <div class="seg mgseg" id="adSeg"><button type="button" data-v="obj" class="on"><i>🏗</i>Gradilišta</button><button type="button" data-v="pz"><i>👷</i>Podizvođači</button><button type="button" data-v="vz"><i>🚗</i>Vozila</button><button type="button" data-v="rc"><i>🧾</i>Računi</button><button type="button" data-v="ods"><i>🏖</i>Odsustva</button></div>
       <section class="card adsek" id="adRacuni"><h2><span class="n">🧾</span>Računi – zadnjih 30 dana</h2><div class="hint">Svaki račun koji neko sačuva u aplikaciji. Novi računi stižu i kao obavještenje na vrhu ekrana. Račun skeniraš u tabu <b>🧾 Račun</b>.</div><div id="adRcLista"></div></section>
+    </div>
+    <div id="paneAl" hidden>
+      <section class="card" id="alSek">
+        <h2><span class="n">🧰</span>Alati</h2>
+        <div class="hint">Gdje je koji alat. Kad uzmeš alat, na kraju dana označi ga i upiši gdje je ostao – magacin, gradilište ili vozilo. Ako alat ostaje na istom mjestu više dana, ne mijenjaš ništa: lokaciju upisuješ tek kad alat ponovo promijeni mjesto.</div>
+        <input id="alQ" placeholder="🔍 Traži alat (naziv ili inventarski broj)…" autocomplete="off">
+        <div class="chips" id="alGr"></div>
+        <select id="alLokF"></select>
+        <div class="srvinfo" id="alInfo"></div>
+        <button type="button" class="addmat" id="alNovi" hidden>＋ Novi alat</button>
+        <div class="objf" id="alForma" hidden>
+          <label for="alfNaz">Naziv alata *</label><input id="alfNaz" autocomplete="off" placeholder="npr. Bušilica Hilti TE 30">
+          <div class="two"><div><label for="alfGr">Grupa</label><select id="alfGr"></select></div><div><label for="alfInv">Inventarski broj</label><input id="alfInv" autocomplete="off" placeholder="npr. A-017"></div></div>
+          <label for="alfLok">Lokacija</label><select id="alfLok"></select>
+          <label for="alfNap">Napomena</label><input id="alfNap" autocomplete="off" placeholder="npr. serijski broj, stanje, pribor">
+          <label class="lzap"><input type="checkbox" id="alfAkt" checked> Aktivan (u upotrebi)</label>
+          <div class="two" style="margin-top:12px"><button type="button" class="addmat" id="alfOtk" style="margin:0">Otkaži</button><button type="button" class="addmat" id="alfOk" style="margin:0;background:var(--acc);color:#fff;border-color:var(--acc)">Sačuvaj</button></div>
+        </div>
+        <div id="alLista"></div>
+        <div class="alprem" id="alPrem" hidden>
+          <div><b id="alPremN"></b><button type="button" class="alx" id="alPremX" aria-label="Poništi">✕</button></div>
+          <label for="alPremLok">Gdje je alat ostao na kraju dana?</label><select id="alPremLok"></select>
+          <button type="button" class="addmat" id="alPremOk" style="margin:10px 0 0;background:var(--acc);color:#fff;border-color:var(--acc)">📍 Upiši lokaciju</button>
+        </div>
+      </section>
     </div>
     <div id="paneVz" hidden>
       <section class="card" id="vzSek">
@@ -1106,7 +1161,7 @@ async function osvjeziObjekte(tiho) {
   if (!SRV_OK()) return null;
   try { const r = startUzmi('obj') || await srvPost({ akcija: 'objekti' }); if (!r.ok) throw new Error(r.greska || 'greška');
     try { localStorage.setItem(OBJ_SRV, JSON.stringify(r.objekti)); } catch (e) {}
-    primijeniObjekte(r.objekti); if (Array.isArray(r.zaposleni)) { ZAP = r.zaposleni; snimiZapLok(); } if (Array.isArray(r.vozila) && r.vozila.length) { VZ = r.vozila; snimiVzLok(); vzOsvjezi(); } if (Array.isArray(r.podizvodjaci)) { PZ = r.podizvodjaci; snimiPzLok(); if (typeof renderPzInz === 'function') renderPzInz(); } if (Array.isArray(r.ormari)) { ORMARI = r.ormari; snimiOrmareLok(); if (typeof renderOrm === 'function' && KONFIG.inzenjeri) renderOrm(); } objektiUI(); OBJ_T = Date.now(); return r.objekti; }
+    primijeniObjekte(r.objekti); if (Array.isArray(r.zaposleni)) { ZAP = r.zaposleni; snimiZapLok(); } if (Array.isArray(r.vozila) && r.vozila.length) { VZ = r.vozila; snimiVzLok(); vzOsvjezi(); } if (Array.isArray(r.podizvodjaci)) { PZ = r.podizvodjaci; snimiPzLok(); if (typeof renderPzInz === 'function') renderPzInz(); } if (Array.isArray(r.alati)) { AL = r.alati; snimiAlLok(); try { if (!$('paneAl').hidden) renderAlati(); } catch (e) {} } if (Array.isArray(r.ormari)) { ORMARI = r.ormari; snimiOrmareLok(); if (typeof renderOrm === 'function' && KONFIG.inzenjeri) renderOrm(); } objektiUI(); OBJ_T = Date.now(); return r.objekti; }
   catch (e) { if (!tiho) toast('Nema veze sa serverom – spisak objekata nije osvježen'); return null; }
 }
 function objektiUI() {
@@ -1241,7 +1296,7 @@ async function osvjeziOdobrenja() {
     try { const s0 = startUzmi('odobrenja'), r = s0 ? { ok: true, nalozi: s0 } : await srvPost({ akcija: 'zaOdobrenje', ime: KORISNIK.ime, uloga: KORISNIK.uloga }); if (r.ok) { ODB = r.nalozi || []; renderOdb(); } } catch (e) {}
   }
   try { const s0 = startUzmi('moji'), r = s0 ? { ok: true, nalozi: s0 } : await srvPost({ akcija: 'mojiNalozi', ime: KORISNIK.ime }); if (r.ok) renderMojiNalozi(r.nalozi || []); } catch (e) {}
-  provjeriNedjeljne(); provjeriRacune(); provjeriNr();
+  provjeriNedjeljne(); provjeriRacune(); provjeriNr(); provjeriNeo();
 }
 function renderOdb() {
   $('odbCard').hidden = !ODB.length;
@@ -1287,7 +1342,7 @@ function renderMojiNalozi(l) {
 /* ---------- inicijalizacija ---------- */
 
 /* podaci korisnika (nalozi, nedjeljni izvještaj, planovi, obaveze) isti na svim uređajima – čuvaju se i na serveru */
-const SYNC_PL = ['projekti', 'obaveze', 'nedjelja_nacrt', 'nedjelje', 'istorija', 'nacrt', 'sef', 'mg_istorija', 'mg_eksterni', 'mg_inzenjeri', 'mg_izdao', 'mg_nacrt', 'podizv', 'mg_nd_vidjeno', 'adm_rc_vidjeno', 'nr_vidjeno'];
+const SYNC_PL = ['projekti', 'obaveze', 'nedjelja_nacrt', 'nedjelje', 'istorija', 'nacrt', 'sef', 'mg_istorija', 'mg_eksterni', 'mg_inzenjeri', 'mg_izdao', 'mg_nacrt', 'podizv', 'mg_nd_vidjeno', 'adm_rc_vidjeno', 'nr_vidjeno', 'adm_ods_vidjeno', 'nal_vr_vidjeno', 'neo_vidjeno'];
 const SYNC_T = 'ibt_sync_t_v1', SYNC_V = 'ibt_sync_vlasnik';
 let SYNC_PRL = {}, SYNC_TM = null, SYNC_SPREMNO = false, SYNC_CHK = 0, START = null;
 function startUzmi(k) { if (!START || Date.now() - START.t > 30000 || START.uzeto[k] || START.r[k] === undefined) return undefined; START.uzeto[k] = 1; return START.r[k]; }
@@ -1323,7 +1378,7 @@ function syncSpojiHist(srv, lok) {
 async function syncPull(rok) {
   if (!SRV_OK() || !KORISNIK) { SYNC_SPREMNO = true; return 0; }
   const sa = r0 => Promise.race([r0, new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), rok || 5000))]);
-  let r; const zahtjev = srvPost(Object.assign({ akcija: 'start', ime: KORISNIK.ime, uloga: KORISNIK.uloga }, KORISNIK.uloga === 'adm' ? { svi: nrSvi(), nrDatum: nrZadnjiRadni() } : {})); try { r = await sa(zahtjev);
+  let r; const zahtjev = srvPost(Object.assign({ akcija: 'start', ime: KORISNIK.ime, uloga: KORISNIK.uloga, neopr: nrSvi().includes(KORISNIK.ime) }, KORISNIK.uloga === 'adm' ? { svi: nrSvi(), nrDatum: nrZadnjiRadni() } : {})); try { r = await sa(zahtjev);
     if (r && r.ok && r.podaci !== undefined) START = { t: Date.now(), r: r, uzeto: {} };
     else r = await sa(srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime })); // stari server bez 'start'
   } catch (e) { // server je spor (npr. prvi poziv poslije pauze) – aplikacija se otvara odmah, a podaci se primijene čim stignu
@@ -1359,6 +1414,7 @@ function osvjeziObavjestenja() {
   try { const v = plGet('adm_rc_vidjeno', []); RCN = RCN.filter(x => !jeVidjen(v, x, vidRc)); renderRcNot(); renderAdRc(); } catch (e) {}
   try { const v = plGet('nr_vidjeno', []); PRN = PRN.filter(x => !jeVidjen(v, x, vidPr)); if (KONFIG.admin) renderNrNot(); else renderPrisustvo(); } catch (e) {}
   try { renderOdNot(); } catch (e) {}
+  try { renderVrNot(); renderNeo(); } catch (e) {}
 }
 /* dok je aplikacija otvorena: provjeri ima li novijih podataka sa drugog uređaja */
 async function syncProvjeri() {
@@ -1423,7 +1479,7 @@ function renderWeek(d){
 function renderDat(){
   const t=S.d.danas, v=$('datum').value;
   chips($('datChips'), [{label:'Danas',v:t},{label:'Juče',v:shift(t,-1)},{label:'Prekjuče',v:shift(t,-2)}],
-    it => it.v===v, it => { $('datum').value=it.v; renderDat(); });
+    it => it.v===v, it => { $('datum').value=it.v; renderDat(); try { renderEk(); } catch (e) {} });
 }
 function renderTip(){ document.querySelectorAll('#tipInt button').forEach(b => b.classList.toggle('on', b.dataset.t === S.tip)); }
 $('tipInt').onclick = e => { const b=e.target.closest('[data-t]'); if(!b) return; S.tip=b.dataset.t; renderTip(); };
@@ -1445,12 +1501,15 @@ function renderEk(){
   [...S.ekipa].forEach(n => { if(!svi.includes(n)) svi.push(n); });
   const imena = svi.filter(n => !q || n.toLowerCase().includes(q))
     .sort((a,b) => ((b===S.d.me.ime)-(a===S.d.me.ime)) || (cesto.has(b)-cesto.has(a)) || svi.indexOf(a)-svi.indexOf(b));
-  chips($('ekChips'), imena.map(n => ({label:n, html: esc(n)+(cesto.has(n)&&!S.ekipa.has(n)?' <small>★</small>':'')})), it => S.ekipa.has(it.label),
-    it => { S.ekipa.has(it.label) ? S.ekipa.delete(it.label) : S.ekipa.add(it.label); renderEk(); });
+  const dOds = $('datum').value;
+  chips($('ekChips'), imena.map(n => ({label:n, html: (odsNaDan(n, dOds) && !S.ekipa.has(n) ? '🏖 ' : '')+esc(n)+(cesto.has(n)&&!S.ekipa.has(n)?' <small>★</small>':'')})), it => S.ekipa.has(it.label),
+    it => { if (!S.ekipa.has(it.label)) { const o = odsNaDan(it.label, $('datum').value); if (o) return toast('🏖 ' + it.label + ' – ' + T(o.vrsta) + ' (' + lijepDatum(o.od) + (o.do !== o.od ? ' – ' + lijepDatum(o.do) : '') + '). ' + T('Ko je na odsustvu ne može biti u nalogu.')); }
+      S.ekipa.has(it.label) ? S.ekipa.delete(it.label) : S.ekipa.add(it.label); renderEk(); });
   if(!imena.length) $('ekChips').innerHTML='<span style="color:var(--mut);font-size:14px">Nema zaposlenog sa tim imenom — dodaj ga kao „dodatni radnik" ili javi kancelariji.</span>';
   const n = S.ekipa.size + S.dod;
   $('ekCount').textContent = n + (n===1?' osoba':(n%10>=2&&n%10<=4&&(n<12||n>14)?' osobe':' osoba'));
   $('dod').textContent = S.dod;
+  try { renderSvoj(); } catch (e) {}
 }
 $('ekQ').oninput = renderEk;
 $('ekClr').onclick = () => { S.ekipa.clear(); $('ekQ').value=''; renderEk(); };
@@ -1648,7 +1707,7 @@ $('odsOk').onclick = async () => {
   if (!SRV_OK()) return toast(T('Nema veze sa serverom – odsustvo nije upisano'));
   const b = $('odsOk'); b.disabled = true;
   try { const r = await srvPost({ akcija: 'odsustvoSnimi', o: o, autor: KORISNIK ? KORISNIK.ime : '', uloga: KORISNIK ? KORISNIK.uloga : '' });
-    if (!r.ok) throw new Error(r.greska); ODS = r.lista || ODS; if (odsZaSve()) $('odsIme').value = ''; $('odsNap').value = ''; odsVidjeno(r.lista); renderOds(); toast('✓ ' + T('Odsustvo je upisano')); if (NR) provjeriNr(NR.datum);
+    if (!r.ok) throw new Error(r.greska); ODS = r.lista || ODS; if (odsZaSve()) $('odsIme').value = ''; $('odsNap').value = ''; odsVidjeno(r.lista); renderOds(); toast('✓ ' + T('Odsustvo je upisano')); if (NR) provjeriNr(NR.datum); provjeriNeo(true); $('odsNap').placeholder = 'npr. porodični razlozi, slava, ljekarski pregled';
   } catch (e) { toast(T('Nije upisano') + ': ' + (e.message === 'Failed to fetch' ? T('nema interneta') : e.message)); }
   b.disabled = false;
 };
@@ -2033,7 +2092,7 @@ function nacrtSacuvaj(){
   if(nacrtStop) return;
   clearTimeout(nacrtT);
   nacrtT = setTimeout(() => {
-    const n = { t:Date.now(), ekipa:[...S.ekipa], dod:S.dod, voz:S.voz, tip:S.tip, cart:S.cart, radovi:S.radovi, put:S.put, pr:S.pr, probOn:$('probOn').checked };
+    const n = { t:Date.now(), ekipa:[...S.ekipa], dod:S.dod, voz:S.voz, tip:S.tip, cart:S.cart, radovi:S.radovi, put:S.put, pr:S.pr, probOn:$('probOn').checked, svoj:[...(S.svoj||[])], isp:S.isp||null };
     NACRT_POLJA.forEach(id => n[id]=$(id).value);
     try { localStorage.setItem(NACRT, JSON.stringify(n)); }
     catch(e){ try { n.put=Object.assign({}, S.put, {fotoP:'', fotoK:''}); n.pr=Object.assign({}, S.pr, {fotoD:'', fotoO:''}); localStorage.setItem(NACRT, JSON.stringify(n)); } catch(e2){} }
@@ -2047,11 +2106,11 @@ function nacrtVrati(){
     NACRT_POLJA.forEach(id => { if(n[id]!=null) $(id).value=n[id]; }); $('kmBezWrap').hidden = !$('kmBez').value; $('kmBezBtn').hidden = !!$('kmBez').value;
     S.ekipa=new Set(n.ekipa||[]); S.dod=n.dod||0; S.voz=n.voz||''; S.tip=n.tip||S.tip;
     S.cart=n.cart||[]; S.radovi=n.radovi||[]; S.put=Object.assign({fotoP:'',vrP:'',fotoK:'',vrK:''}, n.put); S.pr=Object.assign(PR_PRAZNO(), n.pr);
-    $('probOn').checked=!!n.probOn; $('prob').hidden=!n.probOn;
+    $('probOn').checked=!!n.probOn; $('prob').hidden=!n.probOn; S.svoj=new Set(n.svoj||[]); S.isp=n.isp||null;
     renderTip(); renderAll(); renderVrste(); renderCart(); renderObj();
     $('kmWrap').hidden=!S.voz; renderRuta(); calcKm();
   }
-  renderPut(); renderPr(); nacrtStop=false;
+  renderPut(); renderPr(); nacrtStop=false; try { ispUI(); renderSvoj(); } catch(e){}
 }
 ['input','change','click'].forEach(ev => document.addEventListener(ev, e => { if(!$('done') || !e.target.closest('#done')) nacrtSacuvaj(); }, true));
 function calcSati(){
@@ -2313,7 +2372,7 @@ $('qtySave').onclick = () => {
 };
 
 /* ---------- događaji ---------- */
-$('datum').onchange = renderDat;
+$('datum').onchange = () => { renderDat(); renderEk(); };
 $('objekat').onchange = objChanged;
 $('objekat').addEventListener('input', () => objRukUI());
 $('od').oninput = $('do').oninput = () => { calcSati(); renderTime(); };
@@ -2342,7 +2401,8 @@ $('f').onsubmit = e => {
     od:$('od').value, do:$('do').value, opis:$('opis').value, materijal:$('mat').value,
     vozilo:S.voz, kmPocetak:$('kmP').value, kmKraj:$('kmK').value, put: S.voz ? S.put : null, prisustvo: S.pr, plan: planZaNalog(),
     problem: $('probOn').checked ? $('prob').value : '', ugradjeno: ugr, radovi: S.radovi.map(r=>({fp:r.fp, vrste:r.vrste, det:r.det||{}})),
-    vrste: [...new Set(S.radovi.flatMap(r=>r.vrste))] };
+    vrste: [...new Set(S.radovi.flatMap(r=>r.vrste))], svojimAutom: [...(S.svoj || [])].filter(n => S.ekipa.has(n)),
+    ispravka: S.isp ? { datum: S.isp.datum, komentar: S.isp.komentar, odlucio: S.isp.odlucio } : null };
   if(!d.sastavio) return toast('Izaberite ko sastavlja izvještaj');
   if(!d.objekat) return toast('Izaberite objekat');
   if(!d.opstina) return toast('Izaberite opštinu u kojoj je objekat');
@@ -2350,12 +2410,13 @@ $('f').onsubmit = e => {
   if(!d.tip) return toast('Izaberite vrstu intervencije (izvođenje radova, servis ili defektaža)');
   if(!d.opis.trim() && !S.radovi.length) return toast('Izaberi podsistem i vrstu radova (korak 3) ili upiši kratak opis');
   if(!S.ekipa.size && !S.dod) return toast('Izaberite ekipu');
+  { const odsE = [...S.ekipa].filter(n => odsNaDan(n, d.datum)); if (odsE.length) return toast('🏖 ' + odsE.join(', ') + ' – ' + T('za taj dan je upisano odsustvo. Ko je na odsustvu ne može biti u nalogu.')); }
   const pz = planZaNalog();
   if(pz && pz.zadaci.some(z => !z.s)){ $('planCard').scrollIntoView({behavior:'smooth',block:'start'}); return toast('Označi za svaki zadatak iz plana da li je urađen'); }
-  if(KONFIG.prisustvo && !S.pr.fotoD){ $('prD').scrollIntoView({behavior:'smooth',block:'center'}); return toast('Slikaj gradilište po dolasku („Stigao na gradilište")'); }
-  if(KONFIG.prisustvo && !S.pr.fotoO){ $('prO').scrollIntoView({behavior:'smooth',block:'center'}); return toast('Slikaj gradilište pri odlasku („Odlazim sa gradilišta")'); }
+  if(KONFIG.prisustvo && !S.pr.fotoD && !S.isp){ $('prD').scrollIntoView({behavior:'smooth',block:'center'}); return toast('Slikaj gradilište po dolasku („Stigao na gradilište")'); }
+  if(KONFIG.prisustvo && !S.pr.fotoO && !S.isp){ $('prO').scrollIntoView({behavior:'smooth',block:'center'}); return toast('Slikaj gradilište pri odlasku („Odlazim sa gradilišta")'); }
   const kmBez = $('kmBez').value.trim();
-  if(S.voz && (!S.put.fotoP || !S.put.fotoK) && kmBez.length < 5){ $('kmBezWrap').hidden = false; $('kmBezBtn').hidden = true;
+  if(S.voz && (!S.put.fotoP || !S.put.fotoK) && kmBez.length < 5 && !S.isp){ $('kmBezWrap').hidden = false; $('kmBezBtn').hidden = true;
     $(!S.put.fotoP ? 'pfP' : 'pfK').scrollIntoView({behavior:'smooth',block:'center'}); $('kmBez').focus();
     return toast(!S.put.fotoP ? 'Fotografiši kilometar-sat na polasku („Krećem") ili upiši razlog zašto nije slikan' : 'Fotografiši kilometar-sat na povratku („Stigao sam") ili upiši razlog zašto nije slikan'); }
   d.kmBez = S.voz && (!S.put.fotoP || !S.put.fotoK) ? kmBez : '';
@@ -2364,6 +2425,7 @@ $('f').onsubmit = e => {
   if($('probOn').checked && !d.problem.trim()) return toast('Opišite problem');
   if(fali.length) return toast(fali[0]);
   const vzV = S.voz ? vzNadji(S.voz) : null; if (vzV && vzStatus(vzV, vzKmTren()).zabrana) { $('vozStat').scrollIntoView({behavior:'smooth',block:'center'}); return toast('🚫 ' + vzV.tablice + ' – ' + T('zabranjeno korišćenje vozila – javi administraciji')); }
+  NAL_FORMA = formaSnimak(); NAL_ISP = S.isp ? S.isp.id : '';
   NAL_VOZ = S.voz ? { tablice: vzV ? vzV.tablice : S.voz, kmP: d.kmPocetak, kmK: d.kmKraj, datum: d.datum } : null;
   $('save').disabled=true; $('save').textContent='Pravim PDF…';
   call('submitEntry', d).then(r => { success(r); vzLokalKm(NAL_VOZ); ODG_RUCNO = ''; resetForm(); nacrtObrisi(); if (PR_PLAN) planPosleNaloga(); })
@@ -2387,11 +2449,11 @@ function sveIspocetka(){
 $('resetBtn').onclick = () => { if (confirm(T('Obrisati sve upisano u ovaj izvještaj i krenuti ispočetka?'))) sveIspocetka(); };
 function resetForm(){
   $('opis').value=''; $('mat').value=''; $('prob').value=''; $('probOn').checked=false; $('prob').hidden=true;
-  S.cart=[]; S.radovi=[]; renderVrste(); renderCart(); objChanged();
+  S.cart=[]; S.radovi=[]; S.svoj=new Set(); S.isp=null; renderVrste(); renderCart(); objChanged(); try { ispUI(); renderSvoj(); renderVrNot(); } catch(e){}
 }
 
 function success(r){
-  if (r.pdf && r.pdf.blob) setTimeout(() => posaljiNalog(r, { objekti: [r.objekat], datum: r.datum, meta: { ekipa: Array.from(S.ekipa || []), povezano: (S.radovi || []).filter(x => x.det && x.det.ormar).map(x => ({ fp: x.fp, vrste: x.vrste, ormar: x.det.ormar })), rukovodilac: ((KONFIG.sviObjekti || KONFIG.objekti || []).find(o => o.naziv === r.objekat) || {}).rukovodilac || '', voz: NAL_VOZ } }), 50);
+  if (r.pdf && r.pdf.blob) setTimeout(() => posaljiNalog(r, { objekti: [r.objekat], datum: r.datum, meta: { ekipa: Array.from(S.ekipa || []), povezano: (S.radovi || []).filter(x => x.det && x.det.ormar).map(x => ({ fp: x.fp, vrste: x.vrste, ormar: x.det.ormar })), rukovodilac: ((KONFIG.sviObjekti || KONFIG.objekti || []).find(o => o.naziv === r.objekat) || {}).rukovodilac || '', voz: NAL_VOZ, forma: NAL_FORMA, ispravkaOd: NAL_ISP || undefined } }), 50);
   Object.assign(S.d, {streak:r.streak, sedmicaSati:r.sedmicaSati, sedmicaDana:r.sedmicaDana, lastKm:r.lastKm});
   if(r.procPoslije!=null) S.d.procenti[r.objekat]=r.procPoslije;
   if(!S.d.nedavni.includes(r.objekat)) S.d.nedavni.unshift(r.objekat), S.d.nedavni=S.d.nedavni.slice(0,4);
@@ -2636,7 +2698,8 @@ const KONFIG = {
     "Detekcija gasa",
     "TV sistem",
     "Multimedijalni sistem",
-    "Hotelski sistemi i pozivi"
+    "Hotelski sistemi i pozivi",
+    "Parking sistemi"
    ]
   },
   {
@@ -3126,6 +3189,20 @@ const KONFIG = {
    "Servis / intervencija",
    "Podešavanje / programiranje",
    "Puštanje u rad"
+  ],
+  "Slaba struja › Parking sistemi": [
+   "Štemanje",
+   "Postavljanje cijevi / bužira",
+   "Kabliranje",
+   "Montaža opreme",
+   "Povezivanje",
+   "Programiranje",
+   "Ispitivanje / mjerenja",
+   "Puštanje u rad",
+   "Servis / intervencija",
+   "Demontaža",
+   "Rezanje kanala za induktivnu petlju",
+   "Betoniranje temelja rampe / stubova"
   ]
  },
  "detalji": {
@@ -3369,12 +3446,14 @@ const KONFIG = {
   }
  ],
  "serverUrl": "",
+ "apkVerzija": 0,
+ "apkRepo": "",
  "serverKljuc": "nlMjGT2R60SKi8rE9JLm",
  "loginSo": "ibt-dnevnik-2026",
  "loginRunde": 2000,
- "matKat": ["Kablovi", "Nosači i pribor", "Instalacije i rasvjeta", "Razvodni ormari", "Uzemljenje i gromobran", "Izjednačenje potencijala", "Dizel agregati", "UPS", "Smart home", "SS – Kablovi", "Dojava požara", "Detekcija gasa", "Protivprovala", "Video nadzor", "Kontrola pristupa", "SKS – pasivna oprema", "SKS – aktivna oprema", "Videointerfon", "TV sistem", "Ozvučenje", "Multimedija", "Hotelski sistemi i pozivi", "Automatika", "Trafostanice", "Gašenje požara", "Fotonapon"],
- "matGr": ["Instalacioni", "Energetski – bakar", "Energetski – aluminijum", "Halogen free – bakar", "Halogen free – aluminijum", "Vatrootporni", "Licnasti", "Specijalni", "PNK regali", "PNK regali – vatrootporni", "Ljestvičasti regali", "Pribor za regale", "OG cijevi i parapetni kanali", "Energetska crijeva i okiteni", "Bužiri", "Pribor za fiksiranje", "Pribor za spajanje (Raychem, stopice, čaure)", "Instalacioni materijal (dozne, nosači, okviri)", "Utičnice", "Prekidači i tasteri", "Ostala galanterija", "Rasvjeta – unutrašnja i šinska", "Rasvjeta – dekorativna, spoljna i nužna", "Ostala oprema", "Metalna kućišta i montažne ploče", "Plastični ormari i razvodne table", "Niskonaponska oprema", "Dodatni materijal", "TRAKE I ŽICE", "SPOJNI MATERIJAL", "NOSAČI", "HVATALJKE I GROMOBRAN", "UZEMLJENJE I OSTALO", "PROVODNIK P/F ŽUTO-ZELENI", "SABIRNICE I KUTIJE", "STOPICE I SITNI MATERIJAL", "ISPORUKA I MONTAŽA", "POVEZIVANJE", "ZAJEDNIČKO – UGRADNJA I SERVIS", "Kablovi i sitni materijal za automatiku", "SERVIS", "1F UPS DO 3 kVA", "3F UPS 7–15 kVA", "3F UPS 4–6 kVA", "3F UPS PREKO 15 kVA", "Oprema u ormaru automatike", "KNX – Sistemski uređaji", "KNX – Aktuatori u ormaru", "KNX – Komande i senzori", "BUS – Komande i senzori", "BUS – Izvršni elementi", "KNX – Kabl i sitni materijal", "Wi-Fi – Mreža i sitni materijal", "BUS – Kabl i sitni materijal", "BUS – Moduli u ormaru", "Oprema u polju – senzori", "Wi-Fi – Senzori (bežični)", "Wi-Fi – Ugradni moduli (u kutiju)", "Wi-Fi – Uređaji u prostoru", "Ruteri i bezbjednost", "Telekomunikacioni i signalni", "Vatrodojava", "Alarmni", "Zvučnički", "Mrežni (data)", "Optički", "Koaksijalni", "Interfon i ostalo", "Pribor za kablove slabe struje", "Centrale i napajanje", "Centrale", "Centrale i moduli", "Detektori – konvencionalni", "Detektori – adresabilni", "Specijalni detektori", "Upravljanje, detekcija i signalizacija gašenja", "Ručni javljači", "Alarmni uređaji", "Sirene i ostalo", "Moduli", "Upravljanje i ostalo", "Detektori po vrsti gasa", "Ventili i signalizacija", "Servis", "Detektori – žični", "Detektori – bežični", "IP kamere", "Analogne kamere (HD-TVI / AHD)", "Snimači i diskovi", "Monitori", "Nosači i pribor", "Kontroleri i čitači", "Brave i oprema vrata", "Napajanje i pribor", "Parking i prolazi", "Rek ormari i pribor", "Bakarna mreža", "Optička mreža", "Označavanje", "Switch-evi", "Bežična mreža", "Serveri i telefonija", "Spoljne jedinice", "Unutrašnje jedinice", "Antene i nosači", "Pojačavači i multiswitch-evi", "Razvod", "Hotel TV i IPTV", "Televizori", "Pojačala i centrale", "Mikrofoni i pozivne stanice", "Zvučnici", "Regulatori i konektori", "Prikaz slike", "HDMI i prenos signala", "Konferencijska oprema", "Audio", "Upravljanje i priključci", "Hotelski RMS", "Poziv iz WC-a za osobe sa invaliditetom", "Bolnički sistem poziva (nurse call)", "Automatske stanice i kontroleri", "U/I moduli", "Napajanja i transformatori", "Oprema u polju – ventili i pogoni", "Termostati", "Kućište i građevinski dio TS", "SN postrojenje 10(20) kV", "Energetski transformatori", "SN kablovi i kabelski pribor", "NN blok TS 0,4 kV", "Kompenzacija reaktivne snage", "Uzemljenje TS", "Pomoćno napajanje i daljinski nadzor", "Oprema za rad, sigurnost i oznake", "Gasno gašenje – hemijski agensi (FK-5-1-12, HFC-227ea)", "Gasno gašenje – inertni gasovi i CO2 (IG-541, IG-55, IG-01, IG-100, CO2)", "Usmjerni ventili i mlaznice", "Cjevovod gašenja i fitinzi", "Aerosolno gašenje", "Vodena magla i hibridni sistemi (Sinorix H2O Jet / H2O Gas)", "Prostorija, rasterećenje pritiska i oznake", "Ispitivanje, servis i atesti", ""],
- "matPf": ["Jaka struja › Opšta potrošnja", "Jaka struja › Rasvjeta", "Jaka struja › Napajanje objekta", "Slaba struja › Automatska dojava požara", "Jaka struja › Razvodni ormari", "Automatika › Kabliranje", "Jaka struja › Regali", "Slaba struja › Regali", "Jaka struja › Razvodne table", "Jaka struja › Uzemljenje i gromobran", "Jaka struja › Izjednačenje potencijala", "Jaka struja › Dizel agregat", "Jaka struja › UPS", "Automatika › Ormari automatike", "Automatika › KNX / smart home", "Automatika › Polje – senzori i aktuatori", "Slaba struja › SKS – aktivna mrežna oprema", "Slaba struja › SKS – pasivna mrežna oprema", "Slaba struja › Protivprovalni sistem", "Slaba struja › Ozvučenje", "Slaba struja › Video nadzor", "Slaba struja › TV sistem", "Slaba struja › Interfon", "Slaba struja › Detekcija gasa", "Gašenje požara › Upravljanje, detekcija i signalizacija", "Slaba struja › Kontrola pristupa", "Slaba struja › Multimedijalni sistem", "Slaba struja › Hotelski sistemi i pozivi", "Trafostanice › Građevinski dio i kućište TS", "Trafostanice › SN postrojenje (RMU / ćelije)", "Trafostanice › Energetski transformator", "Trafostanice › SN kablovi i završnice", "Trafostanice › NN blok", "Trafostanice › Kompenzacija", "Trafostanice › Uzemljenje TS", "Trafostanice › Pomoćno napajanje i daljinski nadzor", "Trafostanice › Ispitivanje i puštanje u rad", "Gašenje požara › Gasno gašenje – kontejneri i ventili", "Gašenje požara › Cjevovod i mlaznice", "Gašenje požara › Vodena magla i hibridni sistemi", "Gašenje požara › Aerosolno gašenje", "Gašenje požara › Prostorija i rasterećenje pritiska", "Gašenje požara › Ispitivanje, puštanje u rad i servis", "Fotonaponski sistemi › PV moduli", "Fotonaponski sistemi › Konstrukcija i nosači", "Fotonaponski sistemi › DC kabliranje", "Fotonaponski sistemi › DC razvodni ormar i zaštita", "Fotonaponski sistemi › Invertori", "Fotonaponski sistemi › Baterijsko skladištenje", "Fotonaponski sistemi › Monitoring"],
+ "matKat": ["Kablovi", "Nosači i pribor", "Instalacije i rasvjeta", "Razvodni ormari", "Uzemljenje i gromobran", "Izjednačenje potencijala", "Dizel agregati", "UPS", "Smart home", "SS – Kablovi", "Dojava požara", "Detekcija gasa", "Protivprovala", "Video nadzor", "Kontrola pristupa", "SKS – pasivna oprema", "SKS – aktivna oprema", "Videointerfon", "TV sistem", "Ozvučenje", "Multimedija", "Hotelski sistemi i pozivi", "Automatika", "Trafostanice", "Gašenje požara", "Parking sistemi", "Fotonapon"],
+ "matGr": ["Instalacioni", "Energetski – bakar", "Energetski – aluminijum", "Halogen free – bakar", "Halogen free – aluminijum", "Vatrootporni", "Licnasti", "Specijalni", "PNK regali", "PNK regali – vatrootporni", "Ljestvičasti regali", "Pribor za regale", "OG cijevi i parapetni kanali", "Energetska crijeva i okiteni", "Bužiri", "Pribor za fiksiranje", "Pribor za spajanje (Raychem, stopice, čaure)", "Instalacioni materijal (dozne, nosači, okviri)", "Utičnice", "Prekidači i tasteri", "Ostala galanterija", "Rasvjeta – unutrašnja i šinska", "Rasvjeta – dekorativna, spoljna i nužna", "Ostala oprema", "Metalna kućišta i montažne ploče", "Plastični ormari i razvodne table", "Niskonaponska oprema", "Dodatni materijal", "TRAKE I ŽICE", "SPOJNI MATERIJAL", "NOSAČI", "HVATALJKE I GROMOBRAN", "UZEMLJENJE I OSTALO", "PROVODNIK P/F ŽUTO-ZELENI", "SABIRNICE I KUTIJE", "STOPICE I SITNI MATERIJAL", "ISPORUKA I MONTAŽA", "POVEZIVANJE", "ZAJEDNIČKO – UGRADNJA I SERVIS", "Kablovi i sitni materijal za automatiku", "SERVIS", "1F UPS DO 3 kVA", "3F UPS 7–15 kVA", "3F UPS 4–6 kVA", "3F UPS PREKO 15 kVA", "Oprema u ormaru automatike", "KNX – Sistemski uređaji", "KNX – Aktuatori u ormaru", "KNX – Komande i senzori", "BUS – Komande i senzori", "BUS – Izvršni elementi", "KNX – Kabl i sitni materijal", "Wi-Fi – Mreža i sitni materijal", "BUS – Kabl i sitni materijal", "BUS – Moduli u ormaru", "Oprema u polju – senzori", "Wi-Fi – Senzori (bežični)", "Wi-Fi – Ugradni moduli (u kutiju)", "Wi-Fi – Uređaji u prostoru", "Ruteri i bezbjednost", "Telekomunikacioni i signalni", "Vatrodojava", "Alarmni", "Zvučnički", "Mrežni (data)", "Optički", "Koaksijalni", "Interfon i ostalo", "Pribor za kablove slabe struje", "Centrale i napajanje", "Centrale", "Centrale i moduli", "Detektori – konvencionalni", "Detektori – adresabilni", "Specijalni detektori", "Upravljanje, detekcija i signalizacija gašenja", "Ručni javljači", "Alarmni uređaji", "Sirene i ostalo", "Moduli", "Upravljanje i ostalo", "Detektori po vrsti gasa", "Ventili i signalizacija", "Servis", "Detektori – žični", "Detektori – bežični", "IP kamere", "Analogne kamere (HD-TVI / AHD)", "Snimači i diskovi", "Monitori", "Nosači i pribor", "Kontroleri i čitači", "Brave i oprema vrata", "Napajanje i pribor", "Parking i prolazi", "Rek ormari i pribor", "Bakarna mreža", "Optička mreža", "Označavanje", "Switch-evi", "Bežična mreža", "Serveri i telefonija", "Spoljne jedinice", "Unutrašnje jedinice", "Antene i nosači", "Pojačavači i multiswitch-evi", "Razvod", "Hotel TV i IPTV", "Televizori", "Pojačala i centrale", "Mikrofoni i pozivne stanice", "Zvučnici", "Regulatori i konektori", "Prikaz slike", "HDMI i prenos signala", "Konferencijska oprema", "Audio", "Upravljanje i priključci", "Hotelski RMS", "Poziv iz WC-a za osobe sa invaliditetom", "Bolnički sistem poziva (nurse call)", "Automatske stanice i kontroleri", "U/I moduli", "Napajanja i transformatori", "Oprema u polju – ventili i pogoni", "Termostati", "Kućište i građevinski dio TS", "SN postrojenje 10(20) kV", "Energetski transformatori", "SN kablovi i kabelski pribor", "NN blok TS 0,4 kV", "Kompenzacija reaktivne snage", "Uzemljenje TS", "Pomoćno napajanje i daljinski nadzor", "Oprema za rad, sigurnost i oznake", "Gasno gašenje – hemijski agensi (FK-5-1-12, HFC-227ea)", "Gasno gašenje – inertni gasovi i CO2 (IG-541, IG-55, IG-01, IG-100, CO2)", "Usmjerni ventili i mlaznice", "Cjevovod gašenja i fitinzi", "Aerosolno gašenje", "Vodena magla i hibridni sistemi (Sinorix H2O Jet / H2O Gas)", "Prostorija, rasterećenje pritiska i oznake", "Ispitivanje, servis i atesti", "Parking – LPR i kamere", "Parking – rampe i detekcija vozila", "Parking – ulazni i izlazni terminali", "Parking – naplata", "Parking – navođenje i signalizacija", "Parking – upravljanje i softver", ""],
+ "matPf": ["Jaka struja › Opšta potrošnja", "Jaka struja › Rasvjeta", "Jaka struja › Napajanje objekta", "Slaba struja › Automatska dojava požara", "Jaka struja › Razvodni ormari", "Automatika › Kabliranje", "Jaka struja › Regali", "Slaba struja › Regali", "Jaka struja › Razvodne table", "Jaka struja › Uzemljenje i gromobran", "Jaka struja › Izjednačenje potencijala", "Jaka struja › Dizel agregat", "Jaka struja › UPS", "Automatika › Ormari automatike", "Automatika › KNX / smart home", "Automatika › Polje – senzori i aktuatori", "Slaba struja › SKS – aktivna mrežna oprema", "Slaba struja › SKS – pasivna mrežna oprema", "Slaba struja › Protivprovalni sistem", "Slaba struja › Ozvučenje", "Slaba struja › Video nadzor", "Slaba struja › TV sistem", "Slaba struja › Interfon", "Slaba struja › Detekcija gasa", "Gašenje požara › Upravljanje, detekcija i signalizacija", "Slaba struja › Kontrola pristupa", "Slaba struja › Multimedijalni sistem", "Slaba struja › Hotelski sistemi i pozivi", "Trafostanice › Građevinski dio i kućište TS", "Trafostanice › SN postrojenje (RMU / ćelije)", "Trafostanice › Energetski transformator", "Trafostanice › SN kablovi i završnice", "Trafostanice › NN blok", "Trafostanice › Kompenzacija", "Trafostanice › Uzemljenje TS", "Trafostanice › Pomoćno napajanje i daljinski nadzor", "Trafostanice › Ispitivanje i puštanje u rad", "Gašenje požara › Gasno gašenje – kontejneri i ventili", "Gašenje požara › Cjevovod i mlaznice", "Gašenje požara › Vodena magla i hibridni sistemi", "Gašenje požara › Aerosolno gašenje", "Gašenje požara › Prostorija i rasterećenje pritiska", "Gašenje požara › Ispitivanje, puštanje u rad i servis", "Slaba struja › Parking sistemi", "Fotonaponski sistemi › PV moduli", "Fotonaponski sistemi › Konstrukcija i nosači", "Fotonaponski sistemi › DC kabliranje", "Fotonaponski sistemi › DC razvodni ormar i zaštita", "Fotonaponski sistemi › Invertori", "Fotonaponski sistemi › Baterijsko skladištenje", "Fotonaponski sistemi › Monitoring"],
  "matPod": ["", "Automatski prekidači (MCB)", "FID sklopke", "Rastavljači snage", "Kompaktni prekidači (MCCB)", "Kontaktori", "Izborni prekidači", "Odvodnici prenapona", "Releji i tajmeri", "Brojila", "Osigurači", "Metalna kućišta", "Montažne ploče", "Plastični ormarići", "Nadgradne razvodne table", "Ugradne razvodne table", "Distributivni blokovi", "Redne stezaljke", "Hilzne", "Stopice", "Sabirnice i češljevi", "Dozne za gips", "Dozne za beton", "Nosači mehanizma", "Dekorativni okviri", "UK kutije", "POP UP podne kutije", "Podne kutije i dozne", "USB utičnice", "Utičnice sa poklopcem", "OG utičnice (IP54 / IP65)", "Industrijske utičnice (UKO-UTO)", "Trofazne utičnice", "Obične utičnice", "Tasteri za zvono", "Tasteri", "Prekidači sa indikacijom", "Naizmjenični prekidači", "Unakrsni prekidači", "Jednopolni prekidači", "Roletne", "Dimeri", "Slijepi moduli", "Termostati", "Spotlight – fiksni", "Spotlight – podesivi", "LED paneli", "Dihtovane svjetiljke", "Dekorativne i magnetne šine", "Industrijska šina", "Dekorativna rasvjeta (lusteri, visilice)", "Panik rasvjeta", "LED trake", "Stubovi i stubne svjetiljke", "Reflektori", "Podne, step i baštenske", "Fasadna rasvjeta", "Ostale svjetiljke", "Senzori i foto ćelije", "Wi-Fi termostati", "Ex oprema", "EV punjači", "Ventilatori i grijači", "Krivine", "T račve", "PNK regali", "OG cijevi", "Spojnice", "Obujmice", "Parapetni kanali", "Raychem", "Bakarne stopice", "Aluminijske stopice", "Bakarne čaure", "Aluminijske čaure", "Ostalo", "Konzole", "Poklopci", "Plafonski nosači", "Vijci, šipke i tiple", "Razvodne kutije", "Kleme i izolacija", "Nosači, tiple i uvodnice", "RMU blokovi", "SN ćelije", "Sklopni aparati", "VN osigurači (HH)", "Odvodnici i izolatori", "Indikacija i mjerni transformatori", "Zaštita i upravljanje", "Uljni transformatori", "Suvi transformatori", "Pribor i zaštita transformatora", "SN kablovi", "Kabelske završnice", "Utične glave", "Kabelske spojnice", "Ostali pribor", "NN blok", "Prekidači i rastavljači", "NH osigurači", "Mjerenje", "Sabirnice i veze", "Zaštitna oprema za rad", "Oznake i dokumentacija", "Oprema prostorije TS", "NHXHX", "LIHCH", "PP/L", "LIYCY", "Gumirani", "Gumirani podzemni", "Energetsko crijevo", "Okiten", "Sapa crijevo", "Relejni modul", "In/Out modul", "Dimer modul", "Modul", "Zidni panel", "Touch panel", "Temperaturna sonda", "J-Y(St)Y", "J-H(St)H", "LiYY", "Telefonski kabl", "Konvencionalna centrala", "Adresabilna centrala", "Napojna jedinica", "Akumulator", "IP bullet kamera", "IP dome kamera", "IP turret kamera", "IP kamera", "NVR", "DVR", "Hard disk", "Zidni rek ormar", "Samostojeći rek ormar", "Patch panel", "Keystone modul", "RJ45", "Nadgradna", "Patch kabl", "Optički razdjelnik", "Optički adapter", "Pigtail LC", "Optički patch kabl", "Neupravljivi switch", "Upravljivi switch", "PoE switch", "SFP modul", "Audio pozivna tabla", "Video pozivna tabla", "Okvir", "Satelitska antena", "Antenski stub", "Razdjelnik", "Odcjepnik", "TV utičnica", "F konektor", "HDMI kabl", "HDMI splitter", "HDMI matrični prekidač", "Automatska stanica (DDC kontroler)", "PLC kontroler", "Operatorski panel (HMI)", "Ventil", "Pogon ventila", "Pogon klapne"],
  "materijali": [
 ["PP-Y 3x1.5","m",[[0,0]],[0,1]],
@@ -5421,16 +5500,51 @@ const KONFIG = {
 ["Dopuna / prepunjavanje kontejnera","kom",[[24,142]],[42]],
 ["Hidrostatsko ispitivanje (atest) boce","kom",[[24,142]],[42]],
 ["Zamjena aktuatora / pirotehničkog elementa","kom",[[24,142]],[42]],
-["PV modul (panel)","kom",[[25,143]],[43]],
-["Montažna šina / profil","m",[[25,143]],[44]],
-["Krovna kuka / nosač","kom",[[25,143]],[44]],
-["Stezaljka (krajnja / srednja)","kom",[[25,143]],[44]],
-["Solarni kabal H1Z2Z2-K 1x6","m",[[25,143]],[45]],
-["MC4 konektor (par)","kom",[[25,143]],[45]],
-["DC razvodni ormar (SPD, osigurači)","kom",[[25,143]],[46]],
-["Invertor","kom",[[25,143]],[47]],
-["Baterijski modul","kom",[[25,143]],[48]],
-["Smart meter / monitoring modul","kom",[[25,143]],[49]]
+["LPR kamera za prepoznavanje registarskih tablica","kom",[[25,143]],[43]],
+["IR reflektor za LPR kameru","kom",[[25,143]],[43]],
+["Stub / nosač LPR kamere","kom",[[25,143]],[43]],
+["LPR softverska licenca (po traci)","kom",[[25,143]],[43]],
+["Pregledna kamera ulaza / izlaza","kom",[[25,143]],[43]],
+["Parking rampa (barijera) sa motorom","kom",[[25,144]],[43]],
+["Krak rampe (aluminijumski, sa LED trakom)","kom",[[25,144]],[43]],
+["Oslonac kraka rampe","kom",[[25,144]],[43]],
+["Induktivna petlja za detekciju vozila","kom",[[25,144]],[43]],
+["Detektor induktivne petlje","kom",[[25,144]],[43]],
+["Ultrazvučni / radarski senzor prisustva vozila","kom",[[25,144]],[43]],
+["Fotoćelija za rampu","kom",[[25,144]],[43]],
+["Semafor crveno-zeleno","kom",[[25,144]],[43]],
+["Rezanje i zalivanje kanala za petlju","m",[[25,144]],[43]],
+["Ulazni terminal sa izdavanjem karte / tiketa","kom",[[25,145]],[43]],
+["Izlazni terminal sa čitačem karte / tiketa","kom",[[25,145]],[43]],
+["Čitač RFID / UHF kartica za pretplatnike","kom",[[25,145]],[43]],
+["Interfon na terminalu","kom",[[25,145]],[43]],
+["Parking tiket (rolna)","kom",[[25,145]],[43]],
+["Pretplatnička kartica","kom",[[25,145]],[43]],
+["Automatska naplatna stanica (gotovina i kartice)","kom",[[25,146]],[43]],
+["Ručna naplatna stanica (blagajna) sa fiskalnim printerom","kom",[[25,146]],[43]],
+["POS terminal za platne kartice","kom",[[25,146]],[43]],
+["Validator / čitač QR koda","kom",[[25,146]],[43]],
+["Senzor zauzetosti parking mjesta","kom",[[25,147]],[43]],
+["LED indikator zauzetosti mjesta","kom",[[25,147]],[43]],
+["Displej slobodnih mjesta (LED)","kom",[[25,147]],[43]],
+["Svjetleća putokazna tabla","kom",[[25,147]],[43]],
+["Saobraćajna signalizacija i oznake parkinga","kom",[[25,147]],[43]],
+["Server parking sistema","kom",[[25,148]],[43]],
+["Softver za upravljanje parkingom (licenca)","kom",[[25,148]],[43]],
+["Radna stanica operatera","kom",[[25,148]],[43]],
+["Mrežni svič za parking sistem","kom",[[25,148]],[43]],
+["Integracija sa video nadzorom / kontrolom pristupa","kom",[[25,148]],[43]],
+["Programiranje i puštanje u rad parking sistema","kom",[[25,148]],[43]],
+["PV modul (panel)","kom",[[26,149]],[44]],
+["Montažna šina / profil","m",[[26,149]],[45]],
+["Krovna kuka / nosač","kom",[[26,149]],[45]],
+["Stezaljka (krajnja / srednja)","kom",[[26,149]],[45]],
+["Solarni kabal H1Z2Z2-K 1x6","m",[[26,149]],[46]],
+["MC4 konektor (par)","kom",[[26,149]],[46]],
+["DC razvodni ormar (SPD, osigurači)","kom",[[26,149]],[47]],
+["Invertor","kom",[[26,149]],[48]],
+["Baterijski modul","kom",[[26,149]],[49]],
+["Smart meter / monitoring modul","kom",[[26,149]],[50]]
  ],
  "korisnici": [
   {"ime":"Krsto Đorđević","uloga":"mg","h":"c1d39fd3e646f9baca756a7fe9f320dc7f25c577f9acc9574eeb1b316b129fa4"},
@@ -5464,6 +5578,16 @@ const KONFIG = {
 };
 
 /* ---------- server (Google Apps Script): zajednički spisak objekata i arhiva PDF-ova na Drive-u ---------- */
+/* adresa servera: zadnja poznata (konfig.json sa web adrese aplikacije) ima prednost – prelazak na novi server bez nove instalacije */
+(function () {
+  try { const s = localStorage.getItem('ibt_srv_url'); if (s && /^https:\/\/[^\s"'<>]+$/.test(s)) KONFIG.serverUrl = s; } catch (e) {}
+  const baza = KONFIG.radniciUrl || (location.protocol === 'https:' ? location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '') : '');
+  if (!baza || typeof fetch !== 'function') return;
+  fetch(baza + 'konfig.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(k => {
+    const u = k && String(k.serverUrl || '').trim();
+    if (u && /^https:\/\/[^\s"'<>]+$/.test(u) && u !== KONFIG.serverUrl) { KONFIG.serverUrl = u; try { localStorage.setItem('ibt_srv_url', u); } catch (e) {} }
+  }).catch(() => {});
+})();
 const SRV_OK = () => !!KONFIG.serverUrl;
 async function srvPost(o) {
   const r = await fetch(KONFIG.serverUrl, { method: 'POST', body: JSON.stringify(Object.assign({ k: KONFIG.serverKljuc, autor: (typeof KORISNIK !== 'undefined' && KORISNIK) ? KORISNIK.ime : '' }, o)) });
@@ -5665,6 +5789,7 @@ function pdfHtml_(z, o, logo) {
     '<table class="naslov"><tr><td><h1>RADNI NALOG <span style="font-weight:normal">br.</span> <span data-notr>' + e(z.id) + '</span></h1>' +
     '<div class="sub">Datum: <b>' + datumTxt + '</b>' + (z.tip ? ' &nbsp;<span class="tip' + (z.tip === 'Defektaža' ? ' kv' : '') + '">' + e(z.tip) + '</span>' : '') + '</div></td>' +
     '<td class="datum"><div class="d">' + datumTxt + '</div><div class="w">' + dani[dt.getDay()] + '</div></td></tr></table>' +
+    (z.ispravka ? '<div style="border:1.5px solid #e8590c;background:#fff4e6;border-radius:6px;padding:5px 9px;margin:2px 0 8px;font-size:8.5pt;color:#7a2e00"><b>Ispravljen nalog</b> – prvobitni nalog je vraćen na doradu' + (z.ispravka.odlucio ? ' (' + u(z.ispravka.odlucio) + ')' : '') + '. Razlog: ' + u(z.ispravka.komentar || '—') + '. Fotografije koje nisu ponovo slikane nalaze se u prvobitnom nalogu.</div>' : '') +
 
     // OBJEKAT + RAD
     '<table><tr><td style="width:56%;padding-right:6px"><div class="box"><div class="bh">Podaci o objektu</div><table class="kv">' +
@@ -5678,7 +5803,7 @@ function pdfHtml_(z, o, logo) {
     red('Ekipa', ekipaTxt) + (z.odg ? red('Odgovorno lice', u(z.odg.ime) + (z.odg.ovl ? ' <span class="mut">(ovlašćenje ' + e(z.odg.ovl.split('').join(', ')) + ')</span>' : '') +
       (z.odg.treba && !ovlIma(z.odg.ovl, z.odg.treba) ? '<div style="color:#c62828;font-weight:bold;font-size:8pt">bez ovlašćenja ' + e(z.odg.treba) + ' za ove radove</div>' : '')) : '') + red('Broj ljudi', e(z.ljudi) + ' <span class="mut">· ' + fmtQ(z.sati * z.ljudi) + ' čovjek-sati</span>') +
     red('Dolazak / odlazak', PR.vrD || PR.vrO ? (hm(PR.vrD) || '—') + ' – ' + (hm(PR.vrO) || '—') + (naGr ? ' <span class="mut">(' + naGr + ' na gradilištu)</span>' : '') : '') +
-    red('Vozilo', vozTxt) +
+    red('Vozilo', vozTxt) + ((z.svojimAutom || []).length ? red('Svojim autom', z.svojimAutom.map(u).join(', ')) : '') +
     '</table></div></td></tr></table>' +
 
     kmBox +
@@ -5844,7 +5969,7 @@ const DEMO = {
     const faze = (d.radovi || []).map(r => r.fp); d.ugradjeno.forEach(x => { const k = x.faza + ' › ' + x.podfaza; if (faze.indexOf(k) < 0) faze.push(k); });
     const z = { id: id, upisano: now, upisao: d.sastavio, datum: d.datum, objekat: d.objekat, tip: d.tip, opstina: d.opstina, polazak: d.polazak, okvirnoKm: (() => { const k = typeof okvirnaKm === 'function' ? okvirnaKm(d.polazak, d.opstina) : null; return k == null ? '' : k; })(), ekipa: ekipa, dodatno: dodatno, ljudi: ljudi,
       od: d.od, do: d.do, sati: sati, opis: String(d.opis || '').trim(), vrste: d.vrste, radovi: d.radovi || [], faze: faze, ugradjeno: d.ugradjeno,
-      materijal: String(d.materijal || '').trim(), vozilo: d.vozilo, kmP: kmP, kmK: kmK, km: km, kmBez: String(d.kmBez || '').trim(), put: d.put || null, prisustvo: d.prisustvo || null, plan: d.plan || null, problem: String(d.problem || '').trim(), odg: d.odg || null };
+      materijal: String(d.materijal || '').trim(), vozilo: d.vozilo, kmP: kmP, kmK: kmK, km: km, kmBez: String(d.kmBez || '').trim(), put: d.put || null, prisustvo: d.prisustvo || null, plan: d.plan || null, problem: String(d.problem || '').trim(), odg: d.odg || null, svojimAutom: d.svojimAutom || [], ispravka: d.ispravka || null };
     const o = KONFIG.objekti.find(x => x.naziv === d.objekat) || { naziv: d.objekat };
     const html = pdfHtml_(z, { naziv: o.naziv, puni: o.puni, lokacija: o.lokacija, investitor: o.investitor, ugovor: o.ugovor, nadzor: o.nadzor, rukovodilac: o.rukovodilac },
       { ibt: LOGO_IBT, siemens: LOGO_SIEMENS, iso: LOGO_ISO });
@@ -7204,12 +7329,316 @@ function mgPrazno() { const n = nedjelja(0); return { id: '', od: n.od, do: n.do
 
 
 
+/* ================= decembar 2026: odsustva (poseban tab), alati, vraćeni nalog, svojim autom, osvježavanje povlačenjem ================= */
+
+/* ---------- odsustva: svako upisuje samo za sebe; nova odsustva i najave stižu administraciji i upravi ---------- */
+const odsNaDan = (ime, d) => d ? ODS.find(x => x.ime === ime && x.od <= d && x.do >= d) : null;
+const odsPrima = () => !!(KONFIG.admin || KONFIG.menadzment);
+function initOds() {
+  const ja = KORISNIK ? KORISNIK.ime : '';
+  $('odsIme').innerHTML = '<option value="' + esc(ja) + '">' + esc(ja) + '</option>'; $('odsIme').value = ja; $('odsIme').disabled = true;
+  $('odsJa').innerHTML = T('Upisuješ za') + ': <b data-notr>' + esc(ja) + '</b>';
+  const d = isoDan(new Date()); if (!$('odsOd').value) { $('odsOd').value = d; $('odsDo').value = d; }
+  const s0 = startUzmi('ods'); if (s0) ODS = s0;
+  renderOds();
+}
+function odsRed(x, brisi) {
+  const dan = isoDan(new Date()), naj = x.od > dan;
+  return '<div class="odsr' + (x.od <= dan && x.do >= dan ? ' akt' : '') + '"><div><b data-notr>' + esc(x.ime) + '</b> · ' + esc(T(x.vrsta)) + (naj ? ' <span class="odsnaj">' + T('najava') + '</span>' : '') +
+    '<br><small>' + lijepDatum(x.od) + (x.do !== x.od ? ' – ' + lijepDatum(x.do) : '') + (x.napomena ? ' · <span data-notr>' + esc(x.napomena) + '</span>' : '') +
+    (x.unio && x.unio !== x.ime ? ' · ' + T('upisao') + ' <span data-notr>' + esc(x.unio) + '</span>' : '') + '</small></div>' +
+    (brisi ? '<button type="button" data-ods="' + esc(x.id) + '" title="' + T('Obriši') + '">🗑</button>' : '') + '</div>';
+}
+function renderOds() {
+  try { renderOdNot(); } catch (e) {}
+  chips($('odsVrsta'), ODS_VRSTE.map(v => ({ label: v, v: v })), it => it.v === ODS_V, it => { ODS_V = it.v; renderOds(); });
+  const ja = KORISNIK ? KORISNIK.ime : '', gr = isoDan(new Date(Date.now() - 14 * 864e5));
+  const moja = ODS.filter(x => x.ime === ja && x.do >= gr).sort((a, b) => a.od < b.od ? 1 : -1);
+  $('odsLista').innerHTML = moja.length ? '<div class="hint" style="margin-top:10px">' + T('Moja odsustva (tekuća, najavljena i iz zadnje dvije sedmice)') + ':</div>' + moja.map(x => odsRed(x, x.unio === ja)).join('') : '';
+  const sv = $('odsSviSek');
+  if (sv) { sv.hidden = !odsPrima();
+    if (odsPrima()) { const dan = isoDan(new Date()), l = ODS.filter(x => x.do >= dan).sort((a, b) => a.od < b.od ? -1 : a.od > b.od ? 1 : a.ime.localeCompare(b.ime));
+      $('odsSviLista').innerHTML = l.length ? l.map(x => odsRed(x, false)).join('') : '<div class="hint">' + T('Nema upisanih odsustava za danas i naredne dane.') + '</div>'; } }
+  try { renderNeo(); } catch (e) {}
+}
+function odsVidjeno(l) { if (!odsPrima()) return; plSet('adm_ods_vidjeno', plGet('adm_ods_vidjeno', []).concat((l || ODS).filter(x => KORISNIK && x.unio === KORISNIK.ime).map(x => x.id)).slice(-600)); }
+function renderOdNot() {
+  const el = $('odNot'); if (!el) return; if (!odsPrima()) { el.hidden = true; return; }
+  const vid = plGet('adm_ods_vidjeno', []), l = ODS.filter(x => vid.indexOf(x.id) < 0 && !(KORISNIK && x.unio === KORISNIK.ime));
+  el.hidden = !l.length; if (!l.length) { el.innerHTML = ''; return; }
+  const dan = isoDan(new Date());
+  el.innerHTML = '<div class="ob1">🏖 ' + T('Nova odsustva i najave odmora') + ' (' + l.length + ')</div><ul class="obl">' + l.slice(0, 10).map(x => '<li><b data-notr>' + esc(x.ime) + '</b> – ' + esc(T(x.vrsta)) + (x.od > dan ? ' (' + T('najava') + ')' : '') + ', ' +
+    lijepDatum(x.od) + (x.do !== x.od ? ' – ' + lijepDatum(x.do) : '') + (x.napomena ? ' (<span data-notr>' + esc(x.napomena) + '</span>)' : '') + '</li>').join('') +
+    (l.length > 10 ? '<li>… ' + T('i još') + ' ' + (l.length - 10) + '</li>' : '') + '</ul><button type="button" data-od="ok">✓ ' + T('Pregledano') + '</button>';
+  el.dataset.ids = JSON.stringify(l.map(x => x.id));
+}
+
+/* ---------- neraspoređeni: ko nije bio ni u jednom nalogu i nema upisano odsustvo dobija obavještenje ---------- */
+let NEO = [];
+const neoMoj = () => !!(KORISNIK && nrSvi().includes(KORISNIK.ime));
+async function provjeriNeo(saServera) {
+  if (!neoMoj() || !SRV_OK()) { NEO = []; renderNeo(); return; }
+  try { const s0 = saServera ? undefined : startUzmi('neopr'), r = s0 !== undefined ? { ok: true, dani: s0 } : await srvPost({ akcija: 'mojaNeopravdana', ime: KORISNIK.ime });
+    if (r.ok) { NEO = r.dani || []; renderNeo(); } } catch (e) {}
+}
+function renderNeo() {
+  const el = $('neoNot'); if (!el) return; const vid = plGet('neo_vidjeno', []), ja = KORISNIK ? KORISNIK.ime : '';
+  const l = NEO.filter(d => vid.indexOf(d) < 0 && !odsNaDan(ja, d));
+  el.hidden = !l.length; if (!l.length) { el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="ob1">⚠️ ' + T('Nisi upisan ni u jedan radni nalog') + '</div><div class="obm">' + T('Za ove dane nemaš ni nalog ni upisano odsustvo. Javi i obrazloži odsustvo – podatak ide administraciji i upravi.') + '</div>' +
+    l.map(d => '<div class="neor"><b>' + lijepDatum(d) + '</b><button type="button" data-neo="' + d + '">✍️ ' + T('Obrazloži') + '</button><button type="button" class="sek" data-neook="' + d + '">' + T('Radio sam') + '</button></div>').join('') +
+    '<div class="obm"><small>' + T('„Radio sam“ – ako si radio, a nisi upisan u ekipu naloga, javi inženjeru ili onome ko je pisao nalog.') + '</small></div>';
+}
+$('neoNot').onclick = e => {
+  const ok = e.target.closest('[data-neook]'), b = e.target.closest('[data-neo]');
+  if (ok) { plSet('neo_vidjeno', plGet('neo_vidjeno', []).concat(ok.dataset.neook).slice(-100)); renderNeo(); toast(T('Javi inženjeru da te doda u ekipu naloga za taj dan.')); return; }
+  if (!b) return; prebaciTab('od'); $('odsOd').value = b.dataset.neo; $('odsDo').value = b.dataset.neo; ODS_V = 'Drugo opravdano odsustvo'; renderOds();
+  $('odsNap').placeholder = T('Obrazloži zašto nisi radio tog dana'); setTimeout(() => { $('odsSek').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('odsNap').focus(); }, 60);
+};
+
+/* ---------- tabovi: Odsustva i Alati za sve korisnike ---------- */
+function prebaciTab(tab) {
+  if ((tab === 'pl' || tab === 'nd') && (!KONFIG.inzenjeri || !plOtkljucaj())) tab = 'iz';
+  if (tab === 'mg' && !KONFIG.menadzment) tab = 'iz';
+  if (tab === 'vz' && !vzUprava()) tab = 'iz';
+  if (tab === 'ad' && !KONFIG.admin) tab = 'iz';
+  if (tab === 'rc' && !RACUNI_UKLJUCENI) tab = KONFIG.admin ? 'ad' : 'iz';
+  if (tab === 'vz' && KONFIG.admin) { adPostavi('vz'); tab = 'ad'; }
+  if (tab === 'iz' && KONFIG.admin) tab = 'ad';
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  document.querySelectorAll('.pane-iz').forEach(el => el.hidden = tab !== 'iz');
+  $('paneRc').hidden = tab !== 'rc'; $('panePl').hidden = tab !== 'pl'; $('paneNd').hidden = tab !== 'nd';
+  $('paneMg').hidden = tab !== 'mg'; $('paneVz').hidden = tab !== 'vz'; if (tab === 'vz') renderVzMg();
+  $('paneAd').hidden = tab !== 'ad'; if (tab === 'ad') adOtvori($('paneAd').dataset.v || 'obj');
+  $('paneOd').hidden = tab !== 'od'; if (tab === 'od') { renderOds(); odsUcitaj(); }
+  $('paneAl').hidden = tab !== 'al'; if (tab === 'al') { renderAlati(); osvjeziObjekte(true); }
+  $('hi').textContent = tab === 'rc' ? 'Računi' : tab === 'pl' ? 'Plan rada' : tab === 'nd' ? 'Nedjeljni izvještaj' : tab === 'mg' ? 'Nedjeljne obaveze' : tab === 'vz' ? 'Vozni park' : tab === 'ad' ? 'Administracija' :
+    tab === 'od' ? 'Odsustva' : tab === 'al' ? 'Alati' : 'Dnevni izvještaj';
+  rcSet('tab', tab); window.scrollTo(0, 0);
+}
+function initAdmin() {
+  const s = document.querySelector('#adSeg [data-v="ods"]'); if (s) s.hidden = true;
+  if (!KONFIG.admin) return;
+  $('tabAd').hidden = false; document.querySelector('#tabs [data-tab="iz"]').hidden = true; $('tabVz').hidden = true;
+  const pa = $('paneAd'); ['mgObjekti', 'mgPz', 'vzSek'].forEach(id => { const el = $(id); if (el) { el.classList.add('adsek'); el.classList.remove('pane-iz', 'mgsek'); el.hidden = false; pa.appendChild(el); } });
+  adPostavi(rcGet('adv', 'obj'));
+}
+function adPostavi(v) { if ((v === 'rc' && !RACUNI_UKLJUCENI) || v === 'ods') v = 'obj'; $('paneAd').dataset.v = v; $('adSeg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === v)); rcSet('adv', v); }
+
+/* ---------- vraćeni nalog: razlog stiže onome ko ga je sastavio; podaci se učitaju u formu za ispravku ---------- */
+let MOJI = [], NAL_FORMA = null, NAL_ISP = '';
+const ST_VRACEN = 'Vraćen na doradu';
+function renderMojiNalozi(l) {
+  MOJI = Array.isArray(l) ? l : [];
+  $('mnCard').hidden = !MOJI.length;
+  const ik = s => /Odobren/.test(s) ? '✅' : /ispravljen/.test(s) ? '✔️' : /Vraćen/.test(s) ? '↩' : '⏳';
+  $('mnLista').innerHTML = MOJI.slice(0, 8).map(n => '<div class="mnal"><i>' + ik(n.status) + '</i><div><b data-notr>' + esc(n.objekat) + '</b> · ' + esc(lijepDatum(n.datum)) +
+    '<small>' + T(n.status) + (n.odlucio ? ' · ' + esc(n.odlucio) : n.rukovodilac ? ' · ' + T('čeka') + ' ' + esc(n.rukovodilac) : '') + '</small>' +
+    (/Vraćen/.test(n.status) && n.komentar ? '<div class="raz" data-notr>' + T('Razlog') + ': ' + esc(n.komentar) + '</div>' : '') +
+    (n.status === ST_VRACEN && n.id ? '<button type="button" class="addmat mnisp" data-isp="' + esc(n.id) + '">✏️ ' + T('Ispravi nalog') + '</button>' : '') + '</div></div>').join('');
+  renderVrNot();
+}
+function renderVrNot() {
+  const el = $('vrNot'); if (!el) return; const vid = plGet('nal_vr_vidjeno', []);
+  const l = MOJI.filter(n => n.status === ST_VRACEN && n.id && vid.indexOf(n.id) < 0 && !(S.isp && S.isp.id === n.id));
+  el.hidden = !l.length; if (!l.length) { el.innerHTML = ''; return; }
+  el.innerHTML = l.slice(0, 3).map(n => '<div class="ob1">↩ ' + T('Nalog je vraćen na doradu') + '</div><div class="obm"><b data-notr>' + esc(n.objekat) + '</b> · ' + lijepDatum(n.datum) +
+    (n.odlucio ? ' · ' + T('vratio') + ' <span data-notr>' + esc(n.odlucio) + '</span>' : '') + '</div><div class="obm vrraz">' + T('Razlog') + ': <b data-notr>' + esc(n.komentar || '—') + '</b></div>' +
+    '<div class="obr"><button type="button" data-isp="' + esc(n.id) + '">✏️ ' + T('Ispravi nalog') + '</button><button type="button" class="sek" data-vrok="' + esc(n.id) + '">✓ ' + T('Pregledano') + '</button></div>').join('<hr style="border:0;border-top:1px solid #a5d8ff;margin:10px 0">') +
+    (l.length > 3 ? '<div class="obm">… ' + T('i još') + ' ' + (l.length - 3) + '</div>' : '');
+}
+function ispKlik(e) {
+  const b = e.target.closest('[data-isp]'); if (b) { ispraviNalog(b.dataset.isp); return; }
+  const v = e.target.closest('[data-vrok]'); if (v) { plSet('nal_vr_vidjeno', plGet('nal_vr_vidjeno', []).concat(v.dataset.vrok).slice(-200)); renderVrNot(); }
+}
+$('vrNot').onclick = ispKlik; $('mnLista').onclick = ispKlik;
+function formaSnimak() {
+  const f = { ekipa: [...S.ekipa], dod: S.dod, voz: S.voz, tip: S.tip, cart: S.cart, radovi: S.radovi, probOn: $('probOn').checked, svoj: [...(S.svoj || [])], polja: {} };
+  NACRT_POLJA.forEach(id => { f.polja[id] = $(id).value; });
+  try { return JSON.stringify(f).length < 30000 ? JSON.parse(JSON.stringify(f)) : null; } catch (e) { return null; }
+}
+function formaUcitaj(f) {
+  Object.keys(f.polja || {}).forEach(id => { if (NACRT_POLJA.indexOf(id) >= 0 && $(id)) $(id).value = f.polja[id]; });
+  $('kmBezWrap').hidden = !$('kmBez').value; $('kmBezBtn').hidden = !!$('kmBez').value;
+  S.ekipa = new Set(f.ekipa || []); S.dod = f.dod || 0; S.voz = f.voz || ''; S.tip = f.tip || S.tip; S.cart = f.cart || []; S.radovi = f.radovi || []; S.svoj = new Set(f.svoj || []);
+  S.put = { fotoP: '', vrP: '', fotoK: '', vrK: '' }; S.pr = PR_PRAZNO();
+  $('probOn').checked = !!f.probOn; $('prob').hidden = !f.probOn;
+  renderTip(); renderAll(); renderVrste(); renderCart(); renderObj(); $('kmWrap').hidden = !S.voz; renderRuta(); calcKm(); calcSati(); renderPut(); renderPr();
+}
+function ispraviNalog(id) {
+  const n = MOJI.find(x => x.id === id); if (!n) return;
+  prebaciTab('iz');
+  const ima = S.cart.length || S.radovi.length || $('opis').value.trim();
+  if (n.forma && ima && !confirm(T('U formi već ima upisanih podataka. Zamijeniti ih podacima iz vraćenog naloga?'))) return;
+  if (n.forma) formaUcitaj(n.forma);
+  S.isp = { id: n.id, objekat: n.objekat, datum: n.datum, komentar: n.komentar || '', odlucio: n.odlucio || '' };
+  ispUI(); renderVrNot(); nacrtSacuvaj();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast(n.forma ? '✏️ ' + T('Podaci iz vraćenog naloga su učitani – ispravi i pošalji ponovo.') : T('Nalog je poslat iz starije verzije aplikacije – podaci se ne mogu učitati. Popuni ga ponovo.'));
+}
+function ispUI() {
+  const el = $('ispInfo'); if (!el) return; el.hidden = !S.isp; if (!S.isp) { el.innerHTML = ''; return; }
+  el.innerHTML = '✏️ <b>' + T('Ispravka vraćenog naloga') + '</b> – <span data-notr>' + esc(S.isp.objekat) + '</span>, ' + lijepDatum(S.isp.datum) +
+    '<div style="margin-top:4px">' + T('Razlog vraćanja') + ': <b data-notr>' + esc(S.isp.komentar || '—') + '</b></div>' +
+    '<small>' + T('Ispravi šta treba i sačuvaj. Fotografije ne moraš ponovo slikati – ostaju u prvobitnom nalogu.') + '</small><br><button type="button" id="ispX">' + T('Odustani od ispravke') + '</button>';
+}
+$('ispInfo').onclick = e => { if (!e.target.closest('#ispX')) return; S.isp = null; ispUI(); renderVrNot(); nacrtSacuvaj(); };
+
+/* ---------- svojim autom: ko je iz ekipe došao privatnim autom ---------- */
+function renderSvoj() {
+  const w = $('svojWrap'); if (!w || !S.d) return; S.svoj = S.svoj || new Set();
+  const l = [...S.ekipa]; [...S.svoj].forEach(n => { if (!S.ekipa.has(n)) S.svoj.delete(n); });
+  w.hidden = !l.length;
+  chips($('svojChips'), l.map(n => ({ label: n, html: (S.svoj.has(n) ? '🚘 ' : '') + esc(n) })), it => S.svoj.has(it.label), it => { S.svoj.has(it.label) ? S.svoj.delete(it.label) : S.svoj.add(it.label); renderSvoj(); });
+}
+
+/* ---------- alati: spisak (unosi administracija), lokacija na kraju dana (upisuje ko je alat uzeo) ---------- */
+const AL_GRUPE = ['Ručni alati', 'Električni alati', 'Baterijski alati', 'Skele', 'Merdevine i stube', 'Ostalo'];
+const AL_IK = { 'Ručni alati': '🔧', 'Električni alati': '🔌', 'Baterijski alati': '🔋', 'Skele': '🏗', 'Merdevine i stube': '🪜', 'Ostalo': '📦' };
+const AL_MAG = ['Magacin Podgorica', 'Magacin Herceg Novi'];
+let AL = null, AL_GR = '', AL_SEL = new Set(), AL_ED = null, AL_IST = '';
+function alSve() { if (!AL) { try { const x = JSON.parse(localStorage.getItem('ibt_al_v1') || 'null'); if (Array.isArray(x)) AL = x; } catch (e) {} } return AL || []; }
+function snimiAlLok() { try { localStorage.setItem('ibt_al_v1', JSON.stringify(AL || [])); } catch (e) {} }
+const alUprava = () => !!(KORISNIK && ['adm', 'mg'].includes(KORISNIK.uloga));
+function alLokacije() {
+  const obj = (KONFIG.objekti || []).map(o => o.naziv).filter(Boolean).sort((a, b) => a.localeCompare(b));
+  const voz = vzSve().filter(v => v.aktivan !== false).map(v => 'Vozilo ' + v.tablice).sort();
+  return { mag: AL_MAG, obj: obj, voz: voz };
+}
+function alLokSelect(sel, izabrano, prazno) {
+  const L = alLokacije(), sve = L.mag.concat(L.obj, L.voz);
+  const og = (lab, l) => l.length ? '<optgroup label="' + esc(T(lab)) + '">' + l.map(x => '<option value="' + esc(x) + '">' + esc(x) + '</option>').join('') + '</optgroup>' : '';
+  sel.innerHTML = (prazno != null ? '<option value="">' + prazno + '</option>' : '') + (izabrano && sve.indexOf(izabrano) < 0 ? '<option value="' + esc(izabrano) + '">' + esc(izabrano) + '</option>' : '') +
+    og('Magacin', L.mag) + og('Gradilišta', L.obj) + og('Vozila', L.voz);
+  sel.value = izabrano || '';
+}
+const alVrsta = l => !l ? 'nep' : AL_MAG.indexOf(l) >= 0 ? 'mag' : l.indexOf('Vozilo ') === 0 ? 'voz' : 'obj';
+const alLokIk = l => ({ mag: '🏬', voz: '🚗', obj: '🏗', nep: '❓' })[alVrsta(l)];
+function renderAlati() {
+  if (!$('alLista')) return;
+  const sve = alSve().filter(a => a.aktivan !== false || alUprava());
+  chips($('alGr'), [{ label: T('Sve') + ' (' + sve.length + ')', v: '' }].concat(AL_GRUPE.map(g => ({ label: AL_IK[g] + ' ' + T(g) + ' (' + sve.filter(a => a.grupa === g).length + ')', v: g }))),
+    it => it.v === AL_GR, it => { AL_GR = it.v; renderAlati(); });
+  const lv = $('alLokF').value; alLokSelect($('alLokF'), lv, '📍 ' + T('Sve lokacije'));
+  $('alNovi').hidden = !alUprava() || !$('alForma').hidden;
+  const q = $('alQ').value.trim().toLowerCase();
+  const l = sve.filter(a => (!AL_GR || a.grupa === AL_GR) && (!lv || a.lokacija === lv) && (!q || (a.naziv + ' ' + a.inv + ' ' + a.lokacija + ' ' + a.napomena).toLowerCase().indexOf(q) >= 0))
+    .sort((a, b) => AL_GRUPE.indexOf(a.grupa) - AL_GRUPE.indexOf(b.grupa) || a.naziv.localeCompare(b.naziv) || a.inv.localeCompare(b.inv));
+  const br = v => sve.filter(a => a.aktivan !== false && alVrsta(a.lokacija) === v).length;
+  $('alInfo').innerHTML = sve.length ? '🏬 ' + T('U magacinu (dostupno)') + ': <b>' + br('mag') + '</b> · 🏗 ' + T('Na gradilištima') + ': <b>' + br('obj') + '</b> · 🚗 ' + T('U vozilima') + ': <b>' + br('voz') + '</b>' + (br('nep') ? ' · ❓ ' + T('bez lokacije') + ': <b>' + br('nep') + '</b>' : '')
+    : T(SRV_OK() ? 'Spisak alata je prazan – alate unosi administracija.' : 'Aplikacija nije povezana sa serverom.');
+  [...AL_SEL].forEach(id => { if (!sve.some(a => a.id === id)) AL_SEL.delete(id); });
+  $('alLista').innerHTML = l.length ? l.map(a => '<div class="alr' + (AL_SEL.has(a.id) ? ' on' : '') + (a.aktivan === false ? ' neakt' : '') + '" data-id="' + esc(a.id) + '">' +
+    '<span class="alchk"><input type="checkbox" tabindex="-1"' + (AL_SEL.has(a.id) ? ' checked' : '') + ' aria-label="' + T('Označi') + '"></span><div class="alt"><b data-notr>' + esc(a.naziv) + '</b>' +
+    (a.inv ? ' <span class="alinv" data-notr>' + esc(a.inv) + '</span>' : '') + (a.aktivan === false ? ' <small style="display:inline">(' + T('neaktivan') + ')</small>' : '') +
+    '<small>' + (AL_IK[a.grupa] || '📦') + ' ' + esc(T(a.grupa)) + (a.napomena ? ' · <span data-notr>' + esc(a.napomena) + '</span>' : '') + '</small>' +
+    '<div class="allok ' + alVrsta(a.lokacija) + '">' + alLokIk(a.lokacija) + ' <span data-notr>' + esc(a.lokacija || T('lokacija nije upisana')) + '</span>' +
+    (a.premjestio ? '<small> · <span data-notr>' + esc(a.premjestio) + '</span>' + (a.premjesteno ? ', ' + lijepDatum(isoDan(new Date(a.premjesteno))) : '') + '</small>' : '') + '</div>' +
+    (AL_IST === a.id ? '<div class="alist" id="alIst">⏳</div>' : '') + '</div>' +
+    '<div class="alb"><button type="button" data-ist title="' + T('Gdje je sve bio') + '">🕘</button>' + (alUprava() ? '<button type="button" data-ed title="' + T('Izmijeni') + '">✏️</button>' : '') + '</div></div>').join('')
+    : (sve.length ? '<div class="hint">' + T('Nema alata za izabrani filter.') + '</div>' : '');
+  alPremUI();
+}
+function alPremUI() {
+  const p = $('alPrem'); p.hidden = !AL_SEL.size; if (!AL_SEL.size) return;
+  const imena = alSve().filter(a => AL_SEL.has(a.id)).map(a => a.naziv + (a.inv ? ' (' + a.inv + ')' : ''));
+  $('alPremN').textContent = T('Označeno') + ': ' + AL_SEL.size + ' – ' + imena.slice(0, 3).join(', ') + (imena.length > 3 ? '…' : '');
+  const s = $('alPremLok'); if (!s.options.length || s.dataset.n !== String(alLokacije().obj.length + alLokacije().voz.length)) { const v = s.value; alLokSelect(s, v, '— ' + T('izaberi lokaciju') + ' —'); s.dataset.n = String(alLokacije().obj.length + alLokacije().voz.length); }
+}
+$('alQ').oninput = renderAlati; $('alLokF').onchange = renderAlati;
+$('alLista').onclick = async e => {
+  const r = e.target.closest('.alr'); if (!r) return; const id = r.dataset.id, a = alSve().find(x => x.id === id); if (!a) return;
+  if (e.target.closest('[data-ed]')) return alForma(a);
+  if (e.target.closest('[data-ist]')) {
+    if (AL_IST === id) { AL_IST = ''; return renderAlati(); } AL_IST = id; renderAlati();
+    try { const x = await srvPost({ akcija: 'alatIstorija', id: id }); const el = $('alIst'); if (!el || AL_IST !== id) return;
+      el.innerHTML = (x.lista || []).length ? x.lista.map(k => lijepDatum(isoDan(new Date(k.t))) + ' ' + new Date(k.t).toTimeString().slice(0, 5) + ' · <span data-notr>' + esc(k.na) + '</span> <span class="alko">(' + T('upisao') + ' <span data-notr>' + esc(k.ko) + '</span>)</span>').join('<br>') : T('Nema zapisa o kretanju.');
+    } catch (x) { const el = $('alIst'); if (el) el.textContent = T('Nema veze sa serverom'); }
+    return;
+  }
+  AL_SEL.has(id) ? AL_SEL.delete(id) : AL_SEL.add(id); renderAlati();
+};
+$('alPremX').onclick = () => { AL_SEL.clear(); renderAlati(); };
+$('alPremOk').onclick = async () => {
+  const lok = $('alPremLok').value; if (!lok) return toast(T('Izaberi gdje je alat ostao'));
+  if (!SRV_OK()) return toast(T('Nema veze sa serverom – lokacija nije upisana'));
+  const b = $('alPremOk'); b.disabled = true;
+  try { const r = await srvPost({ akcija: 'alatPremjesti', id: [...AL_SEL], lokacija: lok, autor: KORISNIK ? KORISNIK.ime : '' }); if (!r.ok) throw new Error(r.greska);
+    AL = r.alati || AL; snimiAlLok(); AL_SEL.clear(); renderAlati(); toast('📍 ' + T('Lokacija je upisana') + ': ' + lok);
+  } catch (x) { toast(T('Nije upisano') + ': ' + (x.message === 'Failed to fetch' ? T('nema interneta') : x.message)); }
+  b.disabled = false;
+};
+function alForma(a) {
+  AL_ED = a || null; $('alForma').hidden = false; $('alNovi').hidden = true;
+  $('alfGr').innerHTML = AL_GRUPE.map(g => '<option value="' + esc(g) + '">' + (AL_IK[g] || '') + ' ' + esc(T(g)) + '</option>').join('');
+  $('alfNaz').value = a ? a.naziv : ''; $('alfGr').value = a ? a.grupa : (AL_GR || 'Ručni alati'); $('alfInv').value = a ? a.inv : ''; $('alfNap').value = a ? a.napomena : ''; $('alfAkt').checked = a ? a.aktivan !== false : true;
+  alLokSelect($('alfLok'), a ? a.lokacija : 'Magacin Podgorica', '— ' + T('izaberi') + ' —');
+  $('alForma').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('alfNaz').focus();
+}
+$('alNovi').onclick = () => alForma(null);
+$('alfOtk').onclick = () => { $('alForma').hidden = true; AL_ED = null; renderAlati(); };
+$('alfOk').onclick = async () => {
+  const a = { id: AL_ED ? AL_ED.id : '', naziv: $('alfNaz').value.trim(), grupa: $('alfGr').value, inv: $('alfInv').value.trim(), lokacija: $('alfLok').value, napomena: $('alfNap').value.trim(), aktivan: $('alfAkt').checked };
+  if (!a.naziv) { $('alfNaz').focus(); return toast(T('Upiši naziv alata')); }
+  if (!a.lokacija) return toast(T('Izaberi lokaciju'));
+  const sifra = await sifraUprave(); if (!sifra) return;
+  const b = $('alfOk'); b.disabled = true;
+  try { const r = await srvPost({ akcija: 'alatSnimi', sifra: sifra, alat: a, autor: KORISNIK ? KORISNIK.ime : '' });
+    if (!r.ok) { if (r.greska === 'SIFRA') { try { localStorage.removeItem('ibt_sifra_uprave'); } catch (e) {} } throw new Error(r.poruka || r.greska); }
+    AL = r.alati || AL; snimiAlLok(); $('alForma').hidden = true; AL_ED = null; renderAlati(); toast('✓ ' + T('Alat je sačuvan'));
+  } catch (x) { toast(T('Nije sačuvano') + ': ' + (x.message === 'Failed to fetch' ? T('nema interneta') : x.message)); }
+  b.disabled = false;
+};
+
+/* ---------- osvježavanje povlačenjem ekrana nadolje (Android, iPhone, telefon u pregledaču) ---------- */
+(function () {
+  let y0 = null, dy = 0, el = null; const PRAG = 110;
+  const moze = () => KORISNIK && window.scrollY <= 0 && $('sheet').hidden && document.body.style.overflow !== 'hidden' && !document.querySelector('.lozm:not([hidden])');
+  document.addEventListener('touchstart', e => { y0 = e.touches.length === 1 && moze() ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (y0 == null) return; dy = e.touches[0].clientY - y0;
+    if (dy < 12 || window.scrollY > 0) { if (el) el.style.opacity = 0; return; }
+    if (!el) { el = document.createElement('div'); el.id = 'ptr'; el.className = 'ptr'; el.textContent = '↻'; document.body.appendChild(el); }
+    const p = Math.min(1, dy / PRAG); el.style.opacity = p; el.style.transform = 'translate(-50%,' + Math.round(Math.min(70, dy * 0.45)) + 'px) rotate(' + Math.round(p * 270) + 'deg)'; el.classList.toggle('spreman', dy >= PRAG);
+  }, { passive: true });
+  document.addEventListener('touchend', async () => {
+    if (y0 == null) return; const d = dy; y0 = null; dy = 0; if (!el) return;
+    if (d < PRAG || window.scrollY > 0) { el.style.opacity = 0; return; }
+    el.classList.add('radi');
+    try { nacrtSacuvaj(); } catch (e) {}
+    try { if (SRV_OK() && KORISNIK) { const r = await Promise.race([srvPost({ akcija: 'kpCitaj', ime: KORISNIK.ime }), new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), 12000))]); if (r && r.ok) syncPrimijeni(r); } } catch (e) {}
+    setTimeout(() => location.reload(), 450);
+  });
+})();
+
+/* ---------- Android: ponuda nove verzije aplikacije (GitHub Releases) ---------- */
+(function () {
+  if (!(window.Android && +KONFIG.apkVerzija > 0 && KONFIG.apkRepo)) return;
+  const traka = (n, url) => {
+    try { if (+localStorage.getItem('ibt_apk_kasnije_' + n) > Date.now()) return; } catch (e) {}
+    if ($('apkBar')) return; const b = document.createElement('div'); b.id = 'apkBar'; b.className = 'syncbar apkbar';
+    b.innerHTML = '📲 ' + T('Stigla je nova verzija Android aplikacije.') + ' <button type="button" data-a="da">' + T('Preuzmi') + '</button><button type="button" data-a="ne" class="sek">' + T('Kasnije') + '</button>';
+    b.onclick = e => { const x = e.target.closest('[data-a]'); if (!x) return;
+      if (x.dataset.a === 'ne') { try { localStorage.setItem('ibt_apk_kasnije_' + n, Date.now() + 24 * 3600e3); } catch (e2) {} b.remove(); return; }
+      b.remove(); toast(T('Kad se preuzme, otvori fajl IBT-Dnevnik.apk i potvrdi instalaciju. Podaci u aplikaciji ostaju sačuvani.')); setTimeout(() => { location.href = url; }, 400); };
+    document.body.appendChild(b);
+  };
+  let k = null; try { k = JSON.parse(localStorage.getItem('ibt_apk_nova') || 'null'); } catch (e) {}
+  if (k && k.n > +KONFIG.apkVerzija && k.url) traka(k.n, k.url);
+  if (k && Date.now() - (k.t || 0) < 3 * 3600e3) return;
+  fetch('https://api.github.com/repos/' + KONFIG.apkRepo + '/releases/latest', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(rel => {
+    if (!rel) return; const n = +((String(rel.tag_name || '').match(/^apk-(\d+)$/) || [])[1] || 0), a = (rel.assets || []).find(x => /\.apk$/i.test(x.name || ''));
+    try { localStorage.setItem('ibt_apk_nova', JSON.stringify({ n: n, url: a ? a.browser_download_url : '', t: Date.now() })); } catch (e) {}
+    if (n > +KONFIG.apkVerzija && a) traka(n, a.browser_download_url);
+  }).catch(() => {});
+})();
+
 /* PC raspored: bočni meni (logo, korisnik, tabovi) + sadržaj u dvije kolone */
 (function () {
   const app = $('app'); if (!app) return;
   const side = document.createElement('div'), main = document.createElement('div'); side.className = 'side'; main.className = 'mainc';
   const kids = Array.from(app.children), ti = kids.findIndex(x => x.id === 'tabs');
-  kids.forEach((x, i) => { if (i <= ti && x.id !== 'obNot') side.appendChild(x); else main.appendChild(x); });
+  kids.forEach((x, i) => { if (i <= ti && !/^(obNot|vrNot|neoNot)$/.test(x.id)) side.appendChild(x); else main.appendChild(x); });
   app.appendChild(side); app.appendChild(main);
   const mq = window.matchMedia('(min-width:900px)'), pr = () => app.classList.toggle('dsk', mq.matches);
   pr(); try { mq.addEventListener('change', pr); } catch (e) { mq.addListener(pr); }

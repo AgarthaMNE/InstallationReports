@@ -1,11 +1,12 @@
 // IBT Dnevnik – aplikacija se otvara ODMAH iz keša; nova verzija se preuzme u pozadini i koristi pri sljedećem otvaranju
-const KES = 'ibt-v4';
+const KES = 'ibt-v5';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(KES).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest']).catch(() => {}))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k !== KES).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 const oznaka = o => o ? (o.headers.get('etag') || o.headers.get('last-modified') || o.headers.get('content-length') || '') : '';
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url);
+  if (/konfig\.json$/.test(u.pathname)) return;   // adresa servera – uvijek sa interneta
   if (u.origin === location.origin) {
     const nav = r.mode === 'navigate', kljuc = nav ? new URL('index.html', self.registration.scope).href : r.url;   // aplikacija je jedna stranica
     const keš = caches.open(KES).then(c => c.match(kljuc));
