@@ -38,6 +38,8 @@ jobs:
           if [ -n "$SERVER_URL" ]; then
             sed -i "s#\"serverUrl\": \"\"#\"serverUrl\": \"${SERVER_URL}\"#" _site/index.html
             grep -q "${SERVER_URL}" _site/index.html && echo "Server povezan: ${SERVER_URL}"
+            # adresa servera i van aplikacije: aplikacija je čita pri svakom otvaranju (prelazak na novi server bez nove instalacije)
+            printf '{"serverUrl": "%s"}\n' "${SERVER_URL}" > _site/konfig.json
           else
             echo "::warning::Nije podešena varijabla SERVER_URL – objekti i arhiva na Drive-u neće raditi."
           fi

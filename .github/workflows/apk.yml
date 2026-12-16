@@ -441,6 +441,8 @@ jobs:
           sed -i '/serviceWorker/d' android/app/src/main/assets/index.html
           sed -i "s#\"inzenjeriUrl\": \"\"#\"inzenjeriUrl\": \"${WEB_URL}\"#; s#\"radniciUrl\": \"\"#\"radniciUrl\": \"${WEB_URL}\"#" android/app/src/main/assets/index.html
           grep -q "\"radniciUrl\": \"${WEB_URL}\"" android/app/src/main/assets/index.html || { echo "::error::Nije upisana web adresa u index.html"; exit 1; }
+          # verzija APK-a i repozitorijum – aplikacija sama nudi preuzimanje novije verzije (GitHub Releases)
+          sed -i "s#\"apkVerzija\": 0#\"apkVerzija\": ${GITHUB_RUN_NUMBER}#; s#\"apkRepo\": \"\"#\"apkRepo\": \"${GITHUB_REPOSITORY}\"#" android/app/src/main/assets/index.html
           if [ -n "$SERVER_URL" ]; then
             sed -i "s#\"serverUrl\": \"\"#\"serverUrl\": \"${SERVER_URL}\"#" android/app/src/main/assets/index.html
           else
