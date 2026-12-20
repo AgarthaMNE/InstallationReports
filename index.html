@@ -2054,6 +2054,21 @@ async function ocitajKm(file, ocek, kraj){
   }
   return ocrIzaberi(kand, ocek, kraj);
 }
+/* kilometraža: prvo server (Gemini – pouzdano čita i ekrane instrument table); telefon (Tesseract) samo kao rezerva, i to samo ako se broj uklapa */
+async function citajKm(file, ocek, kraj){
+  const imaOcek = ocek != null && ocek !== '' && !isNaN(+ocek);
+  if (SRV_OK() && navigator.onLine !== false) {
+    try {
+      const d = await smanjiSliku(file, 1600);
+      const r = await Promise.race([srvPost({ akcija: 'km', slika: d.split(',')[1], ocek: imaOcek ? +ocek : '' }), new Promise((_, rej) => setTimeout(() => rej(new Error('rok')), 20000))]);
+      if (r && r.ok) return r.km ? +r.km : null;
+    } catch (e) {}
+  }
+  const km = await ocitajKm(file, ocek, kraj);
+  if (km == null) return null;
+  if (imaOcek) { const e = +ocek; return km >= e - 20 && km <= e + 5000 ? km : null; }
+  return String(km).length >= 5 ? km : null;
+}
 function ocrInfo(x, html, cls){ const el = $('ocr' + x); el.hidden = !html; el.className = 'ocrinfo ' + (cls || ''); el.innerHTML = html || ''; }
 ['kmP','kmK'].forEach(id => $(id).addEventListener('input', e => { if (e.isTrusted) $(id).dataset.rucno = '1'; $(id).classList.remove('ocrok'); ocrInfo(id === 'kmP' ? 'P' : 'K', ''); }));
 
@@ -2068,7 +2083,7 @@ function ocrInfo(x, html, cls){ const el = $('ocr' + x); el.hidden = !html; el.c
   const ocek = x==='P' ? (S.d.lastKm||{})[S.voz] : $('kmP').value;
   inp.dataset.rucno = ''; lab.classList.add('cita'); ocrInfo(x, '🔍 ' + T('Čitam kilometražu sa slike…'), 'rad');
   try {
-    const km = await ocitajKm(f, ocek, x==='K');
+    const km = await citajKm(f, ocek, x==='K');
     if (inp.dataset.rucno) { ocrInfo(x, ''); return; }   // korisnik je u međuvremenu sam upisao km – ne diramo
     if (km == null) throw new Error('ocr-nema');
     inp.value = km; calcKm(); renderPut(); nacrtSacuvaj();
@@ -2082,7 +2097,7 @@ function ocrInfo(x, html, cls){ const el = $('ocr' + x); el.hidden = !html; el.c
   } finally { lab.classList.remove('cita'); }
 }; });
 // modul za čitanje se učitava unaprijed čim se izabere vozilo (da slikanje bude brzo)
-function ocrUnaprijed(){ if (S.voz && navigator.onLine !== false) ocrWorker().catch(() => {}); }
+function ocrUnaprijed(){ if (S.voz && !SRV_OK() && navigator.onLine !== false) ocrWorker().catch(() => {}); }
 
 /* ---------- nacrt: izvještaj se čuva na telefonu dok se ne pošalje (počni ujutru, završi uveče) ---------- */
 const NACRT = 'ibt_dnevnik_v1_nacrt';
